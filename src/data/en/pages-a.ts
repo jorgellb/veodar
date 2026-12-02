@@ -64,7 +64,7 @@ export const pagesA: Page[] = [
     faq: [
       {
         q: "When don't we need custom development?",
-        a: 'When the need is publishing pages, news or a contact form. A content management system covers that for less. Custom development starts when there are accounts, roles, process states or data that has to flow back into another system.',
+        a: 'When the need is publishing pages, news or a contact form. A content management system covers that for less. Custom development starts when there are accounts, roles, process states or data that has to flow back into another system. More on that in custom vs off-the-shelf software.',
       },
       {
         q: 'Is design separate from development?',
@@ -212,7 +212,7 @@ export const pagesA: Page[] = [
     faq: [
       {
         q: 'Native app or mobile web?',
-        a: "Mobile web for looking things up and for short tasks with signal. An app when there's repeated work outside the office, alerts that must arrive or use without a network. If none of those three apply, we don't build the app.",
+        a: "Mobile web, which can be installed as a progressive web app, for looking things up and for short tasks with signal. An app when there's repeated work outside the office, alerts that must arrive or use without a network. If none of those three apply, we don't build the app. Our app vs progressive web app comparison has the detail.",
       },
       {
         q: 'Do we need a developer account in the app stores?',

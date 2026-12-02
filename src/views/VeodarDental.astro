@@ -4,6 +4,7 @@
 // own colours (since 0.2.1, «gabinete claro»: a green-black night and a surgical green)
 // inside the site's frame, and opens with the thing every dental program is judged by:
 // the odontogram.
+import { h1KeyOf } from '../data/h1-keys';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import Faq from '../components/Faq.astro';
@@ -54,6 +55,7 @@ const appLd = {
   softwareVersion: VD_VERSION,
   downloadUrl: `${VD_RELEASES}/tag/v${VD_VERSION}`,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', url: `${url}#descargar` },
+  isAccessibleForFree: true,
   description: t.description,
   url,
   inLanguage: ['es', 'ca', 'eu', 'gl', 'en'],
@@ -85,7 +87,11 @@ const ld = [breadcrumbLd(crumbs), faqLd(t.faq), appLd];
         <div class="vd-hero-copy">
           <p class="eyebrow vd-eyebrow" data-reveal>{t.kicker}</p>
           <h1 id="vd-title" class="display vd-h1 mt-6" data-reveal style="--d:60ms">
-            {t.h1[0]}<em>{t.h1[1].replace(' ', '\u00a0')}</em>{t.h1[2]}
+            <span class="h1-key">
+              {h1KeyOf('veodardental', lang)}
+              <span class="sr-only">: </span>
+            </span>
+            <span class="vd-h1-claim">{t.h1[0]}<em>{t.h1[1].replace(' ', '\u00a0')}</em>{t.h1[2]}</span>
           </h1>
           <p class="vd-lead mt-7" data-reveal style="--d:120ms">{t.lead}</p>
           <div class="mt-9 flex flex-wrap gap-3" data-reveal style="--d:180ms">
@@ -455,8 +461,11 @@ const ld = [breadcrumbLd(crumbs), faqLd(t.faq), appLd];
   }
   .vd-h1 {
     font-size: clamp(2.6rem, 5.6vw, 5.2rem);
-    max-width: 12ch;
     color: #f7f3ea;
+  }
+  .vd-h1-claim {
+    display: block;
+    max-width: 12ch;
   }
   .vd-h1 em,
   .vd-dark :global(.display em),

@@ -1,4 +1,5 @@
 ---
+import { h1KeyOf } from '../../data/h1-keys';
 import Icon from '../Icon.astro';
 import Nexus from '../iso/Nexus.astro';
 import { langOf, pathTo, serviceHref } from '../../i18n';
@@ -125,8 +126,14 @@ const hubsOut = [
       <Icon name="arrow" size={15} class="hero-pill-arrow" />
     </a>
 
-    <h1 id="hero-title" class="display h-hero mx-auto mt-7 max-w-[13ch] text-paper" data-reveal style="--d:80ms">
-      {lang === 'en' ? <>We put AI to <em>work</em>. And we build its workshop.</> : <>Ponemos la IA a <em>trabajar</em>. Y le construimos el taller.</>}
+    <h1 id="hero-title" class="display h-hero mt-7 w-full text-paper" data-reveal style="--d:80ms">
+      <span class="h1-key mx-auto">
+        {h1KeyOf('home', lang)}
+        <span class="sr-only">: </span>
+      </span>
+      <span class="mx-auto block max-w-[13ch]">
+        {lang === 'en' ? <>We put AI to <em>work</em>. And we build its workshop.</> : <>Ponemos la IA a <em>trabajar</em>. Y le construimos el taller.</>}
+      </span>
     </h1>
 
     <p class="lead mx-auto mt-7 max-w-[52ch] !text-paper/75" data-reveal style="--d:160ms">

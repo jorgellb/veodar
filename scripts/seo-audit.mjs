@@ -47,6 +47,16 @@ const text = (html) =>
       .replace(/\s+/g, ' ')
       .trim(),
   );
+/** Share of the title's meaningful words that appear in the heading (accents and case ignored). */
+const STOP = new Set('para con los las del una unos unas que por sin como cada and the for with your from into this that you our more what how are not its'.split(' '));
+const fold = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const wordsOf = (s) => (fold(s).match(/[a-z0-9.#+]+/g) ?? []).filter((w) => w.length > 2 && !STOP.has(w));
+function keywordShare(title, heading) {
+  const want = wordsOf(title);
+  if (!want.length) return 1;
+  const have = wordsOf(heading);
+  return want.filter((w) => have.some((h) => h.slice(0, 5) === w.slice(0, 5))).length / want.length;
+}
 const attr = (tag, name) => {
   const m = tag.match(new RegExp(`\\s${name}="([^"]*)"`));
   return m ? decode(m[1]) : null;
@@ -91,6 +101,9 @@ for (const file of files) {
     });
   }
   const headings = [...main.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/g)].map((m) => ({ level: Number(m[1]), text: text(m[2]) }));
+  // Headings outside <main> that come before the <h1> (a menu, a banner): the first thing a crawler reads as the outline.
+  const firstH1 = html.search(/<h1\b/);
+  const headingsBeforeH1 = firstH1 < 0 ? [] : [...html.slice(0, firstH1).matchAll(/<h([2-6])\b[^>]*>([\s\S]*?)<\/h\1>/g)].map((m) => text(m[2]));
   pages.set(path, {
     path,
     bytes: Buffer.byteLength(html),
@@ -104,6 +117,8 @@ for (const file of files) {
     ldError,
     links,
     headings,
+    headingsBeforeH1,
+    h1Text: text((html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/) ?? [])[1] ?? ''),
     ids: new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])),
     words: text(main).split(' ').filter(Boolean).length,
     imgNoAlt: [...html.matchAll(/<img\b(?![^>]*\balt=)[^>]*>/g)].length,
@@ -199,6 +214,13 @@ for (const p of pages.values()) {
   if (p.imgNoAlt) errors.push(`${p.path}: ${p.imgNoAlt} <img> without alt`);
   const h1 = p.headings.filter((h) => h.level === 1);
   if (h1.length !== 1) errors.push(`${p.path}: ${h1.length} h1`);
+  if (p.headingsBeforeH1.length) errors.push(`${p.path}: ${p.headingsBeforeH1.length} heading(s) before the h1 ("${p.headingsBeforeH1[0].slice(0, 30)}")`);
+  // The words people search for should be in the main heading, not only in the <title>.
+  // Glossary terms and technologies have their own name as heading, which is enough.
+  if (!/\/(glosario|glossary|tecnologias|technologies)\/./.test(p.path) && isIndexable(p)) {
+    const share = keywordShare(p.title.split(' | ')[0], p.h1Text);
+    if (share < 0.4) warnings.push(`${p.path}: the h1 carries ${Math.round(share * 100)}% of the title's words ("${p.h1Text.slice(0, 40)}")`);
+  }
   let last = 0;
   for (const h of p.headings) {
     if (last && h.level > last + 1) warnings.push(`${p.path}: heading jumps h${last} → h${h.level} ("${h.text.slice(0, 40)}")`);

@@ -1,5 +1,6 @@
 ---
 // /sectores/ and /en/industries/: what Veodar builds in each industry.
+import { h1KeyOf } from '../data/h1-keys';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectorCard from '../components/SectorCard.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -85,8 +86,12 @@ const ld = [
   <section class="pt-14 pb-10 md:pt-20" data-trunk-start="0.5">
     <div class="wrap">
       <p class="eyebrow" data-reveal>{T.sectors}</p>
-      <h1 class="display h-hero mt-6 max-w-[13ch]" data-reveal style="--d:60ms">
-        {lang === 'en' ? <>Same craft. <em>Different</em> problem.</> : <>El oficio es el mismo. El <em>problema</em>, no.</>}
+      <h1 class="display h-hero mt-6" data-reveal style="--d:60ms">
+        <span class="h1-key">
+          {h1KeyOf('sectores', lang)}
+          <span class="sr-only">: </span>
+        </span>
+        <span class:list={['block md:max-w-[14ch]', lang === 'en' ? 'max-w-[11ch]' : 'max-w-[13ch]']}>{lang === 'en' ? <>Same craft. <em>Different</em> problem.</> : <>El oficio es el mismo. El <em>problema</em>, no.</>}</span>
       </h1>
       <p class="lead mt-7 max-w-[58ch]" data-reveal style="--d:120ms">{T.lead}</p>
     </div>

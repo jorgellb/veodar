@@ -7,9 +7,10 @@ import { extrasFor, pagesFor, type Block, type Faq } from './pages';
 import { sectorsFor } from './sectors';
 import { servicesFor, serviceGroupsFor, serviceHref } from './services';
 import { PROCESS_STEPS, techsFor } from './technologies';
+import { comparisonsFor } from './comparisons';
 import { company, site, siteText } from './site';
 import { UPDATED } from './updated';
-import { pathTo, sectorHref, techHref, termHref, type Lang } from '../i18n';
+import { compareHref, pathTo, sectorHref, techHref, termHref, type Lang } from '../i18n';
 
 const url = (path: string) => new URL(path, site.url).href;
 
@@ -23,6 +24,7 @@ const L = {
     other: 'Versión en inglés',
     services: 'Servicios',
     techs: 'Tecnologías',
+    comparisons: 'Comparativas',
     example: 'Ejemplo ilustrativo',
     sectors: 'Sectores',
     more: 'Soluciones y precios',
@@ -42,6 +44,7 @@ const L = {
     other: 'Spanish version',
     services: 'Services',
     techs: 'Technologies',
+    comparisons: 'Comparisons',
     example: 'Illustrative example',
     sectors: 'Industries',
     more: 'Solutions and pricing',
@@ -114,6 +117,21 @@ export function llmsFull(lang: Lang): string {
   });
   const local = localFor(lang);
   const localDoc = doc({ title: local.title, path: pathTo('almeria', lang), description: local.description, lead: local.lead, blocks: local.blocks, deliverables: local.deliverables, faq: local.faq });
+  // Each comparison as one document: the answer, the table as lines, when to choose each, the reasoning and the questions.
+  const comparisonDocs = comparisonsFor(lang).map((c) =>
+    [
+      `### ${c.h1}`,
+      `URL: ${url(compareHref(c.id, lang))}`,
+      c.lead,
+      `**${c.short.title}:** ${c.short.text}`,
+      `#### ${c.table.title}`,
+      c.table.rows.map(([criterion, a, b]) => `- ${criterion}: ${c.options[0]}: ${a}. ${c.options[1]}: ${b}.`).join('\n'),
+      ...c.pick.flatMap((side) => [`#### ${side.title}`, side.items.map((item) => `- ${item}`).join('\n')]),
+      ...c.sections.flatMap((section) => [`#### ${section.h}`, ...section.p]),
+      `#### ${T.faq}`,
+      ...c.faq.map((item) => `**${item.q}** ${item.a}`),
+    ].join('\n\n'),
+  );
   const terms = termsFor(lang);
   const glossary = categories.flatMap((category) => [
     `### ${category[lang]}`,
@@ -141,6 +159,8 @@ export function llmsFull(lang: Lang): string {
     ...techDocs,
     `## ${T.sectors}`,
     ...sectorDocs,
+    `## ${T.comparisons}`,
+    ...comparisonDocs,
     `## ${T.more}`,
     ...infoDocs,
     `## ${T.local}`,

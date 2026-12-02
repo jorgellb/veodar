@@ -78,7 +78,7 @@ export const pages: Page[] = [
     faq: [
       {
         q: '¿Cuándo no hace falta desarrollo a medida?',
-        a: 'Cuando la necesidad es publicar páginas, noticias o un formulario de contacto. Un gestor de contenidos resuelve eso con menos coste. El desarrollo a medida empieza cuando hay cuentas, permisos, estados de un proceso o datos que tienen que volver a otro sistema.',
+        a: 'Cuando la necesidad es publicar páginas, noticias o un formulario de contacto. Un gestor de contenidos resuelve eso con menos coste. El desarrollo a medida empieza cuando hay cuentas, permisos, estados de un proceso o datos que tienen que volver a otro sistema. Lo explicamos en software a medida o estándar.',
       },
       {
         q: '¿El diseño va aparte del desarrollo?',
@@ -226,7 +226,7 @@ export const pages: Page[] = [
     faq: [
       {
         q: '¿App nativa o web móvil?',
-        a: 'Web móvil para consultar y para un trámite corto con cobertura. App cuando hay trabajo repetido fuera de la oficina, avisos que tienen que llegar o uso sin red. Si no se cumple ninguna de esas tres, no hacemos la app.',
+        a: 'Web móvil, que puede instalarse como aplicación web progresiva, para consultar y para un trámite corto con cobertura. App cuando hay trabajo repetido fuera de la oficina, avisos que tienen que llegar o uso sin red. Si no se cumple ninguna de esas tres, no hacemos la app. La comparativa app o web progresiva lo detalla.',
       },
       {
         q: '¿Hace falta cuenta de desarrollador en las tiendas?',
@@ -504,11 +504,11 @@ export const pages: Page[] = [
   },
   {
     slug: 'contacto',
-    title: 'Contacto: cuéntanos tu proyecto de IA o software',
+    title: 'Contacto y presupuesto de software a medida e IA',
     description:
       'Cuéntanos el trámite de esta semana en el formulario o en info@veodar.com. Te decimos si es web, escritorio, móvil o una automatización con IA, y si encaja.',
     h1: 'El trámite de esta semana, en un mensaje',
-    lead: 'No hace falta un pliego ni una presentación. Hace falta el trabajo que hoy se hace a mano, quién lo sufre y qué sistema no se puede cambiar. Con eso sabemos si el encargo es web, escritorio, móvil o una automatización, y si estamos en condiciones de hacerlo. Escríbelo en el formulario o, si lo prefieres, en info@veodar.com.',
+    lead: 'No hace falta un pliego ni una presentación. Hace falta el trabajo que hoy se hace a mano, quién lo sufre y qué sistema no se puede cambiar. Con eso sabemos si el encargo es web, escritorio, móvil o una automatización, y si estamos en condiciones de hacerlo. Escríbelo en el formulario o en info@veodar.com.',
     blocks: [
       {
         id: 'mensaje',

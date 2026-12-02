@@ -17,7 +17,8 @@ import { servicesFor, serviceHref } from '../data/services';
 import { PROCESS_STEPS, techsFor, type Tech } from '../data/technologies';
 import { smallFigure } from '../data/small-figures';
 import { breadcrumbLd, faqLd, site } from '../data/site';
-import { langOf, pathTo, techHref } from '../i18n';
+import { compareHref, langOf, pathTo, techHref } from '../i18n';
+import { comparisonsOfTech } from '../data/comparisons';
 import { linkify, startLinks } from '../i18n/links';
 import { UPDATED } from '../data/updated';
 
@@ -57,6 +58,9 @@ const T = {
     servicesTitle: `Dónde suele entrar ${tech.name}`,
     allServices: 'Todos los servicios',
     near: 'Otras tecnologías',
+    versus: 'Comparativas',
+    versusTitle: 'Si dudas entre esta y otra',
+    allVersus: 'Todas las comparativas',
     nearTitle: 'Con qué se combina',
     allTechs: 'Todas las tecnologías',
     prev: 'Tecnología anterior',
@@ -87,6 +91,9 @@ const T = {
     servicesTitle: `Where ${tech.name} usually comes in`,
     allServices: 'All services',
     near: 'Other technologies',
+    versus: 'Comparisons',
+    versusTitle: 'If you are weighing it against another',
+    allVersus: 'All comparisons',
     nearTitle: 'What it is combined with',
     allTechs: 'All technologies',
     prev: 'Previous technology',
@@ -102,6 +109,8 @@ const techs = techsFor(lang);
 const services = servicesFor(lang);
 const related = tech.services.map((slug) => services.find((service) => service.slug === slug)!);
 const combined = tech.techs.map((id) => techs.find((item) => item.id === id)!);
+// The comparisons this technology takes part in ("Tauri or Electron?").
+const versus = comparisonsOfTech(tech.id, lang).map((c) => ({ href: compareHref(c.id, lang), anchor: c.h1, text: c.card, icon: c.icon, tint: c.tint }));
 const near = combined.map((other) => ({ href: techHref(other.id, lang), anchor: other.card.title, text: other.card.text, icon: other.icon, tint: other.tint }));
 // Previous and next walk the technologies of the same group, as a ring.
 const siblings = techs.filter((item) => item.group === tech.group);
@@ -401,6 +410,7 @@ const serviceLd = {
     </div>
   </section>
 
+  <CrossLinks id="versus-title" kicker={T.versus} title={T.versusTitle} items={versus} allHref={pathTo('comparativas', lang)} allLabel={T.allVersus} />
   <CrossLinks id="near-title" kicker={T.near} title={T.nearTitle} items={near} allHref={pathTo('tecnologias', lang)} allLabel={T.allTechs} columns={3} />
   <Pager prev={{ href: techHref(prev.id, lang), label: prev.name }} next={{ href: techHref(next.id, lang), label: next.name }} prevLabel={T.prev} nextLabel={T.next} ariaLabel={T.pager} />
 

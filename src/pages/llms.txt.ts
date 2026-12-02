@@ -6,7 +6,8 @@ import { freeFor } from '../data/dental-gratis';
 import { termDescription, termsFor } from '../data/glossary';
 import { groupsFor } from '../data/technologies';
 import { company, site, siteText } from '../data/site';
-import { pathTo, sectorHref, techHref, termHref, type Lang } from '../i18n';
+import { compareHref, pathTo, sectorHref, techHref, termHref, type Lang } from '../i18n';
+import { comparisonsFor } from '../data/comparisons';
 
 // llms.txt (llmstxt.org): a plain summary for AI assistants and answer engines,
 // with the site in both languages and the questions people actually ask.
@@ -42,6 +43,7 @@ export const GET: APIRoute = () => {
     termsFor(lang)
       .map((term) => `- [${term.name}${term.long ? ` (${term.long})` : ''}](${url(termHref(term.id, lang))}): ${termDescription(term)}`)
       .join('\n');
+  const comparisons = (lang: Lang) => comparisonsFor(lang).map((c) => `- [${c.h1}](${url(compareHref(c.id, lang))}): ${c.short.text}`).join('\n');
   const asks = (lang: Lang) => sectorsFor(lang).map((sector) => `- ${sector.ask} ${url(sectorHref(sector.id, lang))}`);
 
   const body = `# ${site.name}
@@ -81,6 +83,16 @@ ${industries('en')}
 ## Sectores (español)
 
 ${industries('es')}
+
+## Comparisons (English)
+
+Questions people ask before commissioning a project, each answered first and then compared point by point.
+
+${comparisons('en')}
+
+## Comparativas (español)
+
+${comparisons('es')}
 
 ## Glossary (English)
 
@@ -138,6 +150,7 @@ ${asks('es').join('\n')}
 - [Industries](${url(pathTo('sectores', 'en'))}) · [Sectores](${url(pathTo('sectores', 'es'))})
 - [How projects are priced](${url(pathTo('precios', 'en'))}) · [Cómo se presupuesta](${url(pathTo('precios', 'es'))})
 - [Glossary](${url(pathTo('glosario', 'en'))}) · [Glosario](${url(pathTo('glosario', 'es'))})
+- [Comparisons](${url(pathTo('comparativas', 'en'))}) · [Comparativas](${url(pathTo('comparativas', 'es'))})
 - [Veodar in Almería](${url(pathTo('almeria', 'en'))}) · [Veodar en Almería](${url(pathTo('almeria', 'es'))})
 - [Site map](${url(pathTo('mapa', 'en'))}) · [Mapa del sitio](${url(pathTo('mapa', 'es'))})
 - [Contact](${url(pathTo('contacto', 'en'))}) · [Contacto](${url(pathTo('contacto', 'es'))})

@@ -277,7 +277,7 @@ export const sectorsEn: Record<string, SectorText> = {
     description:
       'Automated appointments, reminders, waitlists and consent forms, with health data encrypted and every access logged. AI never makes clinical decisions.',
     h1: 'Clinics with fewer phone calls and a full schedule',
-    lead: 'At a clinic, front-desk time disappears on the phone: confirming appointments, refilling slots, chasing missing paperwork and explaining for the fifth time how to get there. Veodar automates that administrative work under one non-negotiable rule: AI never touches clinical judgment, and health data is treated as what it is, special-category data.',
+    lead: 'At a clinic, front-desk time disappears on the phone: confirming appointments, refilling slots, chasing paperwork and explaining again how to get there. Veodar automates that administrative work under one non-negotiable rule: AI never touches clinical judgment, and health data is treated as what it is, special-category data.',
     blocks: [
       {
         id: 'agenda',
@@ -332,6 +332,10 @@ export const sectorsEn: Record<string, SectorText> = {
       {
         q: 'Can the AI answer patient questions?',
         a: 'Only administrative ones: opening hours, directions, what documents to bring or how to reschedule. Clinical questions always go to a professional.',
+      },
+      {
+        q: 'Do you have a program for dental clinics?',
+        a: 'Yes, VeodarDental, built by us: scheduling, patient records with a dental chart, treatment plans, VERI*FACTU invoices and radiology. It is free dental practice management software; what is paid, only if asked for, is installing it, moving the data from the previous program, the server and support.',
       },
       {
         q: 'Where do you start?',

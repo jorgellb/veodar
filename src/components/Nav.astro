@@ -60,9 +60,9 @@ const T = {
     sectorsLine: 'El oficio es el mismo. El problema, no.',
     seeSectors: 'Ver todos los sectores',
     sectorsChip: 'Sectores',
-    rowsResources: 'Proceso, glosario y contacto',
+    rowsResources: 'Glosario y programa dental gratis',
     rowsPricing: 'Cómo se escribe un presupuesto',
-    resourcesCap: 'Proceso, glosario, preguntas y contacto · 5',
+    resourcesCap: 'Proceso, glosario, comparativas y programa dental gratis · 7',
   },
   en: {
     home: 'Veodar, home',
@@ -96,9 +96,9 @@ const T = {
     sectorsLine: 'Same craft. Different problem.',
     seeSectors: 'See all industries',
     sectorsChip: 'Industries',
-    rowsResources: 'Process, glossary and contact',
+    rowsResources: 'Glossary and free dental software',
     rowsPricing: 'How a quote gets written',
-    resourcesCap: 'Process, glossary, questions and contact · 5',
+    resourcesCap: 'Process, glossary, comparisons and free dental software · 7',
   },
 }[lang];
 
@@ -132,6 +132,8 @@ const resourceText = {
     ['Precios', 'Cómo se escribe un presupuesto'],
     ['Cómo trabajamos', 'Construir, desplegar, operar'],
     ['Glosario', 'Las siglas, explicadas sin jerga'],
+    ['Comparativas', 'Tauri o Electron, nativa o multiplataforma…'],
+    ['Programa dental gratis', 'VeodarDental, para clínicas dentales'],
     ['Preguntas frecuentes', 'Lo que nos preguntan siempre'],
     ['Contacto', 'El siguiente paso, por correo'],
   ],
@@ -139,6 +141,8 @@ const resourceText = {
     ['Pricing', 'How a quote gets written'],
     ['How we work', 'Build, deploy, operate'],
     ['Glossary', 'The acronyms, explained plainly'],
+    ['Comparisons', 'Tauri vs Electron, native vs cross-platform…'],
+    ['Free dental software', 'VeodarDental, for dental clinics'],
     ['FAQ', 'What we always get asked'],
     ['Contact', 'The next step, by email'],
   ],
@@ -147,6 +151,8 @@ const resources = [
   { href: pathTo('precios', lang), icon: 'tag' },
   { href: pathTo('home', lang, 'proceso'), icon: 'compass' },
   { href: pathTo('glosario', lang), icon: 'layers' },
+  { href: pathTo('comparativas', lang), icon: 'sliders' },
+  { href: pathTo('dentalGratis', lang), icon: 'cross' },
   { href: pathTo('home', lang, 'preguntas'), icon: 'search' },
   { href: pathTo('contacto', lang), icon: 'mail' },
 ].map((item, i) => ({ ...item, name: resourceText[i][0], desc: resourceText[i][1] }));
@@ -500,7 +506,7 @@ const tintBg: Record<string, string> = {
         <div class="wrap"><button type="button" class="ms-back" data-back><Icon name="chevron" size={17} class="ms-chev-back" /> {T.menu}</button></div>
       </div>
       <div class="wrap">
-        <h2 class="ms-head"><span>{T.services}</span></h2>
+        <p class="ms-head"><span>{T.services}</span></p>
         <p class="ms-head-cap">{T.engineering} · {engineering.length}</p>
         <ul class="ms-tiles">
           {
@@ -554,7 +560,7 @@ const tintBg: Record<string, string> = {
         <div class="wrap"><button type="button" class="ms-back" data-back><Icon name="chevron" size={17} class="ms-chev-back" /> {T.menu}</button></div>
       </div>
       <div class="wrap">
-        <h2 class="ms-head"><span>{T.solutions}</span></h2>
+        <p class="ms-head"><span>{T.solutions}</span></p>
         <p class="ms-head-cap">{T.byArea} · {areas.length}</p>
         <ul class="ms-rows">
           {
@@ -584,7 +590,7 @@ const tintBg: Record<string, string> = {
         <div class="wrap"><button type="button" class="ms-back" data-back><Icon name="chevron" size={17} class="ms-chev-back" /> {T.menu}</button></div>
       </div>
       <div class="wrap">
-        <h2 class="ms-head"><span>{T.sectors}</span></h2>
+        <p class="ms-head"><span>{T.sectors}</span></p>
         <p class="ms-head-cap">{T.rowsSectors}</p>
         <ul class="ms-tiles">
           {
@@ -610,7 +616,7 @@ const tintBg: Record<string, string> = {
         <div class="wrap"><button type="button" class="ms-back" data-back><Icon name="chevron" size={17} class="ms-chev-back" /> {T.menu}</button></div>
       </div>
       <div class="wrap">
-        <h2 class="ms-head"><span>{T.resources}</span></h2>
+        <p class="ms-head"><span>{T.resources}</span></p>
         <p class="ms-head-cap">{T.resourcesCap}</p>
         <ul class="ms-rows">
           {

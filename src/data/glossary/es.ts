@@ -480,6 +480,7 @@ export const termsEs: Record<string, TermText> = {
       'Automatizarla tiene dos partes. La entrada de datos: recibir los movimientos por conexión directa con el banco u open banking, en lugar de descargar ficheros. Y el emparejamiento: reglas exactas para lo evidente y, para lo demás, una propuesta razonada que una persona acepta o corrige. Lo que el sistema no reconoce debe quedar a la vista, nunca forzado.',
     ],
     use: 'En nuestros proyectos, las reglas resuelven lo exacto, la IA propone el resto con su explicación y lo dudoso va a una bandeja de revisión. Cada emparejamiento queda registrado con quién lo aprobó.',
+    match: ['conciliación bancaria', 'conciliación de bancos'],
   },
   dora: {
     name: 'DORA',
@@ -504,7 +505,7 @@ export const termsEs: Record<string, TermText> = {
     desc: 'Verifactu es el sistema español que obliga a que los programas de facturación generen un registro inalterable de cada factura y puedan remitirlo a Hacienda.',
     def: 'Verifactu es el nombre con el que se conoce el sistema español que obliga a que los programas de facturación generen un registro inalterable de cada factura y puedan remitirlo a la Agencia Tributaria.',
     body: [
-      'Nace del reglamento de sistemas informáticos de facturación, aprobado por el Real Decreto 1007/2023. Cada factura emitida genera un registro encadenado con el anterior mediante una huella digital, de modo que no se puede borrar ni alterar sin dejar rastro, e incorpora un código QR. El programa puede enviar esos registros a la Agencia Tributaria en el momento —la modalidad «VERI*FACTU»— o conservarlos con garantías para entregarlos si se requieren.',
+      'Nace del reglamento de sistemas informáticos de facturación, aprobado por el Real Decreto 1007/2023. Cada factura emitida genera un registro encadenado con el anterior mediante una huella digital, de modo que no se puede borrar ni alterar sin dejar rastro, e incorpora un código QR. El programa puede enviar esos registros a la Agencia Tributaria al momento —la modalidad «VERI*FACTU»— o guardarlos con garantías para entregarlos si se piden.',
       'Afecta a empresas y autónomos que facturan con un programa informático y no están ya en el Suministro Inmediato de Información. Las fechas de obligación se han aplazado varias veces, así que conviene comprobar el calendario vigente en la sede de la Agencia Tributaria antes de planificar. La obligación técnica recae en el software: quien desarrolla o adapta un programa de facturación tiene que cumplir las especificaciones y declararlo.',
     ],
     use: 'En el software a medida que emite facturas preferimos integrar un motor de facturación que ya cumple el reglamento antes que reimplementarlo, y dejamos la aplicación preparada para la modalidad que elija la empresa.',
@@ -545,6 +546,40 @@ export const termsEs: Record<string, TermText> = {
       ['Requisito', 'Contrato escrito entre responsable y encargado'],
     ],
     match: ['encargado del tratamiento', 'encargados del tratamiento'],
+  },
+  odontograma: {
+    name: 'Odontograma',
+    title: 'Qué es un odontograma y cómo se lee',
+    desc: 'El odontograma es el dibujo de la boca en la historia clínica dental: cada pieza y cada cara, con lo que tiene, lo que hay que tratar y lo ya hecho.',
+    def: 'El odontograma es el dibujo de la boca en la historia clínica dental: cada pieza y cada cara, con lo que el paciente ya tenía, lo que hay que tratar y lo que se ha hecho.',
+    body: [
+      'Cada diente se nombra con dos cifras según la notación FDI (norma ISO 3950): la primera es el cuadrante —del 1 al 4 en la dentición permanente, del 5 al 8 en la temporal— y la segunda, la posición de la pieza contando desde la línea media. El 11 es el incisivo central superior derecho y el 48, la muela del juicio inferior derecha. Así cualquier dentista lee la misma ficha sin dudar de qué pieza se habla.',
+      'Cada pieza se divide en caras: mesial, distal, oclusal (incisal en los dientes de delante), vestibular y lingual o palatina. Sobre ellas se anotan caries, obturaciones, endodoncias, coronas, implantes o ausencias, y cada anotación se distingue por su estado: previo, previsto o realizado. Los colores cambian de una clínica a otra; lo que importa es que el estado de cada cara se lea de un vistazo y que el presupuesto salga de lo previsto.',
+    ],
+    use: 'En VeodarDental, el programa de gestión dental gratis que hacemos, el odontograma marca por caras lo previsto, lo realizado y lo previo de cada pieza, con su doctor y su tarifa, en vista clara o de radiografía y con dentición temporal.',
+    facts: [
+      ['Notación', 'FDI, norma ISO 3950'],
+      ['Piezas', '32 permanentes y 20 temporales'],
+      ['Caras', 'Mesial, distal, oclusal o incisal, vestibular y lingual o palatina'],
+    ],
+    match: ['odontograma', 'odontogramas'],
+  },
+  periodontograma: {
+    name: 'Periodontograma',
+    title: 'Qué es un periodontograma y qué se mide',
+    desc: 'El periodontograma es la ficha de las encías y el hueso que sujetan cada diente: profundidad de sondaje, sangrado, placa, recesión, furca y movilidad.',
+    def: 'El periodontograma es la ficha del estado de las encías y el hueso que sujetan cada diente: la profundidad de sondaje en seis puntos de cada pieza, el sangrado, la placa, la recesión, la furca y la movilidad.',
+    body: [
+      'Se hace con una sonda periodontal milimetrada. En cada diente se mide en seis puntos, tres por la cara vestibular y tres por la lingual o palatina (mesial, central y distal), la profundidad del surco o de la bolsa. Una profundidad de hasta unos 3 mm suele corresponder a una encía sana; a partir de 4 mm se habla de bolsa periodontal. Sumando la recesión de la encía se obtiene el nivel de inserción clínica, que indica cuánto soporte ha perdido la pieza.',
+      'Su valor está en la comparación: un sondaje aislado dice cómo está la boca hoy, y dos sondajes separados por meses dicen si el tratamiento funciona o si la enfermedad avanza. Con los mismos datos se calculan los índices de placa y de sangrado que se enseñan al paciente en cada revisión.',
+    ],
+    useTitle: 'El periodontograma en un proyecto',
+    use: 'En VeodarDental, el programa de gestión dental gratis que hacemos, el periodontograma recoge sondaje, sangrado, placa, recesión, furca y movilidad, lo compara con el sondaje anterior, calcula solo los índices de placa y sangrado y se puede dictar por voz.',
+    facts: [
+      ['Puntos por diente', '6: tres vestibulares y tres linguales o palatinos'],
+      ['Se registra', 'Sondaje, sangrado, placa, recesión, furca y movilidad'],
+    ],
+    match: ['periodontograma', 'periodontogramas'],
   },
   bc3: {
     name: 'BC3',

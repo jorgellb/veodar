@@ -479,6 +479,7 @@ export const termsEn: Record<string, TermText> = {
       "Automating it has two parts. Data intake: receiving transactions through a direct bank connection or open banking instead of downloading files. And matching: exact rules for the obvious and, for the rest, a reasoned proposal that a person accepts or corrects. What the system doesn’t recognize should stay visible, never be forced.",
     ],
     use: "In our projects, rules resolve the exact matches, the AI proposes the rest with its explanation, and anything doubtful goes to a review queue. Every match is logged with who approved it.",
+    match: ['bank reconciliation'],
   },
   dora: {
     name: "DORA",
@@ -544,6 +545,40 @@ export const termsEn: Record<string, TermText> = {
       ["Requirement", "A written contract between controller and processor"],
     ],
     match: ["data processor", "data processors"],
+  },
+  odontograma: {
+    name: "Odontogram",
+    long: "Dental chart",
+    title: "What Is an Odontogram and How Do You Read It?",
+    desc: "An odontogram is the chart of the mouth in a dental record: each tooth and each surface, with what is there, what needs treating and what has been done.",
+    def: "An odontogram is the chart of the mouth in a dental record: each tooth and each of its surfaces, with what the patient already had, what needs treating and what has been done.",
+    body: [
+      "Each tooth is named with two digits under FDI notation (ISO 3950): the first is the quadrant—1 to 4 for permanent teeth, 5 to 8 for primary teeth—and the second the tooth’s position counting from the midline. Tooth 11 is the upper right central incisor and 48 the lower right wisdom tooth. That way any dentist reads the same chart with no doubt about which tooth is meant.",
+      "Each tooth is split into surfaces: mesial, distal, occlusal (incisal on front teeth), buccal or labial, and lingual or palatal. Caries, fillings, root canals, crowns, implants or missing teeth are marked on them, and each mark carries its status: existing, planned or done. Colours vary from clinic to clinic; what matters is that each surface’s status reads at a glance and that the treatment plan comes from what is planned.",
+    ],
+    use: "In VeodarDental, the free dental practice management software we make, the odontogram marks what is planned, done and existing on each tooth by surface, with its dentist and fee, in a light or X-ray view and with primary dentition.",
+    facts: [
+      ["Notation", "FDI, ISO 3950"],
+      ["Teeth", "32 permanent and 20 primary"],
+      ["Surfaces", "Mesial, distal, occlusal or incisal, buccal and lingual or palatal"],
+    ],
+    match: ["odontogram", "odontograms", "dental chart"],
+  },
+  periodontograma: {
+    name: "Periodontal chart",
+    title: "What Is a Periodontal Chart and What Does It Measure?",
+    desc: "A periodontal chart records the gums and bone that hold each tooth: probing depth, bleeding, plaque, recession, furcation and mobility.",
+    def: "A periodontal chart records the state of the gums and bone that hold each tooth: probing depth at several points on each tooth, bleeding, plaque, recession, furcation involvement and mobility.",
+    body: [
+      "It is taken with a millimetre periodontal probe. On each tooth the depth of the sulcus or pocket is measured at six sites, three on the buccal side and three on the lingual or palatal side (mesial, middle and distal). A depth up to about 3 mm usually means healthy gums; from 4 mm on it is called a periodontal pocket. Adding the gum recession gives the clinical attachment level, which shows how much support the tooth has lost.",
+      "Its value is in the comparison: a single exam says how the mouth is today, and two exams months apart say whether treatment is working or the disease is advancing. The same data gives the plaque and bleeding indices shown to the patient at each check-up.",
+    ],
+    use: "In VeodarDental, the free dental practice management software we make, the periodontal chart records probing depth, bleeding, plaque, recession, furcation and mobility, compares them with the previous exam, works out the plaque and bleeding indices and can be dictated.",
+    facts: [
+      ["Sites per tooth", "6: three buccal and three lingual or palatal"],
+      ["Recorded", "Probing depth, bleeding, plaque, recession, furcation and mobility"],
+    ],
+    match: ["periodontal chart", "periodontal charts", "periodontal charting"],
   },
   bc3: {
     name: "BC3 file",

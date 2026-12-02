@@ -1,0 +1,148 @@
+---
+// The comparisons, all of them: one row per "X or Y?" question, with the line that says
+// what it decides.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { comparisonsFor } from '../data/comparisons';
+import { breadcrumbLd, site } from '../data/site';
+import { compareHref, langOf, pathTo } from '../i18n';
+import { UPDATED } from '../data/updated';
+
+const lang = langOf(Astro.url);
+const all = comparisonsFor(lang);
+const T = {
+  es: {
+    home: 'Inicio',
+    name: 'Comparativas',
+    crumbs: 'Migas de pan',
+    title: 'Comparativas: qué tecnología o programa elegir',
+    description: 'Comparativas para decidir antes de encargar: Tauri o Electron, app nativa o multiplataforma, WordPress o Astro, Node.js o Python y software a medida.',
+    h1: 'Comparativas para decidir qué tecnología elegir',
+    lead: 'Antes de encargar un proyecto suele aparecer la misma pregunta con otro nombre: ¿esto o aquello? Cada comparativa empieza por la respuesta corta, pone las dos opciones lado a lado y dice cuándo conviene cada una.',
+    list: 'Comparativas',
+    read: 'Leer la comparativa',
+    catalog: 'Comparativas de Veodar',
+  },
+  en: {
+    home: 'Home',
+    name: 'Comparisons',
+    crumbs: 'Breadcrumb',
+    title: 'Comparisons: which technology or program to choose',
+    description: 'Comparisons to decide before commissioning: Tauri or Electron, native or cross-platform, WordPress or Astro, Node.js or Python, and custom software.',
+    h1: 'Comparisons to decide which technology to choose',
+    lead: 'Before commissioning a project, the same question keeps coming up under another name: this or that? Each comparison starts with the short answer, puts the two options side by side and says when each one fits.',
+    list: 'Comparisons',
+    read: 'Read the comparison',
+    catalog: 'Veodar comparisons',
+  },
+}[lang];
+const crumbs = [
+  { name: T.home, path: pathTo('home', lang) },
+  { name: T.name, path: pathTo('comparativas', lang) },
+];
+const ld = [
+  breadcrumbLd(crumbs),
+  {
+    '@type': 'ItemList',
+    name: T.catalog,
+    itemListElement: all.map((c, index) => ({ '@type': 'ListItem', position: index + 1, name: c.h1, url: new URL(compareHref(c.id, lang), site.url).href })),
+  },
+];
+---
+
+<BaseLayout title={T.title} description={T.description} jsonLd={ld} pageType="CollectionPage" updated={UPDATED.comparisons}>
+  <section class="pt-8 pb-12 md:pt-12 md:pb-16" data-trunk-start="0.5">
+    <div class="wrap">
+      <nav aria-label={T.crumbs} class="font-mono text-[12px] tracking-[0.04em] text-muted">
+        <ol class="flex flex-wrap items-center gap-2">
+          {
+            crumbs.map((crumb, index) => (
+              <li class="flex items-center gap-2">
+                {index > 0 && <span aria-hidden="true">/</span>}
+                {index < crumbs.length - 1 ? (
+                  <a href={crumb.path} class="hover:text-ink">
+                    {crumb.name}
+                  </a>
+                ) : (
+                  <span aria-current="page" class="text-ink">
+                    {crumb.name}
+                  </span>
+                )}
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+      <p class="eyebrow mt-10" data-reveal>{T.name} · {all.length}</p>
+      <h1 class="display h-xl mt-5 max-w-[16ch]" data-reveal style="--d:60ms">{T.h1}</h1>
+      <p class="lead mt-7 max-w-[58ch]" data-reveal style="--d:120ms">{T.lead}</p>
+    </div>
+  </section>
+
+  <section class="pb-24 md:pb-32" aria-label={T.list}>
+    <div class="wrap">
+      <ul class="grid gap-4 md:grid-cols-2">
+        {
+          all.map((c, index) => (
+            <li data-reveal style={`--d:${(index % 2) * 60}ms`}>
+              <article class="cmpi tile" data-node>
+                <p class="eyebrow">{c.kicker}</p>
+                <h2 class="display h-md mt-4">
+                  <a href={compareHref(c.id, lang)} class="cmpi-link">
+                    {c.h1}
+                  </a>
+                </h2>
+                <p class="cmpi-text">{c.short.text}</p>
+                <p class="cmpi-more" aria-hidden="true">
+                  {T.read} <Icon name="arrow" size={15} />
+                </p>
+              </article>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .cmpi {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 28px;
+  }
+  /* The whole card opens the comparison; the link stays on the heading for readers. */
+  .cmpi-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .cmpi-link:focus-visible {
+    outline: none;
+  }
+  .cmpi:has(.cmpi-link:focus-visible) {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  .cmpi-text {
+    margin-top: 1rem;
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--color-ink-2);
+  }
+  .cmpi-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: auto;
+    padding-top: 1.4rem;
+    font-size: 14px;
+    font-weight: 560;
+  }
+</style>

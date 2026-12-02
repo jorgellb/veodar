@@ -284,7 +284,7 @@ export const desktopEs: Record<DesktopTechId, TechText> = {
     faq: [
       {
         q: '¿En qué se diferencia Tauri de Electron?',
-        a: 'Electron lleva dentro su propio navegador y Node.js; Tauri usa el navegador del sistema y pone la lógica en Rust. El resultado es un instalador mucho más ligero y menos memoria en uso, a cambio de comprobar la interfaz en el motor web de cada sistema. Electron sigue siendo razonable para apps que ya existen o que dependen de su ecosistema.',
+        a: 'Electron lleva dentro su propio navegador y Node.js; Tauri usa el navegador del sistema y pone la lógica en Rust. El resultado es un instalador mucho más ligero y menos memoria en uso, a cambio de comprobar la interfaz en el motor web de cada sistema. Electron sigue siendo razonable para apps que ya existen o que dependen de su ecosistema. La comparativa Tauri o Electron lo repasa punto por punto.',
       },
       {
         q: '¿Tengo que saber Rust para mantener la app?',
@@ -1034,7 +1034,7 @@ export const desktopEs: Record<DesktopTechId, TechText> = {
     faq: [
       {
         q: '¿.NET o Tauri para una aplicación nueva?',
-        a: 'Si solo se va a usar en Windows, es de gestión y tiene muchas pantallas de datos, .NET suele ser lo más directo. Si tiene que funcionar también en macOS o Linux, o reutilizar una interfaz web, Tauri encaja mejor. Lo decidimos con el caso delante, y a veces conviven: interfaz en .NET y cálculo en Rust.',
+        a: 'Si solo se va a usar en Windows, es de gestión y tiene muchas pantallas de datos, .NET suele ser lo más directo. Si tiene que funcionar también en macOS o Linux, o reutilizar una interfaz web, Tauri encaja mejor. Lo decidimos con el caso delante, y a veces conviven: interfaz en .NET y cálculo en Rust. Más en la comparativa .NET o Tauri.',
       },
       {
         q: '¿Mi aplicación en Windows Forms tiene futuro?',

@@ -178,7 +178,7 @@ export const pagesB: Page[] = [
   },
   {
     slug: 'contacto',
-    title: 'Contact: Tell Us About Your Project',
+    title: 'Contact: Get a Quote for Custom Software and AI',
     description:
       "Tell us this week's manual process, by form or at info@veodar.com. We'll say whether it's a web, desktop, mobile or AI automation job, and if it fits.",
     h1: "This week's busywork, in one message",

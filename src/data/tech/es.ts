@@ -291,7 +291,7 @@ export const techEs: Record<WebTechId, TechText> = {
       },
       {
         q: '¿Puedo seguir editando el contenido en WordPress?',
-        a: 'Sí. WordPress puede quedarse como gestor y Astro encargarse de mostrar las páginas. Hay que revisar qué plugins dependen del tema actual, porque dejarán de pintarse en la web pública.',
+        a: 'Sí. WordPress puede quedarse como gestor y Astro encargarse de mostrar las páginas. Hay que revisar qué plugins dependen del tema actual, porque dejarán de pintarse en la web pública. La comparativa WordPress o Astro lo repasa punto por punto.',
       },
       {
         q: '¿Qué se pierde en una migración?',
@@ -587,7 +587,7 @@ export const techEs: Record<WebTechId, TechText> = {
     faq: [
       {
         q: '¿Qué diferencia hay entre React y Next.js?',
-        a: 'React es la biblioteca con la que se construye la interfaz. Next.js es un framework que usa React y le añade rutas, generación de páginas en el servidor y funciones de servidor. Una aplicación Next.js es, por dentro, una aplicación React con esas piezas alrededor.',
+        a: 'React es la biblioteca con la que se construye la interfaz. Next.js es un framework que usa React y le añade rutas, generación de páginas en el servidor y funciones de servidor. Una aplicación Next.js es, por dentro, una aplicación React con esas piezas alrededor. La comparativa React o Next.js explica cuándo compensa cada uno.',
       },
       {
         q: '¿Usar Next.js garantiza posicionar en buscadores?',
@@ -746,7 +746,7 @@ export const techEs: Record<WebTechId, TechText> = {
       },
       {
         q: '¿Node.js o Python para el backend?',
-        a: 'Los dos sirven. Node.js encaja bien cuando hay muchas conexiones y avisos que atender, y cuando el equipo ya trabaja con JavaScript. Python suele ser mejor elección para tratar datos y generar informes. A menudo conviven en el mismo proyecto.',
+        a: 'Los dos sirven. Node.js encaja bien cuando hay muchas conexiones y avisos que atender, y cuando el equipo ya trabaja con JavaScript. Python suele ser mejor elección para tratar datos y generar informes. A menudo conviven en el mismo proyecto; la comparativa Node.js o Python recoge los criterios.',
       },
       {
         q: '¿Dónde se ejecuta?',

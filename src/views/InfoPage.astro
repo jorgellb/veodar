@@ -7,6 +7,7 @@ import type { Tint } from '../data/services';
 import { sectorsFor } from '../data/sectors';
 import { sectorAnchor } from '../data/crosslinks';
 import { langOf, pathTo, sectorHref, type PageKey } from '../i18n';
+import { h1KeyOf } from '../data/h1-keys';
 
 interface Props {
   id: 'soluciones' | 'precios' | 'contacto';
@@ -87,6 +88,10 @@ const props = {
   description: page.description,
   kicker: extra.kicker,
   h1: page.h1,
+  h1Key: h1KeyOf(id, lang),
+  // «Cómo se presupuesta un proyecto» fits two lines by a hair in Fraunces and takes three
+  // in the fallback: in 12ch it takes three in both, and nothing jumps when the font loads.
+  h1Max: id === 'precios' && lang === 'es' ? 12 : undefined,
   lead: page.lead,
   blocks: page.blocks,
   faq: page.faq,

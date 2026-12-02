@@ -4,11 +4,12 @@ import DocPage from '../components/DocPage.astro';
 import { sectorsFor, type Sector } from '../data/sectors';
 import { servicesFor, serviceHref } from '../data/services';
 import { pairText, sectorAnchor, servicesOfSector, siblings } from '../data/crosslinks';
-import { termsOfSector } from '../data/glossary';
+import { termOfStack, termsOfSector } from '../data/glossary';
 import { site } from '../data/site';
 import { langOf, pathTo, sectorHref, termHref } from '../i18n';
 import { sectorUpdated } from '../data/updated';
 import Promo from '../components/veodardental/Promo.astro';
+import { h1KeyOf } from '../data/h1-keys';
 
 interface Props {
   sector: Sector;
@@ -76,6 +77,13 @@ const nearSectors = (siblings[sector.id] ?? []).map((id, index) => {
   const other = sectors.find((s) => s.id === id)!;
   return { href: sectorHref(other.id, lang), anchor: sectorAnchor(other.id, lang, at + index + 1), text: other.menu, icon: other.icon, tint: other.tint };
 });
+// The systems of the sector that the glossary explains (MES, SGA, TPV…) link to their term.
+const stackHrefs = Object.fromEntries(
+  sector.stack.flatMap((label) => {
+    const term = termOfStack(label, lang);
+    return term ? [[label, termHref(term, lang)]] : [];
+  }),
+);
 // Glossary terms that belong to this sector.
 const glossary = termsOfSector(sector.id, lang).map((term) => ({ href: termHref(term.id, lang), anchor: term.name, text: term.long ?? term.title, icon: 'layers' }));
 const prevSector = sectors[(at - 1 + sectors.length) % sectors.length];
@@ -109,6 +117,8 @@ const serviceLd = {
   description={sector.description}
   kicker={sector.kicker}
   h1={sector.h1}
+  h1Key={h1KeyOf(`sector:${sector.id}`, lang)}
+  stackHrefs={stackHrefs}
   lead={sector.lead}
   blocks={sector.blocks}
   faq={sector.faq}

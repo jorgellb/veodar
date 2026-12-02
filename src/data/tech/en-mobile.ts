@@ -145,7 +145,7 @@ export const mobileEn: Record<MobileTechId, TechText> = {
       },
       {
         q: 'React Native, or a native app in Swift and Kotlin?',
-        a: 'It depends on how much of the app is shared. If almost everything is screens and data, one codebase saves duplicated work. If the app lives off a feature very specific to one system, the watch or a rugged work device for example, going native usually pays off. We weigh it with you on the actual case.',
+        a: 'It depends on how much of the app is shared. If almost everything is screens and data, one codebase saves duplicated work. If the app lives off a feature very specific to one system, the watch or a rugged work device for example, going native usually pays off. We weigh it with you on the actual case; our native vs cross-platform comparison sets out the criteria.',
       },
       {
         q: 'Is Expo required?',

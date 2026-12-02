@@ -323,7 +323,7 @@ export const sectors: Sector[] = [
     figure: 'frontdesk',
     sceneTitle: 'Agenda de recepción',
     sceneCaption:
-      'Una cita cancelada libera su hueco y la lista de espera avanza sola: el primero recibe la oferta en el móvil, confirma y firma. El archivo solo se abre con llave y cada acceso queda impreso.',
+      'Una cita anulada libera su hueco y la lista de espera avanza: el primero recibe la oferta en el móvil, confirma y firma. El archivo se abre solo con llave y cada acceso se imprime.',
     stack: ['Gestión clínica', 'Agenda online', 'WhatsApp Business', 'SMS', 'Firma electrónica', 'Pasarela de pago'],
     kicker: 'Sector · Salud',
     title: 'Software e IA para clínicas y centros de salud',
@@ -385,6 +385,10 @@ export const sectors: Sector[] = [
       {
         q: '¿La IA puede contestar dudas de los pacientes?',
         a: 'Solo las administrativas: horarios, cómo llegar, qué documentos traer o cómo cambiar una cita. Las preguntas clínicas pasan siempre a un profesional.',
+      },
+      {
+        q: '¿Tenéis un programa para clínicas dentales?',
+        a: 'Sí, VeodarDental, hecho por nosotros: agenda, historia clínica con odontograma, presupuestos, facturas VERI*FACTU y radiología. Es un programa de gestión dental gratis; lo que se paga, solo si se pide, es instalarlo, pasar los datos del programa anterior, el servidor y el soporte.',
       },
       {
         q: '¿Por dónde se empieza?',

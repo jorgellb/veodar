@@ -46,6 +46,8 @@ interface Props {
    * page jumps when they arrive. A narrower box breaks it the same way in both.
    */
   h1Max?: number;
+  /** The keyword line over the headline, when the headline is a brand line (src/data/h1-keys.ts). */
+  h1Key?: string;
   tint?: Tint;
   extraLd?: Record<string, unknown>[];
   /** schema.org type of the page (WebPage, ContactPage, CollectionPage…). */
@@ -145,8 +147,18 @@ const ld = [breadcrumbLd(p.crumbs), faqLd(p.faq), ...(p.extraLd ?? [])];
       <div class:list={['mt-10 grid gap-12 lg:gap-14', aside ? 'hero-aside items-start lg:grid-cols-[1fr_1.12fr]' : 'items-center lg:grid-cols-[1fr_1.05fr]']}>
         <div class="hero-text">
           <p class="eyebrow" data-reveal>{p.kicker}</p>
-          <h1 class="display h-xl mt-5 max-w-[14ch]" data-reveal style={`--d:60ms${p.h1Max ? `;max-width:${p.h1Max}ch` : ''}`}>
-            {p.h1}
+          <h1 class="display h-xl mt-5" data-reveal style="--d:60ms">
+            {
+              p.h1Key && (
+                <span class="h1-key">
+                  {p.h1Key}
+                  <span class="sr-only">: </span>
+                </span>
+              )
+            }
+            <span class="block max-w-[14ch]" style={p.h1Max ? `max-width:${p.h1Max}ch` : undefined}>
+              {p.h1}
+            </span>
           </h1>
           <p class="lead mt-7 max-w-[56ch]" data-reveal style="--d:120ms" set:html={linkify(p.lead, lang, Astro.url.pathname, 1, false)} />
           {

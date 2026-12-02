@@ -20,13 +20,15 @@ export type TermText = {
   body: string[];
   /** How it shows up in a project of ours. */
   use: string;
+  /** Heading over `use`, when "<name> en un proyecto" breaks differently once the web font loads. */
+  useTitle?: string;
   /** Hard facts for the card beside the text: [label, value]. */
   facts?: [string, string][];
   /** Phrases in running text that link to this term (all-caps ones match case-sensitively). */
   match?: string[];
 };
 
-export type CategoryId = 'ia' | 'web' | 'seo' | 'planta' | 'comercio' | 'finanzas' | 'oficio';
+export type CategoryId = 'ia' | 'web' | 'seo' | 'planta' | 'comercio' | 'finanzas' | 'salud' | 'oficio';
 
 export const categories: { id: CategoryId; es: string; en: string }[] = [
   { id: 'ia', es: 'IA y automatización', en: 'AI and automation' },
@@ -35,6 +37,7 @@ export const categories: { id: CategoryId; es: string; en: string }[] = [
   { id: 'planta', es: 'Industria y logística', en: 'Manufacturing and logistics' },
   { id: 'comercio', es: 'Comercio y hostelería', en: 'Retail and hospitality' },
   { id: 'finanzas', es: 'Finanzas y cumplimiento', en: 'Finance and compliance' },
+  { id: 'salud', es: 'Salud y clínicas', en: 'Healthcare and clinics' },
   { id: 'oficio', es: 'Obra, energía, formación y despachos', en: 'Construction, energy, training and law' },
 ];
 
@@ -95,6 +98,9 @@ const meta: Meta[] = [
   { id: 'verifactu', cat: 'finanzas', services: ['desarrollo-web', 'aplicaciones-escritorio'], sectors: ['despachos-profesionales', 'retail-ecommerce', 'hosteleria-turismo'], see: ['tpv', 'conciliacion-bancaria'] },
   { id: 'datos-de-categoria-especial', cat: 'finanzas', services: ['desarrollo-web', 'automatizaciones-ia'], sectors: ['salud', 'seguros'], see: ['encargado-del-tratamiento', 'human-in-the-loop'] },
   { id: 'encargado-del-tratamiento', cat: 'finanzas', services: ['desarrollo-web', 'automatizaciones-ia'], sectors: ['salud', 'despachos-profesionales', 'educacion'], see: ['datos-de-categoria-especial', 'dora'] },
+  // Salud y clínicas
+  { id: 'odontograma', cat: 'salud', services: ['aplicaciones-escritorio'], sectors: ['salud'], see: ['periodontograma', 'datos-de-categoria-especial', 'verifactu'] },
+  { id: 'periodontograma', cat: 'salud', services: ['aplicaciones-escritorio'], sectors: ['salud'], see: ['odontograma', 'datos-de-categoria-especial'], wiki: { en: 'Periodontal_charting' } },
   // Obra, energía, formación y despachos
   { id: 'bc3', cat: 'oficio', services: ['desarrollo-web'], sectors: ['inmobiliaria-construccion'], see: ['certificacion-de-obra'] },
   { id: 'certificacion-de-obra', cat: 'oficio', services: ['aplicaciones-moviles', 'desarrollo-web'], sectors: ['inmobiliaria-construccion'], see: ['bc3', 'offline-first'] },
@@ -134,3 +140,22 @@ export function termsOfService(service: string, lang: Lang, max = 8) {
 }
 /** Terms used in a sector. */
 export const termsOfSector = (sector: string, lang: Lang, max = 9) => termsFor(lang).filter((term) => term.sectors.includes(sector)).slice(0, max);
+
+// System names of a sector or service list that are worded differently from the term
+// they belong to ("Proveedor KYC" is about KYC, "SES.HOSPEDAJES" is the traveller register).
+const STACK_ALIASES: Record<string, string> = {
+  'Open banking (PSD2)': 'psd2-open-banking',
+  'Proveedor KYC': 'kyc',
+  'KYC provider': 'kyc',
+  'SES.HOSPEDAJES': 'registro-de-viajeros',
+};
+/**
+ * The glossary term behind a name in a list of systems ("MES", "TPV", "Channel manager"),
+ * so the chip can link to the page that explains it. A name matches a term's name or one
+ * of its phrases: written exactly when it is all capitals (an acronym), in any case otherwise.
+ */
+export function termOfStack(label: string, lang: Lang): string | undefined {
+  if (STACK_ALIASES[label]) return STACK_ALIASES[label];
+  const same = (a: string, b: string) => (/[a-z]/.test(b) ? a.toLowerCase() === b.toLowerCase() : a === b);
+  return termsFor(lang).find((term) => [term.name, ...(term.match ?? [])].some((name) => same(label, name)))?.id;
+}

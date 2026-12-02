@@ -9,7 +9,7 @@
 // inside headings.
 
 import { termsFor } from '../data/glossary';
-import { pathTo, sectorHref, serviceHref, techHref, termHref, type Lang } from './index';
+import { compareHref, pathTo, sectorHref, serviceHref, techHref, termHref, type Lang } from './index';
 
 /**
  * `exact` matches the term only as written (a name: "React" but not "react");
@@ -27,6 +27,16 @@ const svc = (id: string, lang: Lang) => serviceHref(id, lang);
 const rules = (lang: Lang): Rule[] =>
   lang === 'es'
     ? [
+        // The comparisons, by the question they answer: before any other rule, so a
+        // technology or service named inside the question does not take the link.
+        { to: compareHref('tauri-o-electron', lang), terms: ['Tauri o Electron'], exact: true },
+        { to: compareHref('app-nativa-o-multiplataforma', lang), terms: ['app nativa o multiplataforma'] },
+        { to: compareHref('app-o-web-progresiva', lang), terms: ['app o web progresiva'] },
+        { to: compareHref('software-a-medida-o-estandar', lang), terms: ['software a medida o estándar'] },
+        { to: compareHref('wordpress-o-astro', lang), terms: ['WordPress o Astro'], exact: true },
+        { to: compareHref('react-o-nextjs', lang), terms: ['React o Next.js'], exact: true },
+        { to: compareHref('nodejs-o-python', lang), terms: ['Node.js o Python'], exact: true },
+        { to: compareHref('dotnet-o-tauri', lang), terms: ['.NET o Tauri'], exact: true },
         { to: svc('automatizaciones-ia', lang), terms: ['automatizaciones con IA', 'automatización con IA', 'agentes de IA', 'automatización', 'la IA'] },
         { to: svc('desarrollo-web', lang), terms: ['desarrollo web a medida', 'portales de clientes', 'portal de clientes', 'áreas privadas', 'desarrollo web', 'portal'] },
         { to: svc('aplicaciones-moviles', lang), terms: ['aplicaciones móviles', 'aplicación móvil', 'apps móviles', 'app móvil'] },
@@ -46,7 +56,9 @@ const rules = (lang: Lang): Rule[] =>
         { to: sectorHref('retail-ecommerce', lang), terms: ['retail y ecommerce', 'comercio electrónico', 'tienda online'] },
         { to: sectorHref('salud', lang), terms: ['clínicas y centros de salud', 'centros de salud', 'clínicas'] },
         { to: sectorHref('seguros', lang), terms: ['aseguradoras y corredurías', 'corredurías de seguros', 'aseguradoras'] },
-        { to: sectorHref('banca-fintech', lang), terms: ['banca y fintech', 'conciliación bancaria', 'fintech'] },
+        { to: sectorHref('banca-fintech', lang), terms: ['banca y fintech', 'fintech'] },
+        { to: pathTo('veodardental', lang), terms: ['VeodarDental'], exact: true },
+        { to: pathTo('dentalGratis', lang), terms: ['programa de gestión dental gratis', 'programa dental gratis'] },
         { to: sectorHref('inmobiliaria-construccion', lang), terms: ['inmobiliarias y constructoras', 'promotoras', 'constructoras'] },
         { to: sectorHref('energia', lang), terms: ['empresas de energía', 'plantas fotovoltaicas', 'comercializadoras'] },
         { to: sectorHref('educacion', lang), terms: ['centros de formación', 'centros educativos', 'academias'] },
@@ -58,6 +70,14 @@ const rules = (lang: Lang): Rule[] =>
         { to: pathTo('almeria', lang), terms: ['Vera (Almería)', 'provincia de Almería', 'Almería'] },
       ]
     : [
+        { to: compareHref('tauri-o-electron', lang), terms: ['Tauri vs Electron'], exact: true },
+        { to: compareHref('app-nativa-o-multiplataforma', lang), terms: ['native vs cross-platform'] },
+        { to: compareHref('app-o-web-progresiva', lang), terms: ['app vs progressive web app'] },
+        { to: compareHref('software-a-medida-o-estandar', lang), terms: ['custom vs off-the-shelf software'] },
+        { to: compareHref('wordpress-o-astro', lang), terms: ['WordPress vs Astro'], exact: true },
+        { to: compareHref('react-o-nextjs', lang), terms: ['React vs Next.js'], exact: true },
+        { to: compareHref('nodejs-o-python', lang), terms: ['Node.js vs Python'], exact: true },
+        { to: compareHref('dotnet-o-tauri', lang), terms: ['.NET vs Tauri'], exact: true },
         { to: svc('automatizaciones-ia', lang), terms: ['AI automations', 'AI automation', 'AI agents', 'automation', 'the AI'] },
         { to: svc('desarrollo-web', lang), terms: ['custom web development', 'client portals', 'client portal', 'private areas', 'web development', 'portal'] },
         { to: svc('aplicaciones-moviles', lang), terms: ['mobile apps', 'mobile app'] },
@@ -77,7 +97,9 @@ const rules = (lang: Lang): Rule[] =>
         { to: sectorHref('retail-ecommerce', lang), terms: ['retail and ecommerce', 'online store', 'ecommerce'] },
         { to: sectorHref('salud', lang), terms: ['medical practices', 'clinics'] },
         { to: sectorHref('seguros', lang), terms: ['insurers and insurance brokers', 'insurance brokers', 'insurers'] },
-        { to: sectorHref('banca-fintech', lang), terms: ['banking and fintech', 'bank reconciliation', 'fintech'] },
+        { to: sectorHref('banca-fintech', lang), terms: ['banking and fintech', 'fintech'] },
+        { to: pathTo('veodardental', lang), terms: ['VeodarDental'], exact: true },
+        { to: pathTo('dentalGratis', lang), terms: ['free dental practice management software', 'free dental software'] },
         { to: sectorHref('inmobiliaria-construccion', lang), terms: ['real estate agencies', 'construction companies', 'homebuilders'] },
         { to: sectorHref('energia', lang), terms: ['energy companies', 'solar plants', 'energy retailers'] },
         { to: sectorHref('educacion', lang), terms: ['training centers', 'schools and academies', 'academies'] },

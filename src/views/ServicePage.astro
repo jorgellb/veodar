@@ -6,10 +6,12 @@ import Promo from '../components/veodardental/Promo.astro';
 import { serviceHref, servicesFor, type Service } from '../data/services';
 import { sectorsFor } from '../data/sectors';
 import { sectorsOfService } from '../data/crosslinks';
-import { termsOfService } from '../data/glossary';
+import { termOfStack, termsOfService } from '../data/glossary';
 import { site } from '../data/site';
-import { langOf, pathTo, sectorHref, techHref, termHref } from '../i18n';
+import { compareHref, langOf, pathTo, sectorHref, techHref, termHref } from '../i18n';
 import { groupOfService, techOfStack } from '../data/technologies';
+import { h1KeyOf } from '../data/h1-keys';
+import { comparisonsOfService } from '../data/comparisons';
 import { serviceUpdated } from '../data/updated';
 
 interface Props {
@@ -19,11 +21,13 @@ const { service } = Astro.props;
 const lang = langOf(Astro.url);
 const url = new URL(serviceHref(service.slug, lang), site.url).href;
 const T = {
-  es: { home: 'Inicio', services: 'Servicios', techs: 'Tecnologías', vd: 'Caso: VeodarDental', where: 'Por sector', whereTitle: 'Dónde más lo aplicamos', allSectors: 'Todos los sectores', prev: 'Servicio anterior', next: 'Servicio siguiente', pager: 'Otros servicios', terms: 'Glosario', termsTitle: 'Conceptos que conviene conocer', allTerms: 'Ver todo el glosario', audience: 'Empresas de', areas: [{ '@type': 'Country', name: 'España' }, { '@type': 'Place', name: 'Latinoamérica' }, { '@type': 'Place', name: 'Europa' }] },
-  en: { home: 'Home', services: 'Services', techs: 'Technologies', vd: 'Case: VeodarDental', where: 'By industry', whereTitle: 'Where we apply it most', allSectors: 'All industries', prev: 'Previous service', next: 'Next service', pager: 'Other services', terms: 'Glossary', termsTitle: 'Terms worth knowing', allTerms: 'See the whole glossary', audience: 'Companies in', areas: [{ '@type': 'Country', name: 'Spain' }, { '@type': 'Place', name: 'Latin America' }, { '@type': 'Place', name: 'Europe' }] },
+  es: { home: 'Inicio', services: 'Servicios', techs: 'Tecnologías', vd: 'Caso: VeodarDental', where: 'Por sector', whereTitle: 'Dónde más lo aplicamos', allSectors: 'Todos los sectores', prev: 'Servicio anterior', next: 'Servicio siguiente', pager: 'Otros servicios', terms: 'Glosario', termsTitle: 'Conceptos que conviene conocer', allTerms: 'Ver todo el glosario', versus: 'Comparativas', versusTitle: 'Antes de decidir', allVersus: 'Todas las comparativas', audience: 'Empresas de', areas: [{ '@type': 'Country', name: 'España' }, { '@type': 'Place', name: 'Latinoamérica' }, { '@type': 'Place', name: 'Europa' }] },
+  en: { home: 'Home', services: 'Services', techs: 'Technologies', vd: 'Case: VeodarDental', where: 'By industry', whereTitle: 'Where we apply it most', allSectors: 'All industries', prev: 'Previous service', next: 'Next service', pager: 'Other services', terms: 'Glossary', termsTitle: 'Terms worth knowing', allTerms: 'See the whole glossary', versus: 'Comparisons', versusTitle: 'Before you decide', allVersus: 'All comparisons', audience: 'Companies in', areas: [{ '@type': 'Country', name: 'Spain' }, { '@type': 'Place', name: 'Latin America' }, { '@type': 'Place', name: 'Europe' }] },
 }[lang];
 const sectors = sectorsFor(lang);
 const services = servicesFor(lang);
+// The comparisons this service answers ("native or cross-platform?").
+const versus = comparisonsOfService(service.slug, lang).map((c) => ({ href: compareHref(c.id, lang), anchor: c.h1, text: c.card, icon: c.icon, tint: c.tint }));
 // Sectors where this service is used most, each with what it does there.
 const inSectors = sectorsOfService(service.slug, lang).map((item) => {
   const sector = sectors.find((s) => s.id === item.sector)!;
@@ -41,7 +45,15 @@ const group = groupOfService(service.slug, lang);
 // «Aplicaciones móviles» fits beside «para» by a hair with the web font and not with the
 // one shown while it loads: in a narrower box the headline breaks the same way in both.
 const H1_MAX: Record<string, number> = { 'aplicaciones-moviles': 12 };
-const stackHrefs = Object.fromEntries(service.stack.map((label) => [label, techOfStack(label)]).filter(([, id]) => id).map(([label, id]) => [label, techHref(id as string, lang)]));
+// A name in the stack links to its technology page or, failing that, to the glossary term that explains it.
+const stackHrefs = Object.fromEntries(
+  service.stack.flatMap((label) => {
+    const tech = techOfStack(label);
+    if (tech) return [[label, techHref(tech, lang)]];
+    const term = termOfStack(label, lang);
+    return term ? [[label, termHref(term, lang)]] : [];
+  }),
+);
 const serviceLd = {
   '@type': 'Service',
   '@id': `${url}#service`,
@@ -84,10 +96,12 @@ const serviceLd = {
   updated={serviceUpdated(service.slug)}
   stackHrefs={stackHrefs}
   h1Max={lang === 'es' ? H1_MAX[service.slug] : undefined}
+  h1Key={h1KeyOf(`service:${service.slug}`, lang)}
   afterDetail={!!group}
   tocExtra={[...(group ? [{ id: 'tecnologias', label: T.techs }] : []), ...(service.slug === 'aplicaciones-escritorio' ? [{ id: 'veodardental', label: T.vd }] : [])]}
   cross={[
     { id: 'where-title', kicker: T.where, title: T.whereTitle, items: inSectors, allHref: pathTo('sectores', lang), allLabel: T.allSectors },
+    { id: 'versus-title', kicker: T.versus, title: T.versusTitle, items: versus, allHref: pathTo('comparativas', lang), allLabel: T.allVersus },
     { id: 'terms-title', kicker: T.terms, title: T.termsTitle, items: glossary, allHref: pathTo('glosario', lang), allLabel: T.allTerms, columns: 3, compact: true },
   ]}
   pager={{

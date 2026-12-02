@@ -1,0 +1,361 @@
+---
+// One comparison ("Tauri or Electron?"). The answer first, in a box that stands on its
+// own; then the two options side by side in a real table, when to choose each one,
+// the reasoning, the questions and the pages behind it.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CrossLinks from '../components/CrossLinks.astro';
+import Pager from '../components/Pager.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { comparisonsFor, type Comparison } from '../data/comparisons';
+import { servicesFor, serviceHref } from '../data/services';
+import { techById } from '../data/technologies';
+import { termById } from '../data/glossary';
+import { breadcrumbLd, faqLd, site } from '../data/site';
+import { compareHref, langOf, pathTo, techHref, termHref } from '../i18n';
+import { linkify, startLinks } from '../i18n/links';
+import { UPDATED } from '../data/updated';
+
+interface Props {
+  comparison: Comparison;
+}
+const { comparison: c } = Astro.props;
+const lang = langOf(Astro.url);
+const all = comparisonsFor(lang);
+const url = new URL(compareHref(c.id, lang), site.url).href;
+startLinks(Astro.url.pathname);
+const linked = (text: string) => linkify(text, lang, Astro.url.pathname, 2);
+
+const T = {
+  es: {
+    home: 'Inicio',
+    hub: 'Comparativas',
+    crumbs: 'Migas de pan',
+    criterion: 'Criterio',
+    updated: 'Actualizado',
+    onPage: 'En esta página',
+    toc: ['La respuesta corta', 'Punto por punto', 'Cuándo elegir cada uno', 'Preguntas'],
+    techKicker: 'Tecnologías',
+    techTitle: 'Las fichas de cada opción',
+    allTechs: 'Todas las tecnologías',
+    serviceKicker: 'Servicios',
+    serviceTitle: 'Dónde lo aplicamos',
+    allServices: 'Todos los servicios',
+    termKicker: 'Glosario',
+    termTitle: 'Términos que salen en esta comparativa',
+    allTerms: 'Ver todo el glosario',
+    prev: 'Comparativa anterior',
+    next: 'Comparativa siguiente',
+    pager: 'Otras comparativas',
+  },
+  en: {
+    home: 'Home',
+    hub: 'Comparisons',
+    crumbs: 'Breadcrumb',
+    criterion: 'Criterion',
+    updated: 'Updated',
+    onPage: 'On this page',
+    toc: ['The short answer', 'Point by point', 'When to choose each', 'Questions'],
+    techKicker: 'Technologies',
+    techTitle: 'The page for each option',
+    allTechs: 'All technologies',
+    serviceKicker: 'Services',
+    serviceTitle: 'Where we apply it',
+    allServices: 'All services',
+    termKicker: 'Glossary',
+    termTitle: 'Terms in this comparison',
+    allTerms: 'See the whole glossary',
+    prev: 'Previous comparison',
+    next: 'Next comparison',
+    pager: 'Other comparisons',
+  },
+}[lang];
+
+const services = servicesFor(lang);
+const techItems = c.techs
+  .map((id) => techById(id, lang))
+  .filter((tech) => tech !== undefined)
+  .map((tech) => ({ href: techHref(tech.id, lang), anchor: tech.card.title, text: tech.card.text, icon: tech.icon }));
+const serviceItems = c.services.map((slug) => {
+  const service = services.find((item) => item.slug === slug)!;
+  return { href: serviceHref(slug, lang), anchor: service.name, text: service.menu, icon: service.icon, tint: service.tint };
+});
+const termItems = c.terms
+  .map((id) => termById(id, lang))
+  .filter((term) => term !== undefined)
+  .map((term) => ({ href: termHref(term.id, lang), anchor: term.name, text: term.long ?? term.title, icon: 'layers' }));
+const at = all.findIndex((item) => item.id === c.id);
+const prev = all[(at - 1 + all.length) % all.length];
+const next = all[(at + 1) % all.length];
+
+const updatedIso = UPDATED.comparisons;
+const updated = new Date(`${updatedIso}T12:00:00Z`).toLocaleDateString(lang === 'en' ? 'en-US' : 'es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+const crumbs = [
+  { name: T.home, path: pathTo('home', lang) },
+  { name: T.hub, path: pathTo('comparativas', lang) },
+  { name: c.options.join(lang === 'en' ? ' vs ' : ' o '), path: compareHref(c.id, lang) },
+];
+const ld = [
+  breadcrumbLd(crumbs),
+  {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: c.h1,
+    description: c.description,
+    url,
+    inLanguage: lang,
+    datePublished: UPDATED.comparisons,
+    dateModified: updatedIso,
+    author: { '@id': `${site.url}/#organization` },
+    publisher: { '@id': `${site.url}/#organization` },
+    about: c.options.map((name) => ({ '@type': 'Thing', name })),
+  },
+  faqLd(c.faq),
+];
+const ids = ['respuesta', 'comparacion', 'cuando', 'preguntas'];
+---
+
+<BaseLayout title={c.title} description={c.description} jsonLd={ld} updated={updatedIso} mainEntity={`${url}#article`} ogType="article">
+  <section class="pt-8 pb-12 md:pt-12 md:pb-16">
+    <div class="wrap">
+      <nav aria-label={T.crumbs} class="font-mono text-[12px] tracking-[0.04em] text-muted">
+        <ol class="flex flex-wrap items-center gap-2">
+          {
+            crumbs.map((crumb, index) => (
+              <li class="flex items-center gap-2">
+                {index > 0 && <span aria-hidden="true">/</span>}
+                {index < crumbs.length - 1 ? (
+                  <a href={crumb.path} class="hover:text-ink">
+                    {crumb.name}
+                  </a>
+                ) : (
+                  <span aria-current="page" class="text-ink">
+                    {crumb.name}
+                  </span>
+                )}
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+
+      <p class="eyebrow mt-10" data-reveal>{c.kicker}</p>
+      <h1 class="display h-xl mt-5 max-w-[17ch]" data-reveal style="--d:60ms">{c.h1}</h1>
+      <p class="lead mt-7 max-w-[62ch]" data-reveal style="--d:120ms" set:html={linkify(c.lead, lang, Astro.url.pathname, 1, false)} />
+      <nav class="mt-9" aria-label={T.onPage} data-reveal style="--d:160ms">
+        <ul class="flex flex-wrap gap-2">
+          {
+            T.toc.map((label, i) => (
+              <li>
+                <a href={`#${ids[i]}`} class="chip chip-link">
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section id="respuesta" class="pb-14 md:pb-20" aria-labelledby="respuesta-title">
+    <div class="wrap">
+      <div class="cmp-answer tile" data-node>
+        <h2 id="respuesta-title" class="display h-md">{c.short.title}</h2>
+        <p class="mt-4" set:html={linked(c.short.text)} />
+        <p class="cmp-date">{T.updated}: <time datetime={updatedIso}>{updated}</time></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="comparacion" class="border-t border-line py-16 md:py-24" data-trunk-start="0.5" aria-labelledby="comparacion-title">
+    <div class="wrap">
+      <h2 id="comparacion-title" class="display h-lg max-w-[18ch]">{c.table.title}</h2>
+      <div class="cmp-scroll mt-10">
+        <table class="cmp-table">
+          <caption class="sr-only">{c.table.caption}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{T.criterion}</th>
+              {c.options.map((option) => <th scope="col">{option}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {
+              c.table.rows.map(([criterion, a, b]) => (
+                <tr>
+                  <th scope="row">{criterion}</th>
+                  <td data-label={c.options[0]}>{a}</td>
+                  <td data-label={c.options[1]}>{b}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="cuando" class="border-t border-line py-16 md:py-24" aria-labelledby="cuando-title">
+    <div class="wrap">
+      <h2 id="cuando-title" class="sr-only">{T.toc[2]}</h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        {
+          c.pick.map((side, i) => (
+            <div class:list={['cmp-pick tile', i === 0 ? 'bg-paper-2' : 'bg-card']} data-node>
+              <h3 class="display h-md">{side.title}</h3>
+              <ul class="mt-5 grid gap-3">
+                {side.items.map((item) => (
+                  <li class="cmp-check">
+                    <Icon name="check" size={16} />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+      <div class="mt-16 grid gap-14 lg:grid-cols-3 lg:gap-10">
+        {
+          c.sections.map((section) => (
+            <article>
+              <h3 class="display h-md">{section.h}</h3>
+              <div class="prose-v mt-5 text-[16.5px]">
+                {section.p.map((paragraph) => (
+                  <p set:html={linked(paragraph)} />
+                ))}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <Faq items={c.faq} id="preguntas" />
+  <CrossLinks id="techs-title" kicker={T.techKicker} title={T.techTitle} items={techItems} allHref={pathTo('tecnologias', lang)} allLabel={T.allTechs} columns={2} />
+  <CrossLinks id="services-title" kicker={T.serviceKicker} title={T.serviceTitle} items={serviceItems} allHref={pathTo('servicios', lang)} allLabel={T.allServices} />
+  <CrossLinks id="terms-title" kicker={T.termKicker} title={T.termTitle} items={termItems} allHref={pathTo('glosario', lang)} allLabel={T.allTerms} columns={3} compact />
+  <Pager prev={{ href: compareHref(prev.id, lang), label: prev.options.join(lang === 'en' ? ' vs ' : ' o ') }} next={{ href: compareHref(next.id, lang), label: next.options.join(lang === 'en' ? ' vs ' : ' o ') }} prevLabel={T.prev} nextLabel={T.next} ariaLabel={T.pager} />
+  <CtaBand title={c.cta.title} text={c.cta.text} />
+</BaseLayout>
+
+<style>
+  .cmp-answer {
+    max-width: 860px;
+    padding: 28px 30px 22px;
+    border-left: 3px solid var(--color-accent);
+    font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+    line-height: 1.55;
+  }
+  .cmp-date {
+    margin-top: 1.2rem;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .cmp-scroll {
+    overflow-x: auto;
+    border-radius: 20px;
+    box-shadow: inset 0 0 0 1px var(--color-line);
+    background: var(--color-card);
+  }
+  .cmp-table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .cmp-table :is(th, td) {
+    padding: 16px 20px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .cmp-table tbody tr:last-child :is(th, td) {
+    border-bottom: 0;
+  }
+  .cmp-table thead th {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    background: var(--color-paper-2);
+  }
+  .cmp-table thead th:first-child {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .cmp-table tbody th {
+    width: 22%;
+    font-weight: 560;
+  }
+  .cmp-table td {
+    width: 39%;
+    color: var(--color-ink-2);
+  }
+  /* On a phone each criterion becomes a card, with both options labelled, so nothing
+     hides behind a sideways scroll. */
+  @media (max-width: 639px) {
+    .cmp-table {
+      min-width: 0;
+    }
+    .cmp-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .cmp-table tr {
+      display: block;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--color-line);
+    }
+    .cmp-table tbody tr:last-child {
+      border-bottom: 0;
+    }
+    .cmp-table :is(th, td),
+    .cmp-table tbody th {
+      display: block;
+      width: auto;
+      padding: 0;
+      border: 0;
+    }
+    .cmp-table td {
+      margin-top: 10px;
+    }
+    .cmp-table td::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 2px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+    }
+  }
+  .cmp-pick {
+    padding: 28px;
+  }
+  .cmp-check {
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    gap: 10px;
+    font-size: 15.5px;
+    line-height: 1.45;
+  }
+  .cmp-check :global(svg) {
+    margin-top: 3px;
+    color: var(--color-accent-ink);
+  }
+</style>

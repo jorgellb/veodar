@@ -166,9 +166,9 @@ export type VdText = {
 };
 
 const es: VdText = {
-  title: 'VeodarDental: software para clínicas dentales',
+  title: 'VeodarDental: software gratis para clínicas dentales',
   description:
-    'Programa gratuito para clínicas dentales: agenda, odontograma, periodontograma, presupuestos, cobros, facturas VERI*FACTU y WhatsApp. Funciona sin internet.',
+    'Programa gratis para clínicas dentales: agenda, odontograma, periodontograma, presupuestos, cobros, facturas VERI*FACTU y WhatsApp. Funciona sin internet.',
   crumb: 'VeodarDental',
   kicker: 'Producto Veodar · Clínicas dentales',
   h1: ['Toda tu clínica dental en ', 'un solo', ' programa.'],
@@ -571,7 +571,7 @@ const es: VdText = {
     { q: '¿Puedo probarlo antes?', a: 'Sí. Descárgalo en esta página: se abre con una clínica de ejemplo inventada para que lo pruebes sin miedo. Cuando empieces con la clínica de verdad, los datos de ejemplo se quitan.' },
     { q: '¿Qué aparatos de rayos se pueden conectar?', a: 'Radiovisiógrafos, ortopantomógrafos, TAC, cámaras y escáneres intraorales, de cuatro maneras: abriendo el programa del fabricante con el paciente ya puesto (por parámetros o con un fichero puente), trayendo a la ficha lo que deja en su carpeta, por DICOM en red con los aparatos que lo admiten (les da la lista de citados y recibe sus imágenes) y, para un sensor o un escáner sin programa propio, capturando por TWAIN con NAPS2. Antes de instalarlo comprobamos cómo se conecta cada aparato de tu clínica.' },
     { q: '¿Sustituye al visor de mi TAC?', a: 'No. El TAC se sigue viendo, midiendo y planificando con el programa de su fabricante, que se abre desde la ficha con un botón. El visor de VeodarDental es para echar un vistazo en la consulta: abre los estudios DICOM, también comprimidos en JPEG, JPEG 2000 o RLE; los de JPEG-LS los deja para el visor del fabricante.' },
-    { q: '¿Cuánto cuesta?', a: 'El programa es gratuito: se descarga y se usa sin licencia, sin pagar por puesto ni por paciente. Lo que se paga, si lo quieres, es nuestro trabajo: la instalación, el paso desde tu programa actual, el servidor y el soporte. Te lo damos por escrito después de la demostración, con lo que entra y lo que no.' },
+    { q: '¿Es gratis? ¿Cuánto cuesta?', a: 'Sí, el programa es gratis: se descarga y se usa sin licencia, sin pagar por puesto ni por paciente. Lo que se paga, si lo quieres, es nuestro trabajo: la instalación, el paso desde tu programa actual, el servidor y el soporte. Te lo damos por escrito después de la demostración, con lo que entra y lo que no.' },
   ],
   ctaTitle: '¿Lo vemos con tu agenda de esta semana?',
   ctaText: 'Te enseñamos VeodarDental con datos parecidos a los de tu clínica y te decimos qué haría falta para cambiarte.',
@@ -628,13 +628,13 @@ const es: VdText = {
 };
 
 const en: VdText = {
-  title: 'VeodarDental: Dental Practice Management Software',
+  title: 'VeodarDental: Free Software for Dental Clinics',
   description:
     'Free dental practice software: scheduling, odontogram, periodontal chart, treatment plans, payments, VERI*FACTU invoices and WhatsApp reminders. Works offline.',
   crumb: 'VeodarDental',
   kicker: 'A Veodar product · Dental clinics',
   h1: ['Your whole dental clinic in ', 'one', ' program.'],
-  lead: 'VeodarDental runs the schedule, the clinical record with odontogram and periodontal chart, treatment plans, payments, VERI*FACTU invoices and patient reminders. It works on the clinic’s own computers, offline too, and it is built in Rust to be fast and to lose no data even if the power goes out halfway through a save.',
+  lead: 'VeodarDental runs the schedule, the clinical record with odontogram and periodontal chart, treatment plans, payments, VERI*FACTU invoices and patient reminders. It runs on the clinic’s computers, offline too, and is built in Rust to be fast and to lose no data even if the power goes out mid-save.',
   cta: 'Ask for a demo',
   ctaDownload: 'Download',
   chips: ['Free', 'Schedule by practitioner', 'Odontogram', 'Periodontal chart', 'VERI*FACTU', 'WhatsApp and SMS', 'GDPR'],
@@ -1033,7 +1033,7 @@ const en: VdText = {
     { q: 'Can I try it first?', a: 'Yes. Download it from this page: it opens with an invented example clinic so you can try it without worry. When you start with your real clinic, the example data is removed.' },
     { q: 'Which X-ray devices can be connected?', a: 'Intraoral sensors, panoramic units, CT scanners, intraoral cameras and scanners, in four ways: opening the maker’s program with the patient already set (through parameters or a bridge file), bringing into the record what it saves in its folder, over the DICOM network with devices that support it (they get the list of booked patients and send their images) and, for a sensor or scanner without its own program, capturing through TWAIN with NAPS2. Before installing, we check how each of your clinic’s devices connects.' },
     { q: 'Does it replace my CT scanner’s viewer?', a: 'No. The CT scan is still viewed, measured and planned in its maker’s program, which opens from the record with one button. VeodarDental’s viewer is for a quick look in the surgery: it opens DICOM studies, compressed ones too (JPEG, JPEG 2000 or RLE); JPEG-LS studies are left to the maker’s viewer.' },
-    { q: 'How much does it cost?', a: 'The program is free: you download it and use it with no license and no charge per workstation or patient. What you pay for, if you want it, is our work: installation, moving from your current program, the server and support. We put it in writing after the demo, with what is included and what is not.' },
+    { q: 'Is it free? How much does it cost?', a: 'Yes, the program is free: you download it and use it with no license and no charge per workstation or patient. What you pay for, if you want it, is our work: installation, moving from your current program, the server and support. We put it in writing after the demo, with what is included and what is not.' },
   ],
   ctaTitle: 'Shall we look at it with this week’s schedule?',
   ctaText: 'We show you VeodarDental with data similar to your clinic’s and tell you what switching would take.',

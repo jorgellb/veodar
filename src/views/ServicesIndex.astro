@@ -1,5 +1,6 @@
 ---
 // /servicios/ and /en/services/: the twelve services, grouped.
+import { h1KeyOf } from '../data/h1-keys';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ServiceGrid from '../components/ServiceGrid.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -81,8 +82,12 @@ const ld = [
   <section class="pt-14 pb-10 md:pt-20">
     <div class="wrap">
       <p class="eyebrow" data-reveal>{T.services}</p>
-      <h1 class="display h-hero mt-6 max-w-[12ch]" data-reveal style="--d:60ms">
-        {lang === 'en' ? <>Everything we <em>build</em>.</> : <>Todo lo que <em>construimos</em>.</>}
+      <h1 class="display h-hero mt-6" data-reveal style="--d:60ms">
+        <span class="h1-key">
+          {h1KeyOf('servicios', lang)}
+          <span class="sr-only">: </span>
+        </span>
+        <span class="block max-w-[12ch]">{lang === 'en' ? <>Everything we <em>build</em>.</> : <>Todo lo que <em>construimos</em>.</>}</span>
       </h1>
       <p class="lead mt-7 max-w-[56ch]" data-reveal style="--d:120ms">{T.lead}</p>
     </div>

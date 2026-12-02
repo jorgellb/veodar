@@ -7,7 +7,8 @@ import { sectorsFor } from '../data/sectors';
 import { servicesFor, serviceGroupsFor, serviceHref } from '../data/services';
 import { groupsFor } from '../data/technologies';
 import { breadcrumbLd } from '../data/site';
-import { langOf, pathTo, sectorHref, techHref, termHref, type PageKey } from '../i18n';
+import { compareHref, langOf, pathTo, sectorHref, techHref, termHref, type PageKey } from '../i18n';
+import { comparisonsFor } from '../data/comparisons';
 import { UPDATED } from '../data/updated';
 
 const lang = langOf(Astro.url);
@@ -26,6 +27,7 @@ const T = {
     techs: 'Tecnologías',
     allTechs: 'Todas las tecnologías',
     glossary: 'Glosario',
+    comparisons: 'Comparativas',
     legal: 'Textos legales',
     pages: ['Inicio', 'Todos los servicios', 'Soluciones por área', 'Todos los sectores', 'Precios', 'Contacto', 'Glosario', 'Veodar en Almería'],
     legalPages: ['Aviso legal', 'Política de privacidad', 'Política de cookies'],
@@ -42,6 +44,7 @@ const T = {
     techs: 'Technologies',
     allTechs: 'All technologies',
     glossary: 'Glossary',
+    comparisons: 'Comparisons',
     legal: 'Legal',
     pages: ['Home', 'All services', 'Solutions by department', 'All industries', 'Pricing', 'Contact', 'Glossary', 'Veodar in Almería'],
     legalPages: ['Legal notice', 'Privacy policy', 'Cookie policy'],
@@ -72,6 +75,10 @@ const groups: Group[] = [
           ]
         : []),
     ]),
+  },
+  {
+    title: T.comparisons,
+    links: [{ href: pathTo('comparativas', lang), label: T.comparisons }, ...comparisonsFor(lang).map((c) => ({ href: compareHref(c.id, lang), label: c.options.join(lang === 'en' ? ' vs ' : ' o ') }))],
   },
   ...categories.map((category) => ({
     title: `${T.glossary} · ${category[lang]}`,

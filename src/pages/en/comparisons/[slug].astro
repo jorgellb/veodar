@@ -1,0 +1,12 @@
+---
+import ComparisonPage from '../../../views/ComparisonPage.astro';
+import { comparisonsFor } from '../../../data/comparisons';
+import { COMPARISON_SLUGS } from '../../../i18n';
+
+export function getStaticPaths() {
+  return comparisonsFor('en').map((comparison) => ({ params: { slug: COMPARISON_SLUGS[comparison.id] }, props: { comparison } }));
+}
+const { comparison } = Astro.props;
+---
+
+<ComparisonPage comparison={comparison} />

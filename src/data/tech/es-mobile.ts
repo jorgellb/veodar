@@ -149,7 +149,7 @@ export const mobileEs: Record<MobileTechId, TechText> = {
       },
       {
         q: '¿React Native o una app nativa en Swift y Kotlin?',
-        a: 'Depende de cuánto de la app es común. Si casi todo son pantallas y datos, una base de código ahorra trabajo duplicado. Si la app vive de una función muy propia de un sistema, el reloj o un terminal de trabajo, por ejemplo, suele compensar hacerla nativa. Lo valoramos contigo con el caso concreto.',
+        a: 'Depende de cuánto de la app es común. Si casi todo son pantallas y datos, una base de código ahorra trabajo duplicado. Si la app vive de una función muy propia de un sistema, el reloj o un terminal de trabajo, por ejemplo, suele compensar hacerla nativa. Lo valoramos contigo con el caso concreto; la comparativa app nativa o multiplataforma recoge los criterios.',
       },
       {
         q: '¿Hace falta Expo?',

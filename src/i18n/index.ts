@@ -90,6 +90,8 @@ export const TERM_SLUGS: Record<string, string> = {
   verifactu: 'verifactu',
   'datos-de-categoria-especial': 'special-category-data',
   'encargado-del-tratamiento': 'data-processor',
+  odontograma: 'odontogram',
+  periodontograma: 'periodontal-chart',
   bc3: 'bc3-file',
   'certificacion-de-obra': 'progress-billing',
   pvgis: 'pvgis',
@@ -146,6 +148,7 @@ export const PAGES = {
   privacidad: { es: '/privacidad/', en: '/en/privacy/' },
   cookies: { es: '/cookies/', en: '/en/cookies/' },
   glosario: { es: '/glosario/', en: '/en/glossary/' },
+  comparativas: { es: '/comparativas/', en: '/en/comparisons/' },
   almeria: { es: '/desarrollo-software-almeria/', en: '/en/software-development-almeria/' },
   mapa: { es: '/mapa-del-sitio/', en: '/en/sitemap/' },
   // Our own product for dental clinics, hanging from the healthcare sector.
@@ -183,6 +186,24 @@ export const TECH_GROUP_ANCHORS: Record<string, Record<Lang, string>> = {
 export const techGroupHref = (group: string, lang: Lang = 'es') =>
   Object.keys(TECH_GROUP_ANCHORS)[0] === group ? PAGES.tecnologias[lang] : `${PAGES.tecnologias[lang]}#${TECH_GROUP_ANCHORS[group][lang]}`;
 
+/** English slug of each comparison, keyed by its Spanish slug (the internal id). */
+export const COMPARISON_SLUGS: Record<string, string> = {
+  'tauri-o-electron': 'tauri-vs-electron',
+  'app-nativa-o-multiplataforma': 'native-vs-cross-platform-app',
+  'app-o-web-progresiva': 'app-vs-progressive-web-app',
+  'software-a-medida-o-estandar': 'custom-vs-off-the-shelf-software',
+  'wordpress-o-astro': 'wordpress-vs-astro',
+  'react-o-nextjs': 'react-vs-nextjs',
+  'nodejs-o-python': 'nodejs-vs-python',
+  'dotnet-o-tauri': 'dotnet-vs-tauri',
+};
+const COMPARISON_IDS_BY_SLUG = Object.fromEntries(Object.entries(COMPARISON_SLUGS).map(([id, en]) => [en, id]));
+/** Comparison id (Spanish slug) for a slug in either language. */
+export const comparisonIdOf = (slug: string, lang: Lang) => (lang === 'en' ? COMPARISON_IDS_BY_SLUG[slug] : slug);
+/** Path of a comparison in a language. */
+export const compareHref = (id: string, lang: Lang = 'es') =>
+  lang === 'en' ? `/en/comparisons/${COMPARISON_SLUGS[id]}/` : `/comparativas/${id}/`;
+
 /** Path of a glossary term in a language. */
 export const termHref = (id: string, lang: Lang = 'es') =>
   lang === 'en' ? `/en/glossary/${TERM_SLUGS[id]}/` : `/glosario/${id}/`;
@@ -205,6 +226,10 @@ export function alternatesOf(pathname: string): Record<Lang, string> | null {
   if (kEs && Object.hasOwn(TECH_SLUGS, kEs[1])) return { es: path, en: techHref(kEs[1], 'en') };
   const kEn = path.match(/^\/en\/technologies\/([^/]+)\/$/);
   if (kEn && Object.hasOwn(TECH_IDS, kEn[1])) return { es: techHref(TECH_IDS[kEn[1]], 'es'), en: path };
+  const cEs = path.match(/^\/comparativas\/([^/]+)\/$/);
+  if (cEs && Object.hasOwn(COMPARISON_SLUGS, cEs[1])) return { es: path, en: compareHref(cEs[1], 'en') };
+  const cEn = path.match(/^\/en\/comparisons\/([^/]+)\/$/);
+  if (cEn && Object.hasOwn(COMPARISON_IDS_BY_SLUG, cEn[1])) return { es: compareHref(COMPARISON_IDS_BY_SLUG[cEn[1]], 'es'), en: path };
   const tEs = path.match(/^\/glosario\/([^/]+)\/$/);
   if (tEs && TERM_SLUGS[tEs[1]]) return { es: path, en: termHref(tEs[1], 'en') };
   const tEn = path.match(/^\/en\/glossary\/([^/]+)\/$/);

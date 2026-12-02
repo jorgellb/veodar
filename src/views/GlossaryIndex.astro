@@ -1,5 +1,6 @@
 ---
 // /glosario/ and /en/glossary/: every term, grouped by the kind of project it belongs to.
+import { h1KeyOf } from '../data/h1-keys';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LinkRow from '../components/LinkRow.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -61,8 +62,12 @@ const ld = [
   <section class="pt-14 pb-10 md:pt-20" data-trunk-start="0.5">
     <div class="wrap">
       <p class="eyebrow" data-reveal>{T.glossary} · {T.count(terms.length)}</p>
-      <h1 class="display h-hero mt-6 max-w-[13ch]" data-reveal style="--d:60ms">
-        {lang === 'en' ? <>The words, <em>explained</em>.</> : <>Las palabras, <em>explicadas</em>.</>}
+      <h1 class="display h-hero mt-6" data-reveal style="--d:60ms">
+        <span class="h1-key">
+          {h1KeyOf('glosario', lang)}
+          <span class="sr-only">: </span>
+        </span>
+        <span class="block max-w-[13ch]">{lang === 'en' ? <>The words, <em>explained</em>.</> : <>Las palabras, <em>explicadas</em>.</>}</span>
       </h1>
       <p class="lead mt-7 max-w-[58ch]" data-reveal style="--d:120ms">{T.lead}</p>
       <nav class="mt-9" aria-label={T.jump} data-reveal style="--d:160ms">
@@ -89,7 +94,7 @@ const ld = [
             <h2 id={`${group.id}-title`} class="display h-lg max-w-[12ch]">{group.name}</h2>
             <p class="mt-4 font-mono text-[12px] tracking-[0.08em] text-muted uppercase">{T.count(group.terms.length)}</p>
           </div>
-          <ul class="grid gap-3 sm:grid-cols-2">
+          <ul class="gl-terms grid gap-3 sm:grid-cols-2">
             {group.terms.map((term, index) => (
               <li data-reveal style={`--d:${(index % 2) * 60}ms`}>
                 <LinkRow href={termHref(term.id, lang)} anchor={term.name} text={term.long ?? term.title} compact />
@@ -105,6 +110,11 @@ const ld = [
 </BaseLayout>
 
 <style>
+  /* Two lines kept for every description: a title that fits on one line in the web font
+     and needs two in the fallback would otherwise make its row jump when the font loads. */
+  .gl-terms :global(.xl-text) {
+    min-height: 3em;
+  }
   .gl-jump {
     gap: 8px;
     transition: background-color 0.2s;
