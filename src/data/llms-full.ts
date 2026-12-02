@@ -8,6 +8,7 @@ import { sectorsFor } from './sectors';
 import { servicesFor, serviceGroupsFor, serviceHref } from './services';
 import { PROCESS_STEPS, techsFor } from './technologies';
 import { comparisonsFor } from './comparisons';
+import { switchFor } from './dental-cambio';
 import { company, site, siteText } from './site';
 import { UPDATED } from './updated';
 import { compareHref, pathTo, sectorHref, techHref, termHref, type Lang } from '../i18n';
@@ -115,6 +116,8 @@ export function llmsFull(lang: Lang): string {
     const page = pagesFor(lang).find((item) => item.slug === id)!;
     return doc({ title: page.title, path: pathTo(id, lang), description: page.description, lead: page.lead, blocks: page.blocks, deliverables: extras[id].deliverables, faq: page.faq });
   });
+  const sw = switchFor(lang);
+  const switchDoc = doc({ title: sw.title, path: pathTo('dentalCambio', lang), description: sw.description, lead: sw.lead, blocks: sw.blocks, deliverables: sw.deliverables, faq: sw.faq });
   const local = localFor(lang);
   const localDoc = doc({ title: local.title, path: pathTo('almeria', lang), description: local.description, lead: local.lead, blocks: local.blocks, deliverables: local.deliverables, faq: local.faq });
   // Each comparison as one document: the answer, the table as lines, when to choose each, the reasoning and the questions.
@@ -163,6 +166,7 @@ export function llmsFull(lang: Lang): string {
     ...comparisonDocs,
     `## ${T.more}`,
     ...infoDocs,
+    switchDoc,
     `## ${T.local}`,
     localDoc,
     `## ${T.glossary}`,

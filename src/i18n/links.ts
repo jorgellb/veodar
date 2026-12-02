@@ -57,8 +57,11 @@ const rules = (lang: Lang): Rule[] =>
         { to: sectorHref('salud', lang), terms: ['clínicas y centros de salud', 'centros de salud', 'clínicas'] },
         { to: sectorHref('seguros', lang), terms: ['aseguradoras y corredurías', 'corredurías de seguros', 'aseguradoras'] },
         { to: sectorHref('banca-fintech', lang), terms: ['banca y fintech', 'fintech'] },
+        // The free page before the product name: a paragraph has room for one link to a
+        // fixed page, and "programa de gestión dental gratis" is the search it is built for.
+        { to: pathTo('dentalGratis', lang), terms: ['programa de gestión dental gratis', 'programa de gestión dental gratuito', 'software de gestión dental gratis', 'programa dental gratis', 'software dental gratis'] },
+        { to: pathTo('dentalCambio', lang), terms: ['cambiar de programa de gestión dental', 'cambiar de programa dental', 'pasar tus datos desde GESDEN', 'migrar desde GESDEN'] },
         { to: pathTo('veodardental', lang), terms: ['VeodarDental'], exact: true },
-        { to: pathTo('dentalGratis', lang), terms: ['programa de gestión dental gratis', 'programa dental gratis'] },
         { to: sectorHref('inmobiliaria-construccion', lang), terms: ['inmobiliarias y constructoras', 'promotoras', 'constructoras'] },
         { to: sectorHref('energia', lang), terms: ['empresas de energía', 'plantas fotovoltaicas', 'comercializadoras'] },
         { to: sectorHref('educacion', lang), terms: ['centros de formación', 'centros educativos', 'academias'] },
@@ -98,8 +101,9 @@ const rules = (lang: Lang): Rule[] =>
         { to: sectorHref('salud', lang), terms: ['medical practices', 'clinics'] },
         { to: sectorHref('seguros', lang), terms: ['insurers and insurance brokers', 'insurance brokers', 'insurers'] },
         { to: sectorHref('banca-fintech', lang), terms: ['banking and fintech', 'fintech'] },
+        { to: pathTo('dentalGratis', lang), terms: ['free dental practice management software', 'free dental practice software', 'free dental software'] },
+        { to: pathTo('dentalCambio', lang), terms: ['switching dental practice software', 'switch dental practice software', 'switch dental software', 'move your data from GESDEN'] },
         { to: pathTo('veodardental', lang), terms: ['VeodarDental'], exact: true },
-        { to: pathTo('dentalGratis', lang), terms: ['free dental practice management software', 'free dental software'] },
         { to: sectorHref('inmobiliaria-construccion', lang), terms: ['real estate agencies', 'construction companies', 'homebuilders'] },
         { to: sectorHref('energia', lang), terms: ['energy companies', 'solar plants', 'energy retailers'] },
         { to: sectorHref('educacion', lang), terms: ['training centers', 'schools and academies', 'academies'] },

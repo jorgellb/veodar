@@ -13,6 +13,7 @@ export const UPDATED = {
   legal: '2026-11-10',
   veodardental: '2026-12-02',
   dentalGratis: '2026-12-02',
+  dentalCambio: '2026-12-02',
   // The comparisons (src/data/comparisons.ts): published and last changed.
   comparisons: '2026-12-02',
 } as const;

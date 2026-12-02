@@ -14,6 +14,7 @@ const KEYS: Record<string, Record<Lang, string>> = {
   contacto: { es: 'Pide presupuesto de software a medida e IA', en: 'Get a quote for custom software and AI' },
   precios: { es: 'Precio del software a medida: cómo se calcula', en: 'Custom software pricing: how it is worked out' },
   veodardental: { es: 'Software gratis para clínicas dentales', en: 'Free software for dental clinics' },
+  dentalCambio: { es: 'Cambiar de programa de gestión dental', en: 'Switching dental practice software' },
 
   'sector:industria': { es: 'Software e IA para industria y fabricación', en: 'Software and AI for manufacturing companies' },
   'sector:logistica': { es: 'Software e IA para logística y transporte', en: 'Software and AI for logistics and transportation' },

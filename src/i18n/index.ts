@@ -155,6 +155,8 @@ export const PAGES = {
   veodardental: { es: '/sectores/salud/veodardental/', en: '/en/industries/healthcare/veodardental/' },
   // The page for the "free dental software" search: short URL with the words people type.
   dentalGratis: { es: '/programa-gestion-dental-gratis/', en: '/en/free-dental-software/' },
+  // The guide for clinics leaving another dental program (GESDEN, a spreadsheet export…).
+  dentalCambio: { es: '/cambiar-de-programa-dental/', en: '/en/switch-dental-software/' },
 } as const;
 export type PageKey = keyof typeof PAGES;
 

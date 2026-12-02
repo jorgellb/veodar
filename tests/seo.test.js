@@ -31,7 +31,7 @@ describe('the keyword line of the main heading', () => {
   });
 
   it('names only pages that exist', () => {
-    const fixed = new Set(['home', 'servicios', 'sectores', 'glosario', 'contacto', 'precios', 'veodardental']);
+    const fixed = new Set(['home', 'servicios', 'sectores', 'glosario', 'contacto', 'precios', 'veodardental', 'dentalCambio']);
     const sectors = new Set(sectorsFor('es').map((s) => `sector:${s.id}`));
     const services = new Set(servicesFor('es').map((s) => `service:${s.slug}`));
     for (const id of H1_KEY_IDS) assert.ok(fixed.has(id) || sectors.has(id) || services.has(id), id);

@@ -142,7 +142,7 @@ export const desktopEn: Record<DesktopTechId, TechText> = {
       },
       {
         q: 'Is Rust any good for applications with an interface?',
-        a: 'Yes. The most common approach is to put the logic in Rust and the interface in web technology, using Tauri; there are native interface libraries too. For a line-of-business application with many forms on Windows, .NET can be more direct, and we weigh that up with you.',
+        a: 'Yes. The most common approach is to put the logic in Rust and the interface in web technology, using Tauri; the whole interface can also be written in Rust, as in VeodarDental, our free dental practice management software, built with egui. For a line-of-business application with many forms on Windows, .NET can be more direct, and we weigh that up with you.',
       },
       {
         q: 'How much faster is it?',

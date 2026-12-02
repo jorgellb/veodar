@@ -58,3 +58,42 @@ describe('dental terms in the glossary', () => {
     );
   });
 });
+
+describe('the guide to switching dental software', () => {
+  it('has its own page in both languages, as translations of each other', async () => {
+    const { switchFor } = await import('../src/data/dental-cambio.ts');
+    const { pathTo } = await import('../src/i18n/index.ts');
+    const es = pathTo('dentalCambio', 'es');
+    const en = pathTo('dentalCambio', 'en');
+    assert.deepEqual(alternatesOf(es), { es, en });
+    assert.match(h1KeyOf('dentalCambio', 'es'), /cambiar de programa de gestión dental/i);
+    assert.match(h1KeyOf('dentalCambio', 'en'), /switching dental practice software/i);
+    for (const lang of ['es', 'en']) {
+      const t = switchFor(lang);
+      assert.match(t.title, lang === 'es' ? /programa de gestión dental/ : /Dental Practice Management Software/);
+      assert.ok(t.description.length >= 110 && t.description.length <= 160, `${lang}: description is ${t.description.length}`);
+      assert.match(t.lead, /GESDEN/);
+      assert.ok(t.faq.some((item) => /GESDEN/.test(item.q)), `${lang}: a GESDEN question`);
+    }
+    assert.equal(switchFor('es').blocks.length, switchFor('en').blocks.length);
+    assert.equal(switchFor('es').faq.length, switchFor('en').faq.length);
+  });
+
+  it('does not promise what the program has not checked with real data', async () => {
+    const { switchFor } = await import('../src/data/dental-cambio.ts');
+    for (const lang of ['es', 'en']) {
+      const text = JSON.stringify(switchFor(lang));
+      // Only GESDEN's patient columns are recognised on their own; the rest are assigned by hand.
+      assert.doesNotMatch(text, /Clinic Cloud|Dentalink|Novaclinic/);
+      assert.doesNotMatch(text, /el mejor|the best|garantiza|guarantee/i);
+    }
+  });
+
+  it('is reached from the free page and the product page', () => {
+    const freeAnswer = (lang) => freeFor(lang).faq.map((item) => item.a).join(' ');
+    assert.match(freeAnswer('es'), /cambiar de programa dental/);
+    assert.match(freeAnswer('en'), /switching dental practice software/);
+    assert.ok(vdFor('es').faq.some((item) => /GESDEN/.test(item.q)));
+    assert.ok(vdFor('en').faq.some((item) => /GESDEN/.test(item.q)));
+  });
+});

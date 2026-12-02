@@ -38,6 +38,7 @@ export const GET: APIRoute = ({ site: astroSite }) => {
     })),
     { paths: PAGES.veodardental, priority: '0.8', updated: UPDATED.veodardental },
     { paths: PAGES.dentalGratis, priority: '0.9', updated: UPDATED.dentalGratis },
+    { paths: PAGES.dentalCambio, priority: '0.7', updated: UPDATED.dentalCambio },
     { paths: PAGES.almeria, priority: '0.7', updated: UPDATED.local },
     { paths: PAGES.glosario, priority: '0.6', updated: UPDATED.glossary },
     ...termsFor('es').map((term) => ({

@@ -1,0 +1,57 @@
+---
+// How to switch dental practice software to VeodarDental: the guide for clinics leaving
+// another program. Text in src/data/dental-cambio.ts; the page is a DocPage like the
+// service and info pages, with the download as its call to action.
+import DocPage from '../components/DocPage.astro';
+import { switchFor } from '../data/dental-cambio';
+import { sectorsFor } from '../data/sectors';
+import { h1KeyOf } from '../data/h1-keys';
+import { UPDATED } from '../data/updated';
+import { langOf, pathTo, sectorHref } from '../i18n';
+
+const lang = langOf(Astro.url);
+const t = switchFor(lang);
+const salud = sectorsFor(lang).find((sector) => sector.id === 'salud')!;
+const home = lang === 'en' ? 'Home' : 'Inicio';
+const sectors = lang === 'en' ? 'Industries' : 'Sectores';
+const crossHrefs = [pathTo('dentalGratis', lang), pathTo('veodardental', lang, 'pantallas'), sectorHref('salud', lang)];
+const crossIcons = ['cross', 'desktop', 'grid'];
+---
+
+<DocPage
+  title={t.title}
+  description={t.description}
+  kicker={t.kicker}
+  h1={t.h1}
+  h1Key={h1KeyOf('dentalCambio', lang)}
+  lead={t.lead}
+  blocks={t.blocks}
+  faq={t.faq}
+  deliverablesTitle={t.deliverablesTitle}
+  deliverables={t.deliverables}
+  related={['aplicaciones-escritorio']}
+  ctaTitle={t.ctaTitle}
+  ctaText={t.ctaText}
+  ctaHref={pathTo('dentalGratis', lang, 'descargar')}
+  ctaLabel={t.ctaLabel}
+  crumbs={[
+    { name: home, path: pathTo('home', lang) },
+    { name: sectors, path: pathTo('sectores', lang) },
+    { name: salud.short, path: sectorHref('salud', lang) },
+    { name: 'VeodarDental', path: pathTo('veodardental', lang) },
+    { name: t.crumb, path: pathTo('dentalCambio', lang) },
+  ]}
+  figure="tabulator"
+  sceneTitle={t.sceneTitle}
+  tint="mint"
+  updated={UPDATED.dentalCambio}
+  cross={[
+    {
+      id: 'veodardental',
+      kicker: t.crossKicker,
+      title: t.crossTitle,
+      items: t.cross.map((item, i) => ({ href: crossHrefs[i], anchor: item.anchor, text: item.text, icon: crossIcons[i] })),
+      columns: 3,
+    },
+  ]}
+/>

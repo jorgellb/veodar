@@ -146,7 +146,7 @@ export const desktopEs: Record<DesktopTechId, TechText> = {
       },
       {
         q: '¿Rust sirve para aplicaciones con interfaz?',
-        a: 'Sí. Lo más habitual es poner la lógica en Rust y la interfaz con tecnología web, usando Tauri; también existen bibliotecas de interfaz nativa. Para una aplicación de gestión con muchos formularios en Windows, .NET puede ser más directo, y lo valoramos contigo.',
+        a: 'Sí. Lo más habitual es poner la lógica en Rust y la interfaz con tecnología web, usando Tauri; también se puede hacer la interfaz entera en Rust, como en VeodarDental, nuestro programa de gestión dental gratis, hecho con egui. Para una aplicación de gestión con muchos formularios en Windows, .NET puede ser más directo, y lo valoramos contigo.',
       },
       {
         q: '¿Cuánto más rápido va?',
