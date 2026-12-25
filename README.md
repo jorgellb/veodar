@@ -73,6 +73,17 @@ Para añadir una página: su ruta en `PAGES` (si es fija) o su slug en `SERVICE_
 - **Enlaces**: menú «Recursos», pie, mapa del sitio, `llms.txt` y `llms-full*.txt`; cada ficha de tecnología y cada servicio implicados muestran sus comparativas (`comparisonsOfTech`, `comparisonsOfService`), y la pregunta escrita tal cual en un texto («Tauri o Electron», «app o web progresiva») enlaza a su comparativa.
 - **Para añadir una**: su id en `COMPARISON_IDS` y su entrada en `meta`, el slug inglés en `COMPARISON_SLUGS` (`src/i18n/index.ts`), el texto en los dos idiomas y, si se quiere, la frase en `src/i18n/links.ts`.
 
+## Trabajos
+
+`/trabajos/` (`/en/work/`) enseña nueve proyectos publicados. Cuatro tienen página propia (`/trabajos/<id>/`, `/en/work/<id>/`, con el mismo slug en los dos idiomas porque es el nombre del proyecto): Actualidad Almanzora, Oveja Bohemia, Pets Drawings y Clínica Dental Koral. VeodarDental enlaza a la que ya tenía, y los otros cuatro son una tarjeta que abre su web. La portada enseña tres justo después de «Lo que hacemos» (`src/components/home/Works.astro`).
+
+- **Datos**: `src/data/works.ts` (web, capturas, servicios, tecnologías y términos de cada uno) y el texto en `src/data/works/es.ts` / `en.ts`, con la misma estructura en los dos idiomas.
+- **Qué puede decir el texto**: de dónde partía el proyecto y qué se construyó, y solo lo que cualquiera puede comprobar en la propia web. Sin resultados, opiniones ni precios, y sin llamar «cliente» a nadie: algún proyecto puede ser propio. Una prueba lo vigila (`tests/works.test.js`).
+- **Capturas**: en `src/assets/trabajos/`, a 1440×900 (×1,25), con el aviso de cookies rechazado y sin opiniones de pacientes ni clientes a la vista. `src/components/works/shots.ts` las recoge todas; `SiteShot` les pone el marco de navegador y `WorkCard` la tarjeta. Si una web cambia de aspecto, se repite su captura con el mismo nombre.
+- **Vistas**: `src/views/WorkIndex.astro` y `src/views/WorkPage.astro` (datos estructurados `Article`).
+- **Enlaces**: entrada propia en el menú, pie, mapa del sitio, `llms.txt` y `llms-full*.txt`; cada servicio muestra los proyectos con página que lo usan (`worksOfService`).
+- **Para añadir uno**: su id en `WORK_IDS`, su entrada en `meta`, la captura y el texto en los dos idiomas. Si lleva página propia, también en `WORK_PAGE_IDS` (`src/i18n/index.ts`). Antes de publicarlo, el negocio tiene que estar de acuerdo en salir con su nombre y sus capturas.
+
 ## SEO y enlazado interno
 
 Todo sale de datos, así que una página nueva queda enlazada sin tocar las demás.

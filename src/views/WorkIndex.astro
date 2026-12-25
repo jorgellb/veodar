@@ -1,0 +1,122 @@
+---
+// The works, all of them: first the ones with a page here (and our own program), then
+// the ones that open the live site.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WorkCard from '../components/works/WorkCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { worksFor } from '../data/works';
+import { breadcrumbLd, site } from '../data/site';
+import { langOf, pathTo } from '../i18n';
+import { UPDATED } from '../data/updated';
+
+const lang = langOf(Astro.url);
+const all = worksFor(lang);
+const here = all.filter((work) => !work.external);
+const away = all.filter((work) => work.external);
+const T = {
+  es: {
+    home: 'Inicio',
+    name: 'Trabajos',
+    crumbs: 'Migas de pan',
+    title: 'Trabajos: webs, tiendas online y software a medida',
+    description: 'Trabajos de Veodar que puedes abrir ahora: un periódico con asistente de IA, una tienda en siete idiomas, un programa dental y webs para clínicas y empresas.',
+    h1: 'Webs, tiendas online y software que ya puedes abrir',
+    lead: 'Nueve proyectos publicados. Contamos de dónde partían los principales y qué construimos, sin cifras que no puedas comprobar. Y como mejor se juzgan es usándolos: abre cualquiera y pruébalo.',
+    list: 'Proyectos con su historia',
+    more: 'Más webs publicadas',
+    moreText: 'Clínicas, talleres y empresas que necesitaban una web clara y rápida. Cada tarjeta abre la suya.',
+    catalog: 'Trabajos de Veodar',
+    ctaTitle: '¿El siguiente es el tuyo?',
+    ctaText: 'Cuéntanos qué tienes ahora y qué tendría que hacer. Si se parece a alguno de estos, dinos a cuál y empezamos por ahí.',
+  },
+  en: {
+    home: 'Home',
+    name: 'Our work',
+    crumbs: 'Breadcrumb',
+    title: 'Our work: websites, online stores and software',
+    description: 'Work by Veodar you can open right now: a newspaper with an AI assistant, a store in seven languages, a dental program and websites for clinics and companies.',
+    h1: 'Websites, online stores and software you can open today',
+    lead: 'Nine live projects. For the main ones we say where they started and what we built, with no figures you can’t check. And the best way to judge them is to use them: open any of them and try it.',
+    list: 'Projects with their story',
+    more: 'More live websites',
+    moreText: 'Clinics, workshops and companies that needed a clear, fast website. Each card opens its own.',
+    catalog: 'Work by Veodar',
+    ctaTitle: 'Is yours next?',
+    ctaText: 'Tell us what you have now and what it should do. If it looks like one of these, say which one and we start from there.',
+  },
+}[lang];
+const crumbs = [
+  { name: T.home, path: pathTo('home', lang) },
+  { name: T.name, path: pathTo('trabajos', lang) },
+];
+const ld = [
+  breadcrumbLd(crumbs),
+  {
+    '@type': 'ItemList',
+    name: T.catalog,
+    itemListElement: all.map((work, index) => ({ '@type': 'ListItem', position: index + 1, name: work.name, url: new URL(work.href, site.url).href })),
+  },
+];
+---
+
+<BaseLayout title={T.title} description={T.description} jsonLd={ld} pageType="CollectionPage" updated={UPDATED.works}>
+  <section class="pt-8 pb-12 md:pt-12 md:pb-16" data-trunk-start="0.5">
+    <div class="wrap">
+      <nav aria-label={T.crumbs} class="font-mono text-[12px] tracking-[0.04em] text-muted">
+        <ol class="flex flex-wrap items-center gap-2">
+          {
+            crumbs.map((crumb, index) => (
+              <li class="flex items-center gap-2">
+                {index > 0 && <span aria-hidden="true">/</span>}
+                {index < crumbs.length - 1 ? (
+                  <a href={crumb.path} class="hover:text-ink">
+                    {crumb.name}
+                  </a>
+                ) : (
+                  <span aria-current="page" class="text-ink">
+                    {crumb.name}
+                  </span>
+                )}
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+      <p class="eyebrow mt-10" data-reveal>{T.name} · {all.length}</p>
+      <h1 class="display h-xl mt-5 max-w-[17ch]" data-reveal style="--d:60ms">{T.h1}</h1>
+      <p class="lead mt-7 max-w-[58ch]" data-reveal style="--d:120ms">{T.lead}</p>
+    </div>
+  </section>
+
+  <section class="pb-20 md:pb-28" aria-label={T.list}>
+    <div class="wrap">
+      <ul class="grid gap-5 md:grid-cols-2">
+        {
+          here.map((work, index) => (
+            <li class:list={[index === 0 && 'md:col-span-2']} data-reveal>
+              <WorkCard work={work} size={index === 0 ? 'wide' : 'normal'} first={index === 0} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="border-t border-line py-20 md:py-28" aria-labelledby="mas-title">
+    <div class="wrap">
+      <h2 id="mas-title" class="display h-lg">{T.more}</h2>
+      <p class="lead mt-5 max-w-[52ch]">{T.moreText}</p>
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          away.map((work, index) => (
+            <li data-reveal style={`--d:${index * 60}ms`}>
+              <WorkCard work={work} size="small" heading="h3" />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand title={T.ctaTitle} text={T.ctaText} />
+</BaseLayout>

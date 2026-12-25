@@ -7,6 +7,7 @@ import { servicesFor, serviceHref } from '../data/services';
 import { sectorsFor } from '../data/sectors';
 import { askAiFor } from '../data/site';
 import { groupsFor, techById } from '../data/technologies';
+import { worksFor } from '../data/works';
 import { langOf, pathTo, sectorHref, techIdOf } from '../i18n';
 
 interface Props {
@@ -34,6 +35,7 @@ const T = {
     services: 'Servicios',
     solutions: 'Soluciones',
     sectors: 'Sectores',
+    works: 'Trabajos',
     resources: 'Recursos',
     pricing: 'Precios',
     contact: 'Contacto',
@@ -60,6 +62,7 @@ const T = {
     sectorsLine: 'El oficio es el mismo. El problema, no.',
     seeSectors: 'Ver todos los sectores',
     sectorsChip: 'Sectores',
+    rowsWorks: `Ya publicados · ${worksFor(lang).length}`,
     rowsResources: 'Glosario y programa dental gratis',
     rowsPricing: 'Cómo se escribe un presupuesto',
     resourcesCap: 'Proceso, glosario, comparativas y programa dental gratis · 7',
@@ -70,6 +73,7 @@ const T = {
     services: 'Services',
     solutions: 'Solutions',
     sectors: 'Industries',
+    works: 'Work',
     resources: 'Resources',
     pricing: 'Pricing',
     contact: 'Contact',
@@ -96,6 +100,7 @@ const T = {
     sectorsLine: 'Same craft. Different problem.',
     seeSectors: 'See all industries',
     sectorsChip: 'Industries',
+    rowsWorks: `Live projects · ${worksFor(lang).length}`,
     rowsResources: 'Glossary and free dental software',
     rowsPricing: 'How a quote gets written',
     resourcesCap: 'Process, glossary, comparisons and free dental software · 7',
@@ -157,7 +162,7 @@ const resources = [
   { href: pathTo('contacto', lang), icon: 'mail' },
 ].map((item, i) => ({ ...item, name: resourceText[i][0], desc: resourceText[i][1] }));
 
-// Phone menu: the four rows on the fibre, and what each one opens.
+// Phone menu: the rows on the fibre, and what each one opens.
 const path = Astro.url.pathname;
 // On a technology page, the group it belongs to; on the index, the first.
 const techSlug = path.match(/^\/(?:en\/technologies|tecnologias)\/(?:([^/]+)\/)?$/);
@@ -166,12 +171,14 @@ const here =
   /^\/(en\/services|servicios|en\/technologies|tecnologias)\//.test(path) ? 'servicios'
   : /^\/(en\/solutions|soluciones)\//.test(path) ? 'soluciones'
   : /^\/(en\/industries|sectores)\//.test(path) ? 'sectores'
+  : /^\/(en\/work|trabajos)\//.test(path) ? 'trabajos'
   : /^\/(en\/pricing|precios)\//.test(path) ? 'precios'
   : '';
 const rows = [
   { id: 'servicios', name: T.services, cap: T.rowsServices },
   { id: 'soluciones', name: T.solutions, cap: T.rowsSolutions },
   { id: 'sectores', name: T.sectors, cap: T.rowsSectors },
+  { id: 'trabajos', name: T.works, cap: T.rowsWorks, href: pathTo('trabajos', lang) },
   { id: 'recursos', name: T.resources, cap: T.rowsResources },
   { id: 'precios', name: T.pricing, cap: T.rowsPricing, href: pathTo('precios', lang) },
 ];
@@ -244,12 +251,13 @@ const tintBg: Record<string, string> = {
             {T.sectors} <Icon name="chevron" size={14} class="chev" />
           </button>
         </li>
+        <li><a href={pathTo('trabajos', lang)} class="nav-trigger">{T.works}</a></li>
         <li>
           <button type="button" class="nav-trigger" data-trigger="recursos" aria-expanded="false" aria-controls="panel-recursos">
             {T.resources} <Icon name="chevron" size={14} class="chev" />
           </button>
         </li>
-        <li><a href={pathTo('precios', lang)} class="nav-trigger">{T.pricing}</a></li>
+        <li class="nav-pricing"><a href={pathTo('precios', lang)} class="nav-trigger">{T.pricing}</a></li>
       </ul>
     </nav>
 
@@ -960,10 +968,19 @@ const tintBg: Record<string, string> = {
       display: inline-flex;
     }
   }
-  /* With five menus the bar is full on small laptops; the button beside it goes to the same page. */
+  /* With six entries the bar is full on small laptops; the button beside it goes to the same page. */
   @media (min-width: 1024px) and (max-width: 1279px) {
     .nav-contact {
       display: none;
+    }
+  }
+  /* And on the smallest ones there is no room for pricing, which also opens Resources. */
+  @media (min-width: 1024px) and (max-width: 1139px) {
+    .nav-pricing {
+      display: none;
+    }
+    .nav-trigger {
+      padding-inline: 10px;
     }
   }
   .nav-burger {
@@ -1174,7 +1191,7 @@ const tintBg: Record<string, string> = {
   .ms-list {
     position: relative;
     padding-left: 36px;
-    font-size: clamp(38px, 11vw, 66px);
+    font-size: clamp(34px, 9.6vw, 60px);
   }
   .ms-list::before {
     content: '';

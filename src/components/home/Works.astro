@@ -1,0 +1,50 @@
+---
+// Home: three works right after what the studio says it does, so the claim comes with
+// something to open. The rest are on /trabajos/.
+import Icon from '../Icon.astro';
+import WorkCard from '../works/WorkCard.astro';
+import { featuredWorks } from '../../data/works';
+import { langOf, pathTo } from '../../i18n';
+
+const lang = langOf(Astro.url);
+const [first, ...rest] = featuredWorks(lang);
+const T = {
+  es: {
+    eyebrow: 'Trabajos',
+    lead: 'Un periódico, una tienda y un programa de escritorio. Los tres están publicados: ábrelos y pruébalos.',
+    all: 'Ver todos los trabajos',
+  },
+  en: {
+    eyebrow: 'Our work',
+    lead: 'A newspaper, a store and a desktop program. All three are live: open them and try them.',
+    all: 'See all our work',
+  },
+}[lang];
+---
+
+<section id="trabajos" class="border-t border-line py-24 md:py-36" data-spine="0.5" aria-labelledby="works-title">
+  <div class="wrap">
+    <div class="grid gap-8 md:grid-cols-[1.2fr_1fr] md:items-end">
+      <div data-reveal>
+        <p class="eyebrow">{T.eyebrow}</p>
+        <h2 id="works-title" class="display h-xl mt-5 max-w-[14ch]">
+          {lang === 'en' ? <>Already built, and <em>running</em>.</> : <>Ya construido, y <em>funcionando</em>.</>}
+        </h2>
+      </div>
+      <div data-reveal style="--d:100ms">
+        <p class="lead max-w-[44ch]">{T.lead}</p>
+        <a href={pathTo('trabajos', lang)} class="link-arrow mt-5">{T.all} <Icon name="arrow" size={16} /></a>
+      </div>
+    </div>
+    <div class="mt-16 grid gap-5 md:grid-cols-2">
+      <div class="md:col-span-2" data-reveal><WorkCard work={first} size="wide" heading="h3" /></div>
+      {
+        rest.map((work, index) => (
+          <div data-reveal style={`--d:${index * 80}ms`}>
+            <WorkCard work={work} heading="h3" />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

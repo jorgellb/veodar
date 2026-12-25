@@ -1,0 +1,11 @@
+---
+import WorkPage from '../../../views/WorkPage.astro';
+import { casesFor } from '../../../data/works';
+
+export function getStaticPaths() {
+  return casesFor('en').map((work) => ({ params: { slug: work.id }, props: { work } }));
+}
+const { work } = Astro.props;
+---
+
+<WorkPage work={work} />

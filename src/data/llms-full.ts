@@ -8,6 +8,7 @@ import { sectorsFor } from './sectors';
 import { servicesFor, serviceGroupsFor, serviceHref } from './services';
 import { PROCESS_STEPS, techsFor } from './technologies';
 import { comparisonsFor } from './comparisons';
+import { casesFor } from './works';
 import { switchFor } from './dental-cambio';
 import { company, site, siteText } from './site';
 import { UPDATED } from './updated';
@@ -26,6 +27,8 @@ const L = {
     services: 'Servicios',
     techs: 'Tecnologías',
     comparisons: 'Comparativas',
+    works: 'Trabajos',
+    live: 'Web publicada',
     example: 'Ejemplo ilustrativo',
     sectors: 'Sectores',
     more: 'Soluciones y precios',
@@ -46,6 +49,8 @@ const L = {
     services: 'Services',
     techs: 'Technologies',
     comparisons: 'Comparisons',
+    works: 'Our work',
+    live: 'Live site',
     example: 'Illustrative example',
     sectors: 'Industries',
     more: 'Solutions and pricing',
@@ -135,6 +140,19 @@ export function llmsFull(lang: Lang): string {
       ...c.faq.map((item) => `**${item.q}** ${item.a}`),
     ].join('\n\n'),
   );
+  // The works with a page of their own: the live site, where each started and what was built.
+  const workDocs = casesFor(lang).map((work) =>
+    [
+      `### ${work.name}: ${work.h1}`,
+      `URL: ${url(work.href)}\n${T.live}: ${work.site}`,
+      work.lead,
+      work.facts.map(([label, value]) => `- ${label}: ${value}`).join('\n'),
+      `#### ${work.start.h}`,
+      ...work.start.p,
+      `#### ${work.built.h}`,
+      ...work.built.items.map((item) => `**${item.h}.** ${item.p}`),
+    ].join('\n\n'),
+  );
   const terms = termsFor(lang);
   const glossary = categories.flatMap((category) => [
     `### ${category[lang]}`,
@@ -158,6 +176,8 @@ export function llmsFull(lang: Lang): string {
     ].join('\n'),
     `## ${T.services}`,
     ...serviceDocs,
+    `## ${T.works}`,
+    ...workDocs,
     `## ${T.techs}`,
     ...techDocs,
     `## ${T.sectors}`,

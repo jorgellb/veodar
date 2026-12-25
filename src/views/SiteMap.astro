@@ -9,6 +9,7 @@ import { groupsFor } from '../data/technologies';
 import { breadcrumbLd } from '../data/site';
 import { compareHref, langOf, pathTo, sectorHref, techHref, termHref, type PageKey } from '../i18n';
 import { comparisonsFor } from '../data/comparisons';
+import { casesFor } from '../data/works';
 import { UPDATED } from '../data/updated';
 
 const lang = langOf(Astro.url);
@@ -28,6 +29,8 @@ const T = {
     allTechs: 'Todas las tecnologías',
     glossary: 'Glosario',
     comparisons: 'Comparativas',
+    works: 'Trabajos',
+    allWorks: 'Todos los trabajos',
     legal: 'Textos legales',
     pages: ['Inicio', 'Todos los servicios', 'Soluciones por área', 'Todos los sectores', 'Precios', 'Contacto', 'Glosario', 'Veodar en Almería'],
     legalPages: ['Aviso legal', 'Política de privacidad', 'Política de cookies'],
@@ -45,6 +48,8 @@ const T = {
     allTechs: 'All technologies',
     glossary: 'Glossary',
     comparisons: 'Comparisons',
+    works: 'Our work',
+    allWorks: 'All our work',
     legal: 'Legal',
     pages: ['Home', 'All services', 'Solutions by department', 'All industries', 'Pricing', 'Contact', 'Glossary', 'Veodar in Almería'],
     legalPages: ['Legal notice', 'Privacy policy', 'Cookie policy'],
@@ -55,6 +60,10 @@ const legalKeys: PageKey[] = ['avisoLegal', 'privacidad', 'cookies'];
 type Group = { title: string; links: { href: string; label: string }[] };
 const groups: Group[] = [
   { title: T.main, links: mainKeys.map((key, i) => ({ href: pathTo(key, lang), label: T.pages[i] })) },
+  {
+    title: T.works,
+    links: [{ href: pathTo('trabajos', lang), label: T.allWorks }, ...casesFor(lang).map((work) => ({ href: work.href, label: work.name }))],
+  },
   ...serviceGroupsFor(lang).map((group) => ({
     title: `${T.services} · ${group.label}`,
     links: services.filter((service) => service.group === group.id).map((service) => ({ href: serviceHref(service.slug, lang), label: service.name })),

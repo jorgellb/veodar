@@ -3,6 +3,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/home/Hero.astro';
 import Pillars from '../components/home/Pillars.astro';
+import Works from '../components/home/Works.astro';
 import Process from '../components/home/Process.astro';
 import Sectors from '../components/home/Sectors.astro';
 import Principles from '../components/home/Principles.astro';
@@ -137,6 +138,7 @@ const ld = [
 <BaseLayout title={T.title} description={T.description} jsonLd={ld} darkHero updated={UPDATED.home}>
   <Hero />
   <Pillars />
+  <Works />
 
   <section id="servicios" class="bg-paper-2/60 py-24 md:py-36" data-spine="0.5" aria-labelledby="services-title">
     <div class="wrap">

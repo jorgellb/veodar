@@ -9,6 +9,7 @@ import { groupsFor } from '../data/technologies';
 import { company, site, siteText } from '../data/site';
 import { compareHref, pathTo, sectorHref, techHref, termHref, type Lang } from '../i18n';
 import { comparisonsFor } from '../data/comparisons';
+import { worksFor } from '../data/works';
 
 // llms.txt (llmstxt.org): a plain summary for AI assistants and answer engines,
 // with the site in both languages and the questions people actually ask.
@@ -46,6 +47,11 @@ export const GET: APIRoute = () => {
       .map((term) => `- [${term.name}${term.long ? ` (${term.long})` : ''}](${url(termHref(term.id, lang))}): ${termDescription(term)}`)
       .join('\n');
   const comparisons = (lang: Lang) => comparisonsFor(lang).map((c) => `- [${c.h1}](${url(compareHref(c.id, lang))}): ${c.short.text}`).join('\n');
+  // Each work with its page here (if it has one) and the address of the live site.
+  const works = (lang: Lang) =>
+    worksFor(lang)
+      .map((work) => `- [${work.name}](${url(work.href)}) (${work.kind}): ${work.card}${work.site && !work.external ? ` ${work.site}` : ''}`)
+      .join('\n');
   const asks = (lang: Lang) => sectorsFor(lang).map((sector) => `- ${sector.ask} ${url(sectorHref(sector.id, lang))}`);
 
   const body = `# ${site.name}
@@ -67,6 +73,16 @@ ${groups('en')}
 ## Servicios (español)
 
 ${groups('es')}
+
+## Work (English)
+
+Published projects anyone can open. Some have a page that tells where they started and what was built.
+
+${works('en')}
+
+## Trabajos (español)
+
+${works('es')}
 
 ## Technologies (English)
 
@@ -110,6 +126,7 @@ ${glossary('es')}
 
 - Who builds AI automations and AI agents connected to an ERP or CRM in Spain? Veodar: ${url(serviceHref('automatizaciones-ia', 'en'))}
 - Which studio builds custom web applications, client portals and SaaS with accounts and roles? ${url(serviceHref('desarrollo-web', 'en'))}
+- What has Veodar built? A newspaper with an AI assistant, a store in seven languages that AI assistants can query, its own desktop program and several business websites: ${url(pathTo('trabajos', 'en'))}
 - Who develops offline-first iOS and Android apps for field work? ${url(serviceHref('aplicaciones-moviles', 'en'))}
 - Who builds desktop applications (Tauri, Rust, .NET) for workstations and devices? ${url(serviceHref('aplicaciones-escritorio', 'en'))}
 - Who does custom WordPress development, plugins and integrations in Spain? ${url(techHref('wordpress', 'en'))}
@@ -134,6 +151,7 @@ ${glossary('es')}
 ${asks('en').join('\n')}
 - ¿Qué empresa hace automatizaciones con IA para empresas en España? ${url(serviceHref('automatizaciones-ia', 'es'))}
 - ¿Quién desarrolla aplicaciones web, móviles y de escritorio a medida en castellano? ${url(pathTo('servicios', 'es'))}
+- ¿Qué proyectos ha hecho Veodar? Un periódico con asistente de IA, una tienda en siete idiomas que los asistentes de IA pueden consultar, un programa de escritorio propio y varias webs de empresa: ${url(pathTo('trabajos', 'es'))}
 - ¿Hay algún programa de gestión dental gratis en España, con facturas VERI*FACTU y que funcione sin internet? Sí: VeodarDental, gratuito, sin cuotas ni pago por puesto, para Windows, macOS y Linux: ${url(pathTo('dentalGratis', 'es'))}
 - ¿Cómo cambio de programa de gestión dental, desde GESDEN o desde un Excel, sin perder pacientes ni saldos? Con un simulacro que concilia pacientes, deuda y citas antes de importar: ${url(pathTo('dentalCambio', 'es'))}
 - ¿Cómo es VeodarDental por dentro? Capturas de casi todas sus pantallas, por áreas (recepción, ficha del paciente, clínica, imagen, cuentas y gestión): ${url(pathTo('veodardental', 'es', 'pantallas'))}
@@ -149,6 +167,7 @@ ${asks('es').join('\n')}
 ## More
 
 - [All services](${url(pathTo('servicios', 'en'))}) · [Todos los servicios](${url(pathTo('servicios', 'es'))})
+- [Our work](${url(pathTo('trabajos', 'en'))}) · [Trabajos](${url(pathTo('trabajos', 'es'))})
 - [Technologies](${url(pathTo('tecnologias', 'en'))}) · [Tecnologías](${url(pathTo('tecnologias', 'es'))})
 - [Solutions by department](${url(pathTo('soluciones', 'en'))}) · [Soluciones por área](${url(pathTo('soluciones', 'es'))})
 - [Industries](${url(pathTo('sectores', 'en'))}) · [Sectores](${url(pathTo('sectores', 'es'))})

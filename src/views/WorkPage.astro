@@ -1,0 +1,286 @@
+---
+// One work with a page of its own: where it started, what was built, two screenshots
+// and the link to the live site.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteShot from '../components/works/SiteShot.astro';
+import CrossLinks from '../components/CrossLinks.astro';
+import Pager from '../components/Pager.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { casesFor, siteName, type WorkCase } from '../data/works';
+import { servicesFor, serviceHref } from '../data/services';
+import { techById } from '../data/technologies';
+import { termById } from '../data/glossary';
+import { breadcrumbLd, site } from '../data/site';
+import { langOf, pathTo, techHref, termHref } from '../i18n';
+import { linkify, startLinks } from '../i18n/links';
+import { UPDATED } from '../data/updated';
+
+interface Props {
+  work: WorkCase;
+}
+const { work } = Astro.props;
+const lang = langOf(Astro.url);
+const all = casesFor(lang);
+const url = new URL(work.href, site.url).href;
+const address = siteName(work.site);
+startLinks(Astro.url.pathname);
+const linked = (text: string) => linkify(text, lang, Astro.url.pathname, 2);
+
+const T = {
+  es: {
+    home: 'Inicio',
+    hub: 'Trabajos',
+    crumbs: 'Migas de pan',
+    visit: 'Visitar',
+    tab: '(se abre en otra pestaña)',
+    facts: 'Datos del proyecto',
+    serviceKicker: 'Servicios',
+    serviceTitle: 'Qué servicios hay detrás',
+    allServices: 'Todos los servicios',
+    techKicker: 'Tecnologías',
+    techTitle: 'Tecnologías de este proyecto',
+    allTechs: 'Todas las tecnologías',
+    termKicker: 'Glosario',
+    termTitle: 'Términos de este proyecto',
+    allTerms: 'Ver todo el glosario',
+    prev: 'Trabajo anterior',
+    next: 'Trabajo siguiente',
+    pager: 'Otros trabajos',
+    ctaTitle: '¿Tienes algo parecido entre manos?',
+    ctaText: 'Cuéntanos qué tienes ahora y qué te gustaría que hiciera. Te decimos por dónde empezaríamos y si encaja.',
+  },
+  en: {
+    home: 'Home',
+    hub: 'Our work',
+    crumbs: 'Breadcrumb',
+    visit: 'Visit',
+    tab: '(opens in a new tab)',
+    facts: 'Project facts',
+    serviceKicker: 'Services',
+    serviceTitle: 'The services behind it',
+    allServices: 'All services',
+    techKicker: 'Technologies',
+    techTitle: 'Technologies in this project',
+    allTechs: 'All technologies',
+    termKicker: 'Glossary',
+    termTitle: 'Terms in this project',
+    allTerms: 'See the whole glossary',
+    prev: 'Previous project',
+    next: 'Next project',
+    pager: 'Other projects',
+    ctaTitle: 'Working on something similar?',
+    ctaText: 'Tell us what you have now and what you would like it to do. We’ll tell you where we would start and whether it fits.',
+  },
+}[lang];
+
+const services = servicesFor(lang);
+const serviceItems = work.services.map((slug) => {
+  const service = services.find((item) => item.slug === slug)!;
+  return { href: serviceHref(slug, lang), anchor: service.name, text: service.menu, icon: service.icon, tint: service.tint };
+});
+const techItems = work.techs.map((id) => {
+  const tech = techById(id, lang)!;
+  return { href: techHref(id, lang), anchor: tech.card.title, text: tech.card.text, icon: tech.icon, tint: tech.tint };
+});
+const termItems = work.terms.map((id) => {
+  const term = termById(id, lang)!;
+  return { href: termHref(id, lang), anchor: term.name, text: term.long ?? term.title, icon: 'layers' };
+});
+const at = all.findIndex((item) => item.id === work.id);
+const prev = all[(at - 1 + all.length) % all.length];
+const next = all[(at + 1) % all.length];
+
+const crumbs = [
+  { name: T.home, path: pathTo('home', lang) },
+  { name: T.hub, path: pathTo('trabajos', lang) },
+  { name: work.name, path: work.href },
+];
+const ld = [
+  breadcrumbLd(crumbs),
+  {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: work.title,
+    description: work.description,
+    url,
+    inLanguage: lang,
+    datePublished: UPDATED.works,
+    dateModified: UPDATED.works,
+    author: { '@id': `${site.url}/#organization` },
+    publisher: { '@id': `${site.url}/#organization` },
+    about: { '@type': 'WebSite', name: work.name, url: work.site },
+  },
+];
+const wide = '(min-width: 1320px) 1240px, 94vw';
+---
+
+<BaseLayout title={work.title} description={work.description} jsonLd={ld} updated={UPDATED.works} mainEntity={`${url}#article`} ogType="article">
+  <section class="pt-8 pb-14 md:pt-12 md:pb-20">
+    <div class="wrap">
+      <nav aria-label={T.crumbs} class="font-mono text-[12px] tracking-[0.04em] text-muted">
+        <ol class="flex flex-wrap items-center gap-2">
+          {
+            crumbs.map((crumb, index) => (
+              <li class="flex items-center gap-2">
+                {index > 0 && <span aria-hidden="true">/</span>}
+                {index < crumbs.length - 1 ? (
+                  <a href={crumb.path} class="hover:text-ink">
+                    {crumb.name}
+                  </a>
+                ) : (
+                  <span aria-current="page" class="text-ink">
+                    {crumb.name}
+                  </span>
+                )}
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+      <div class="wk-head mt-10">
+        <div>
+          <p class="eyebrow" data-reveal>{work.kind}</p>
+          <h1 class="display h-xl mt-5" data-reveal style="--d:60ms">
+            <span class="h1-key">
+              {work.h1}
+            </span>
+            {work.name}
+          </h1>
+        </div>
+        <div>
+          <p class="lead max-w-[54ch]" data-reveal style="--d:120ms">{work.lead}</p>
+          <a href={work.site} target="_blank" rel="noopener" class="btn btn-primary mt-8" data-reveal style="--d:160ms">
+            {T.visit} {address} <Icon name="external" size={16} /><span class="sr-only"> {T.tab}</span>
+          </a>
+        </div>
+      </div>
+      <div class="wk-shot mt-12 md:mt-16" data-node>
+        <SiteShot shot={work.shot} alt={work.shotAlt} label={address} sizes={wide} first />
+      </div>
+      <dl class="wk-facts mt-10" aria-label={T.facts}>
+        {
+          work.facts.map(([label, value]) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="border-t border-line py-16 md:py-24" data-trunk-start="0.5" aria-labelledby="partida-title">
+    <div class="wrap wk-split">
+      <h2 id="partida-title" class="display h-lg">{work.start.h}</h2>
+      <div class="prose-v max-w-[64ch] text-[17px]">
+        {work.start.p.map((paragraph) => <p set:html={linked(paragraph)} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-line py-16 md:py-24" aria-labelledby="construido-title">
+    <div class="wrap">
+      <div class="wk-split">
+        <h2 id="construido-title" class="display h-lg wk-stick">{work.built.h}</h2>
+        <div class="wk-rows">
+          {
+            work.built.items.map((item) => (
+              <div class="wk-row">
+                <h3>{item.h}</h3>
+                <p set:html={linked(item.p)} />
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <figure class="wk-shot mt-16 md:mt-20" data-node>
+        <SiteShot shot={work.detail.shot} alt={work.detail.alt} label={address} sizes={wide} />
+        <figcaption>{work.detail.caption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <CrossLinks id="services-title" kicker={T.serviceKicker} title={T.serviceTitle} items={serviceItems} allHref={pathTo('servicios', lang)} allLabel={T.allServices} />
+  <CrossLinks id="techs-title" kicker={T.techKicker} title={T.techTitle} items={techItems} allHref={pathTo('tecnologias', lang)} allLabel={T.allTechs} />
+  <CrossLinks id="terms-title" kicker={T.termKicker} title={T.termTitle} items={termItems} allHref={pathTo('glosario', lang)} allLabel={T.allTerms} compact />
+  <Pager prev={{ href: prev.href, label: prev.name }} next={{ href: next.href, label: next.name }} prevLabel={T.prev} nextLabel={T.next} ariaLabel={T.pager} />
+  <CtaBand title={T.ctaTitle} text={T.ctaText} />
+</BaseLayout>
+
+<style>
+  .wk-head {
+    display: grid;
+    gap: 2rem;
+  }
+  .wk-shot figcaption {
+    margin-top: 1rem;
+    max-width: 62ch;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+  .wk-facts {
+    display: grid;
+    gap: 1.25rem 2.5rem;
+  }
+  .wk-facts dt {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-muted);
+  }
+  .wk-facts dd {
+    margin-top: 0.35rem;
+    font-size: 16px;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+  .wk-split {
+    display: grid;
+    gap: 2rem;
+  }
+  .wk-row {
+    padding-block: 1.6rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .wk-row:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .wk-row h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+  }
+  .wk-row p {
+    margin-top: 0.55rem;
+    max-width: 64ch;
+    font-size: 16.5px;
+    line-height: 1.65;
+    color: var(--color-ink-2);
+    text-wrap: pretty;
+  }
+  @media (min-width: 640px) {
+    .wk-facts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .wk-head {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      align-items: end;
+      gap: 4rem;
+    }
+    .wk-split {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+      gap: 4rem;
+    }
+    .wk-stick {
+      position: sticky;
+      top: 7rem;
+      align-self: start;
+    }
+  }
+</style>

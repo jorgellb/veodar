@@ -149,6 +149,7 @@ export const PAGES = {
   cookies: { es: '/cookies/', en: '/en/cookies/' },
   glosario: { es: '/glosario/', en: '/en/glossary/' },
   comparativas: { es: '/comparativas/', en: '/en/comparisons/' },
+  trabajos: { es: '/trabajos/', en: '/en/work/' },
   almeria: { es: '/desarrollo-software-almeria/', en: '/en/software-development-almeria/' },
   mapa: { es: '/mapa-del-sitio/', en: '/en/sitemap/' },
   // Our own product for dental clinics, hanging from the healthcare sector.
@@ -206,6 +207,15 @@ export const comparisonIdOf = (slug: string, lang: Lang) => (lang === 'en' ? COM
 export const compareHref = (id: string, lang: Lang = 'es') =>
   lang === 'en' ? `/en/comparisons/${COMPARISON_SLUGS[id]}/` : `/comparativas/${id}/`;
 
+/**
+ * The works with a page of their own (src/data/works.ts). They are named after the
+ * project, so the slug is the same in both languages.
+ */
+export const WORK_PAGE_IDS = ['actualidad-almanzora', 'oveja-bohemia', 'pets-drawings', 'clinica-dental-koral'] as const;
+export type WorkPageId = (typeof WORK_PAGE_IDS)[number];
+/** Path of a work's page in a language. */
+export const workHref = (id: WorkPageId, lang: Lang = 'es') => `${PAGES.trabajos[lang]}${id}/`;
+
 /** Path of a glossary term in a language. */
 export const termHref = (id: string, lang: Lang = 'es') =>
   lang === 'en' ? `/en/glossary/${TERM_SLUGS[id]}/` : `/glosario/${id}/`;
@@ -232,6 +242,9 @@ export function alternatesOf(pathname: string): Record<Lang, string> | null {
   if (cEs && Object.hasOwn(COMPARISON_SLUGS, cEs[1])) return { es: path, en: compareHref(cEs[1], 'en') };
   const cEn = path.match(/^\/en\/comparisons\/([^/]+)\/$/);
   if (cEn && Object.hasOwn(COMPARISON_IDS_BY_SLUG, cEn[1])) return { es: compareHref(COMPARISON_IDS_BY_SLUG[cEn[1]], 'es'), en: path };
+  const work = path.match(/^(?:\/trabajos|\/en\/work)\/([^/]+)\/$/);
+  const workId = work && WORK_PAGE_IDS.find((id) => id === work[1]);
+  if (workId) return { es: workHref(workId, 'es'), en: workHref(workId, 'en') };
   const tEs = path.match(/^\/glosario\/([^/]+)\/$/);
   if (tEs && TERM_SLUGS[tEs[1]]) return { es: path, en: termHref(tEs[1], 'en') };
   const tEn = path.match(/^\/en\/glossary\/([^/]+)\/$/);

@@ -1,0 +1,145 @@
+---
+// One work: its screenshot, what it is and a line about it. The whole card opens its
+// page here or, when it has none, the live site in another tab.
+import Icon from '../Icon.astro';
+import SiteShot from './SiteShot.astro';
+import { siteName, type Work } from '../../data/works';
+import { langOf } from '../../i18n';
+
+interface Props {
+  work: Work;
+  /** wide: picture beside the text, for the first one; small: four in a row. */
+  size?: 'wide' | 'normal' | 'small';
+  heading?: 'h2' | 'h3';
+  /** Its picture is the first of the page. */
+  first?: boolean;
+}
+const { work, size = 'normal', heading: Heading = 'h2', first = false } = Astro.props;
+const T = {
+  es: { see: 'Ver el proyecto', product: 'Ver el programa', open: 'Abrir', tab: '(se abre en otra pestaña)' },
+  en: { see: 'See the project', product: 'See the program', open: 'Open', tab: '(opens in a new tab)' },
+}[langOf(Astro.url)];
+const label = work.site ? siteName(work.site) : work.name;
+const more = work.external ? `${T.open} ${label}` : work.site ? T.see : T.product;
+const sizes = {
+  wide: '(min-width: 1320px) 700px, (min-width: 1024px) 56vw, 90vw',
+  normal: '(min-width: 1320px) 580px, (min-width: 768px) 45vw, 90vw',
+  small: '(min-width: 1320px) 270px, (min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw',
+}[size];
+const away = work.external ? { target: '_blank', rel: 'noopener' } : {};
+---
+
+<article class:list={['wc tile spot', `wc--${size}`]} data-node={size === 'small' ? undefined : ''}>
+  <SiteShot shot={work.shot} alt={work.shotAlt} label={label} sizes={sizes} first={first} />
+  <div class="wc-text">
+    <p class="wc-kind">{work.kind}</p>
+    <Heading class:list={['display wc-name', size === 'small' ? 'wc-name--small' : size === 'wide' ? 'h-lg' : 'h-md']}>
+      <a href={work.href} class="wc-link" {...away}>{work.name}{work.external && <span class="sr-only"> {T.tab}</span>}</a>
+    </Heading>
+    <p class="wc-card">{work.card}</p>
+    <p class="wc-more" aria-hidden="true">
+      {more} <Icon name={work.external ? 'external' : 'arrow'} size={15} />
+    </p>
+  </div>
+</article>
+
+<style>
+  .wc {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 12px;
+  }
+  .wc-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 22px 14px 12px;
+  }
+  .wc-kind {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    color: var(--color-muted);
+  }
+  .wc-name {
+    margin-top: 0.6rem;
+  }
+  .wc-name--small {
+    font-size: 1.4rem;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+  /* The whole card is the target; the link itself holds only the name. */
+  .wc-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: 22px;
+  }
+  .wc-link:focus-visible {
+    outline: none;
+  }
+  .wc:has(.wc-link:focus-visible) {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  .wc-card {
+    margin-top: 0.85rem;
+    max-width: 52ch;
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--color-ink-2);
+    text-wrap: pretty;
+  }
+  .wc--small .wc-card {
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .wc-more {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: auto;
+    padding-top: 1.2rem;
+    font-size: 14px;
+    font-weight: 560;
+  }
+  .wc-more :global(svg) {
+    flex: none;
+    transition: transform 0.35s var(--ease-out-soft);
+  }
+  .wc:hover .wc-more :global(svg) {
+    transform: translateX(3px);
+  }
+  .wc--small .wc-more {
+    font-size: 13px;
+  }
+  @media (min-width: 1024px) {
+    .wc--wide {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      align-items: center;
+      padding: 16px;
+    }
+    .wc--wide .wc-text {
+      flex: none;
+      padding: 20px clamp(20px, 3vw, 48px);
+    }
+    .wc--wide .wc-card {
+      margin-top: 1.2rem;
+      font-size: 17px;
+    }
+    .wc--wide .wc-more {
+      margin-top: 0.4rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wc-more :global(svg) {
+      transition: none;
+    }
+  }
+</style>

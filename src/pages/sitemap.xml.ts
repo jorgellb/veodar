@@ -6,7 +6,7 @@ import { UPDATED, sectorUpdated, serviceUpdated } from '../data/updated';
 import { techsFor } from '../data/technologies';
 import { termsFor } from '../data/glossary';
 import { comparisonsFor } from '../data/comparisons';
-import { LANGS, PAGES, compareHref, sectorHref, serviceHref, techHref, termHref, type Lang } from '../i18n';
+import { LANGS, PAGES, compareHref, sectorHref, serviceHref, techHref, termHref, workHref, WORK_PAGE_IDS, type Lang } from '../i18n';
 
 // Every page in both languages, each listing its counterpart (hreflang) so search
 // engines treat them as translations of one page, not as duplicates.
@@ -22,6 +22,12 @@ export const GET: APIRoute = ({ site: astroSite }) => {
       paths: { es: serviceHref(service.slug, 'es'), en: serviceHref(service.slug, 'en') },
       priority: '0.8',
       updated: serviceUpdated(service.slug),
+    })),
+    { paths: PAGES.trabajos, priority: '0.8', updated: UPDATED.works },
+    ...WORK_PAGE_IDS.map((id) => ({
+      paths: { es: workHref(id, 'es'), en: workHref(id, 'en') },
+      priority: '0.7',
+      updated: UPDATED.works,
     })),
     { paths: PAGES.tecnologias, priority: '0.8', updated: UPDATED.tech },
     ...techsFor('es').map((tech) => ({

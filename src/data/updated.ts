@@ -3,7 +3,7 @@
 // so search engines get one consistent, truthful signal. Bump a date only when that
 // content really changes; a rebuild alone should not make every page look new.
 export const UPDATED = {
-  home: '2026-12-02',
+  home: '2026-12-25',
   services: '2026-11-10',
   tech: '2026-11-11',
   sectors: '2026-12-02',
@@ -16,15 +16,13 @@ export const UPDATED = {
   dentalCambio: '2026-12-02',
   // The comparisons (src/data/comparisons.ts): published and last changed.
   comparisons: '2026-12-02',
+  // The works (src/data/works.ts), published on this date.
+  works: '2026-12-25',
 } as const;
 export type UpdatedKey = keyof typeof UPDATED;
 
-// Pages that changed after the rest of their group. On 2026-11-11 the web
-// development, mobile apps and desktop apps pages gained their block of technologies
-// (and the last two, two paragraphs each), and the AI automation page a paragraph.
+// Pages that changed after the rest of their group.
 const SERVICE_UPDATED: Record<string, string> = {
-  'desarrollo-web': '2026-11-11',
-  'automatizaciones-ia': '2026-11-11',
   'aplicaciones-moviles': '2026-12-02',
   // 2026-11-14: VeodarDental, our own desktop product, shown as a case.
   'aplicaciones-escritorio': '2026-11-14',
@@ -32,9 +30,13 @@ const SERVICE_UPDATED: Record<string, string> = {
   // mobile apps page an answer that now names the progressive web app.
   'configuradores-3d': '2026-12-02',
   'desarrollo-creativo': '2026-12-02',
-  'diseno-web': '2026-12-02',
   'identidad-de-marca': '2026-12-02',
-  'seo-y-visibilidad': '2026-12-02',
+  // 2026-12-25: the published projects where each of these services can be seen.
+  'automatizaciones-ia': '2026-12-25',
+  'desarrollo-web': '2026-12-25',
+  'diseno-web': '2026-12-25',
+  'rediseno-web': '2026-12-25',
+  'seo-y-visibilidad': '2026-12-25',
 };
 /** The date a service page last changed in substance. */
 export const serviceUpdated = (id: string) => SERVICE_UPDATED[id] ?? UPDATED.services;
