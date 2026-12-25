@@ -816,7 +816,8 @@ const morse =
     started.value = String(Date.now());
 
     // Turnstile, rendered explicitly so the widget can be reset after every attempt:
-    // a token is good for one check only.
+    // a token is good for one check only. It weighs far more than the rest of the page
+    // (about 1.5 MB), so it loads when the visitor starts with the form, not before.
     const slot = form.querySelector<HTMLElement>('[data-turnstile]')!;
     let widgetId: string | undefined;
     let token = '';
@@ -839,16 +840,19 @@ const morse =
         'error-callback': () => setToken(''),
       });
     };
-    if (slot.dataset.sitekey) {
-      if (tw.turnstile) render();
-      else {
-        const script = document.createElement('script');
-        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-        script.async = true;
-        script.addEventListener('load', render, { once: true });
-        document.head.appendChild(script);
-      }
-    }
+    let requested = false;
+    const loadTurnstile = () => {
+      if (requested || !slot.dataset.sitekey) return;
+      requested = true;
+      const script = document.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.async = true;
+      script.addEventListener('load', render, { once: true });
+      // The next attempt to send asks for it again.
+      script.addEventListener('error', () => (requested = false), { once: true });
+      document.head.appendChild(script);
+    };
+    for (const type of ['focusin', 'pointerdown', 'input']) form.addEventListener(type, loadTurnstile, { once: true });
     const resetTurnstile = () => {
       setToken('');
       if (widgetId !== undefined) tw.turnstile?.reset(widgetId);
@@ -979,6 +983,7 @@ const morse =
 
       form.setAttribute('data-sending', '');
       label.textContent = MSG.checking;
+      loadTurnstile();
       try {
         data['cf-turnstile-response'] = await tokenSoon();
         if (!data['cf-turnstile-response']) {

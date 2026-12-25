@@ -31,7 +31,7 @@ const { download: d } = vdFor(lang);
               const ext = name.endsWith('.pkg.tar.zst') ? '.pkg.tar.zst' : name.endsWith('.tar.gz') ? '.tar.gz' : name.slice(name.lastIndexOf('.'));
               return (
                 <li>
-                  <a href={vdDownloadUrl(file.key)} class:list={['vd-dl-file', index === 0 && 'vd-dl-file--main']}>
+                  <a href={vdDownloadUrl(file.key)} data-download={file.key} class:list={['vd-dl-file', index === 0 && 'vd-dl-file--main']}>
                     <span class="vd-dl-label">{file.label}</span>
                     <span class="vd-dl-meta">
                       {ext} · {mb} MB

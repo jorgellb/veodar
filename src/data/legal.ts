@@ -86,14 +86,14 @@ const es: Record<LegalKey, LegalDoc> = {
       {
         heading: 'Qué datos tratamos',
         body: [
-          `<ul><li><strong>Formulario de ${link('contacto', 'es', 'contacto')}:</strong> nombre, correo electrónico, empresa (opcional), lo que necesitas, presupuesto y plazo orientativos y el mensaje que escribes.</li><li><strong>Correo directo:</strong> lo que nos envíes a ${mail}.</li><li><strong>Datos técnicos:</strong> la dirección IP y los datos del navegador que se usan para comprobar que el formulario no lo envía un bot, y los registros técnicos del servidor.</li><li><strong>Medición:</strong> solo si la aceptas, estadísticas de visitas y de velocidad de carga, agregadas y sin cookies.</li></ul>`,
+          `<ul><li><strong>Formulario de ${link('contacto', 'es', 'contacto')}:</strong> nombre, correo electrónico, empresa (opcional), lo que necesitas, presupuesto y plazo orientativos y el mensaje que escribes.</li><li><strong>Correo directo:</strong> lo que nos envíes a ${mail}.</li><li><strong>Datos técnicos:</strong> la dirección IP y los datos del navegador que se usan para comprobar que el formulario no lo envía un bot, y los registros técnicos del servidor.</li><li><strong>Medición:</strong> solo si la aceptas, estadísticas de visitas, de velocidad de carga, de envíos del formulario y de descargas, agregadas y sin cookies.</li></ul>`,
           'No pedimos datos especialmente protegidos. Si nos los envías sin que hagan falta, los borramos.',
         ],
       },
       {
         heading: 'Para qué y con qué base legal',
         body: [
-          '<ul><li><strong>Responder a tu mensaje y, si lo pides, preparar una propuesta:</strong> tu consentimiento al enviar el formulario y la aplicación de medidas precontractuales a petición tuya (artículo 6.1.a y 6.1.b del RGPD).</li><li><strong>Proteger el formulario frente a envíos automáticos:</strong> nuestro interés legítimo en evitar el spam y el abuso (artículo 6.1.f).</li><li><strong>Medir visitas y velocidad de la web:</strong> tu consentimiento en la caja de cookies, que puedes retirar cuando quieras (artículo 6.1.a).</li><li><strong>Si llegas a ser cliente:</strong> la ejecución del contrato y el cumplimiento de obligaciones legales, como las fiscales (artículo 6.1.b y 6.1.c).</li></ul>',
+          '<ul><li><strong>Responder a tu mensaje y, si lo pides, preparar una propuesta:</strong> tu consentimiento al enviar el formulario y la aplicación de medidas precontractuales a petición tuya (artículo 6.1.a y 6.1.b del RGPD).</li><li><strong>Proteger el formulario frente a envíos automáticos:</strong> nuestro interés legítimo en evitar el spam y el abuso (artículo 6.1.f).</li><li><strong>Medir visitas, velocidad, envíos del formulario y descargas de la web:</strong> tu consentimiento en la caja de cookies, que puedes retirar cuando quieras (artículo 6.1.a).</li><li><strong>Si llegas a ser cliente:</strong> la ejecución del contrato y el cumplimiento de obligaciones legales, como las fiscales (artículo 6.1.b y 6.1.c).</li></ul>',
           'No tomamos decisiones automatizadas con efectos sobre ti ni elaboramos perfiles con estos datos.',
         ],
       },
@@ -137,7 +137,7 @@ const es: Record<LegalKey, LegalDoc> = {
     description: 'Política de cookies de veodar.com: la web no usa cookies de seguimiento ni publicidad. Qué guarda en tu navegador, para qué y cómo cambiar tu elección.',
     eyebrow: 'Legal',
     h1: 'Política de cookies',
-    lead: 'Esta web no usa cookies de seguimiento ni de publicidad. Guarda lo mínimo en tu navegador y solo mide visitas si lo aceptas.',
+    lead: 'Esta web no usa cookies de seguimiento ni de publicidad. Guarda lo mínimo en tu navegador y solo mide su uso si lo aceptas.',
     sections: [
       {
         heading: 'Qué son',
@@ -148,7 +148,7 @@ const es: Record<LegalKey, LegalDoc> = {
       {
         heading: 'Qué usamos',
         body: [
-          '<ul><li><strong>veodar:consent</strong> · técnico · esta web · guarda tu elección sobre la medición · 12 meses.</li><li><strong>veodar:lang</strong> · preferencia · esta web · recuerda el idioma que eliges · hasta que lo borres.</li><li><strong>Cloudflare Turnstile</strong> · seguridad · solo en la página de contacto · comprueba que el formulario no lo envía un bot · durante la sesión.</li><li><strong>Vercel Web Analytics</strong> · medición, opcional · cuenta visitas por página de forma agregada · no guarda nada en tu navegador.</li><li><strong>Vercel Speed Insights</strong> · medición, opcional · mide la velocidad real de carga · no guarda nada en tu navegador.</li></ul>',
+          '<ul><li><strong>veodar:consent</strong> · técnico · esta web · guarda tu elección sobre la medición · 12 meses.</li><li><strong>veodar:lang</strong> · preferencia · esta web · recuerda el idioma que eliges · hasta que lo borres.</li><li><strong>Cloudflare Turnstile</strong> · seguridad · solo en la página de contacto · comprueba que el formulario no lo envía un bot · durante la sesión.</li><li><strong>Vercel Web Analytics</strong> · medición, opcional · cuenta visitas por página, envíos del formulario (sin su contenido) y descargas de forma agregada · no guarda nada en tu navegador.</li><li><strong>Vercel Speed Insights</strong> · medición, opcional · mide la velocidad real de carga · no guarda nada en tu navegador.</li></ul>',
           'Las dos herramientas de medición solo se cargan si las aceptas, y dejan de enviar datos en cuanto retiras el permiso.',
         ],
       },
@@ -228,14 +228,14 @@ const en: Record<LegalKey, LegalDoc> = {
       {
         heading: 'What data we process',
         body: [
-          `<ul><li><strong>${link('contacto', 'en', 'Contact')} form:</strong> name, email, company (optional), what you need, approximate budget and timing, and your message.</li><li><strong>Direct email:</strong> whatever you send to ${mail}.</li><li><strong>Technical data:</strong> the IP address and browser data used to check that the form is not sent by a bot, and server logs.</li><li><strong>Measurement:</strong> only if you accept it, aggregated visit and load-speed statistics, without cookies.</li></ul>`,
+          `<ul><li><strong>${link('contacto', 'en', 'Contact')} form:</strong> name, email, company (optional), what you need, approximate budget and timing, and your message.</li><li><strong>Direct email:</strong> whatever you send to ${mail}.</li><li><strong>Technical data:</strong> the IP address and browser data used to check that the form is not sent by a bot, and server logs.</li><li><strong>Measurement:</strong> only if you accept it, aggregated statistics on visits, load speed, form submissions and downloads, without cookies.</li></ul>`,
           'We do not ask for special categories of data. If you send them when they are not needed, we delete them.',
         ],
       },
       {
         heading: 'Purposes and legal basis',
         body: [
-          '<ul><li><strong>Replying to your message and, if you ask, preparing a proposal:</strong> your consent when you send the form and steps taken at your request before a contract (GDPR Article 6(1)(a) and (b)).</li><li><strong>Protecting the form against automated submissions:</strong> our legitimate interest in preventing spam and abuse (Article 6(1)(f)).</li><li><strong>Measuring visits and site speed:</strong> your consent in the cookie box, which you can withdraw at any time (Article 6(1)(a)).</li><li><strong>If you become a client:</strong> performing the contract and meeting legal obligations, such as tax rules (Article 6(1)(b) and (c)).</li></ul>',
+          '<ul><li><strong>Replying to your message and, if you ask, preparing a proposal:</strong> your consent when you send the form and steps taken at your request before a contract (GDPR Article 6(1)(a) and (b)).</li><li><strong>Protecting the form against automated submissions:</strong> our legitimate interest in preventing spam and abuse (Article 6(1)(f)).</li><li><strong>Measuring visits, site speed, form submissions and downloads:</strong> your consent in the cookie box, which you can withdraw at any time (Article 6(1)(a)).</li><li><strong>If you become a client:</strong> performing the contract and meeting legal obligations, such as tax rules (Article 6(1)(b) and (c)).</li></ul>',
           'We do not make automated decisions with effects on you or build profiles from this data.',
         ],
       },
@@ -280,7 +280,7 @@ const en: Record<LegalKey, LegalDoc> = {
     description: 'Cookie policy for veodar.com: no tracking or advertising cookies. What the site stores in your browser, why, and how to change your choice.',
     eyebrow: 'Legal',
     h1: 'Cookie policy',
-    lead: 'This website uses no tracking or advertising cookies. It stores the bare minimum in your browser and only measures visits if you agree.',
+    lead: 'This website uses no tracking or advertising cookies. It stores the bare minimum in your browser and only measures its use if you agree.',
     sections: [
       {
         heading: 'What they are',
@@ -291,7 +291,7 @@ const en: Record<LegalKey, LegalDoc> = {
       {
         heading: 'What we use',
         body: [
-          '<ul><li><strong>veodar:consent</strong> · technical · this site · stores your measurement choice · 12 months.</li><li><strong>veodar:lang</strong> · preference · this site · remembers the language you pick · until you clear it.</li><li><strong>Cloudflare Turnstile</strong> · security · contact page only · checks the form is not sent by a bot · for the session.</li><li><strong>Vercel Web Analytics</strong> · measurement, optional · counts visits per page in aggregate · stores nothing in your browser.</li><li><strong>Vercel Speed Insights</strong> · measurement, optional · measures real load speed · stores nothing in your browser.</li></ul>',
+          '<ul><li><strong>veodar:consent</strong> · technical · this site · stores your measurement choice · 12 months.</li><li><strong>veodar:lang</strong> · preference · this site · remembers the language you pick · until you clear it.</li><li><strong>Cloudflare Turnstile</strong> · security · contact page only · checks the form is not sent by a bot · for the session.</li><li><strong>Vercel Web Analytics</strong> · measurement, optional · counts visits per page, form submissions (not their content) and downloads in aggregate · stores nothing in your browser.</li><li><strong>Vercel Speed Insights</strong> · measurement, optional · measures real load speed · stores nothing in your browser.</li></ul>',
           'Both measurement tools load only if you accept them, and stop sending data as soon as you withdraw permission.',
         ],
       },

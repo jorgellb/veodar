@@ -10,7 +10,7 @@ const T = {
     region: 'Preferencias de privacidad',
     eyebrow: 'Cookies',
     title: 'Sin rastreo. Medimos solo si nos dejas.',
-    text: 'Guardamos tu idioma y esta elección para que la web funcione. Con tu permiso medimos visitas y velocidad de forma anónima, sin cookies de seguimiento ni publicidad.',
+    text: 'Guardamos tu idioma y esta elección para que la web funcione. Con tu permiso medimos visitas, velocidad, envíos del formulario y descargas de forma anónima, sin cookies de seguimiento ni publicidad.',
     accept: 'Aceptar',
     reject: 'Rechazar',
     settings: 'Configurar',
@@ -20,7 +20,7 @@ const T = {
     necessaryText: 'Tu idioma, esta elección y la protección antispam del formulario de contacto.',
     always: 'Siempre activas',
     measure: 'Medición anónima',
-    measureText: 'Páginas vistas y tiempos de carga, en conjunto, con Vercel. No usan cookies ni te siguen por otros sitios.',
+    measureText: 'Páginas vistas, tiempos de carga, envíos del formulario y descargas, en conjunto, con Vercel. No usan cookies ni te siguen por otros sitios.',
     details: 'Ver el detalle',
     save: 'Guardar selección',
     acceptAll: 'Aceptar todo',
@@ -28,7 +28,7 @@ const T = {
       ['veodar:consent', 'Esta web · navegador', 'Recuerda esta elección', '12 meses'],
       ['veodar:lang', 'Esta web · navegador', 'Recuerda el idioma que eliges', 'Hasta que lo borres'],
       ['Cloudflare Turnstile', 'Solo en Contacto', 'Comprueba que no eres un bot', 'La sesión'],
-      ['Vercel Web Analytics', 'Opcional', 'Cuenta visitas por página', 'No guarda nada'],
+      ['Vercel Web Analytics', 'Opcional', 'Cuenta visitas por página, envíos del formulario y descargas', 'No guarda nada'],
       ['Vercel Speed Insights', 'Opcional', 'Mide la velocidad real de carga', 'No guarda nada'],
     ],
     saved: 'Preferencias guardadas',
@@ -38,7 +38,7 @@ const T = {
     region: 'Privacy preferences',
     eyebrow: 'Cookies',
     title: 'No tracking. We only measure if you let us.',
-    text: 'We store your language and this choice so the site works. With your permission, we measure visits and speed anonymously, with no tracking cookies or advertising.',
+    text: 'We store your language and this choice so the site works. With your permission, we measure visits, speed, form submissions and downloads anonymously, with no tracking cookies or advertising.',
     accept: 'Accept',
     reject: 'Reject',
     settings: 'Settings',
@@ -48,7 +48,7 @@ const T = {
     necessaryText: 'Your language, this choice and spam protection on the contact form.',
     always: 'Always on',
     measure: 'Anonymous measurement',
-    measureText: 'Page views and load times, in aggregate, through Vercel. No cookies, no tracking across sites.',
+    measureText: 'Page views, load times, form submissions and downloads, in aggregate, through Vercel. No cookies, no tracking across sites.',
     details: 'See the details',
     save: 'Save choice',
     acceptAll: 'Accept all',
@@ -56,7 +56,7 @@ const T = {
       ['veodar:consent', 'This site · browser', 'Remembers this choice', '12 months'],
       ['veodar:lang', 'This site · browser', 'Remembers the language you pick', 'Until you clear it'],
       ['Cloudflare Turnstile', 'Contact page only', 'Checks you are not a bot', 'The session'],
-      ['Vercel Web Analytics', 'Optional', 'Counts visits per page', 'Stores nothing'],
+      ['Vercel Web Analytics', 'Optional', 'Counts visits per page, form submissions and downloads', 'Stores nothing'],
       ['Vercel Speed Insights', 'Optional', 'Measures real load speed', 'Stores nothing'],
     ],
     saved: 'Preferences saved',
@@ -489,11 +489,15 @@ const T = {
 </style>
 
 <script>
+  import { watchConversions } from '../scripts/conversions';
+
   // Consent lives in localStorage for twelve months. Measurement loads only with
   // consent, and every event checks the current choice, so revoking stops it at once.
   type Consent = { v: number; measure: boolean; at: number };
   const KEY = 'veodar:consent';
-  const VERSION = 1;
+  // Goes up when more is measured than what was accepted: whoever said yes is asked again.
+  // A no still counts, whatever the version.
+  const VERSION = 2;
   const YEAR = 365 * 24 * 3600 * 1000;
 
   const box = document.querySelector<HTMLElement>('[data-cookies]');
@@ -502,7 +506,7 @@ const T = {
       const raw = localStorage.getItem(KEY);
       if (!raw) return null;
       const c = JSON.parse(raw) as Consent;
-      return c.v === VERSION && Date.now() - c.at < YEAR ? c : null;
+      return (c.v === VERSION || !c.measure) && Date.now() - c.at < YEAR ? c : null;
     } catch {
       return null;
     }
@@ -522,8 +526,9 @@ const T = {
     if (injected || !consent?.measure) return;
     injected = true;
     const allowed = () => !!consent?.measure;
-    const [{ inject }, { injectSpeedInsights }] = await Promise.all([import('@vercel/analytics'), import('@vercel/speed-insights')]);
+    const [{ inject, pageview }, { injectSpeedInsights }] = await Promise.all([import('@vercel/analytics'), import('@vercel/speed-insights')]);
     inject({ framework: 'astro', beforeSend: (event) => (allowed() ? event : null) });
+    watchConversions((path) => pageview({ path }));
     injectSpeedInsights({ framework: 'astro', route: location.pathname, beforeSend: (data) => (allowed() ? data : null) });
   };
 

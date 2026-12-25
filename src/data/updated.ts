@@ -10,7 +10,7 @@ export const UPDATED = {
   pages: '2026-11-10',
   glossary: '2026-12-02',
   local: '2026-11-10',
-  legal: '2026-11-10',
+  legal: '2026-12-25',
   veodardental: '2026-12-02',
   dentalGratis: '2026-12-02',
   dentalCambio: '2026-12-02',

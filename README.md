@@ -9,7 +9,7 @@ Web de Veodar: automatizaciones con IA, desarrollo web, apps móviles y de escri
 | `astro dev --background` | Servidor de desarrollo (`astro dev stop` / `status` / `logs`) |
 | `npm run build` | Genera el sitio en `dist/` |
 | `npm run figures` | Regenera todas las figuras isométricas en `src/generated/` (y las miniaturas y módulos de `src/generated/small/`) |
-| `npm test` | Pruebas del formulario de contacto, del aviso a IndexNow, de las tipografías de reserva y de la sección de tecnologías (rutas, datos, dibujos y enlaces). Leen los datos `.ts` tal cual: `scripts/ts-resolve.mjs` les resuelve las rutas como lo hace Astro |
+| `npm test` | Pruebas del formulario de contacto, de la medición de conversiones, del aviso a IndexNow, de las tipografías de reserva y de la sección de tecnologías (rutas, datos, dibujos y enlaces). Leen los datos `.ts` tal cual: `scripts/ts-resolve.mjs` les resuelve las rutas como lo hace Astro |
 | `npm run seo:audit` | Audita `dist/` tras compilar: enlaces rotos, huérfanas, profundidad, enlaces entrantes, títulos, descripciones, hreflang, sitemap y JSON-LD (`-- --verbose`, `-- --json fichero`) |
 | `npm run seo:indexnow` | Avisa a IndexNow de las páginas cambiadas (`-- --all`, `-- --dry`) |
 | `npm run icons` | Regenera los iconos PNG a partir del dibujo del favicon |
@@ -108,6 +108,8 @@ El sitio se despliega en Vercel (proyecto `veodar`, dominio `veodar.com`): cada 
 - `vercel.json` — barra final obligatoria (`/servicios` responde 308 a `/servicios/`, una sola URL por página), redirecciones permanentes de las URL antiguas de servicios y cabeceras de seguridad y caché. Las redirecciones viven aquí y no en `astro.config.mjs`: así Vercel responde con un 308 real en lugar de una página con meta refresh.
 - Textos legales: `src/data/legal.ts` (aviso legal, privacidad y cookies, en español e inglés; vista `src/views/LegalPage.astro`). Los datos de la sociedad están en `company` (`src/data/site.ts`); al rellenar `registry` con la inscripción del Registro Mercantil aparece sola en el aviso legal.
 - `CookieBox.astro` (incluida en `BaseLayout.astro`) carga `@vercel/analytics` (visitas) y `@vercel/speed-insights` (Core Web Vitals de usuarios reales) solo si el visitante acepta la medición; la elección se guarda 12 meses en `localStorage` (`veodar:consent`) y se puede cambiar desde «Preferencias de cookies» en el pie. Si se retira el permiso, los envíos se cancelan al momento. Solo recogen datos en el sitio desplegado y hay que activarlos en el panel del proyecto (pestañas *Analytics* y *Speed Insights*). En el plan Hobby, Web Analytics incluye 50.000 eventos al mes sin eventos personalizados; Speed Insights, 10.000 eventos cada 30 días.
+- **Conversiones** (`src/scripts/conversions.ts`): los mensajes enviados y las descargas de VeodarDental se cuentan como visitas a páginas que no existen, porque el plan Hobby no admite eventos personalizados. En *Analytics* → *Pages* salen como `/evento/contacto-enviado/<página>/` y `/evento/descarga/<archivo>/<página>/`; suman en el total de páginas vistas. Solo cuentan a quien acepta la medición, así que son una parte del total. Si algún día se mide algo más, hay que decirlo en `CookieBox.astro` y `src/data/legal.ts` y subir `VERSION` en `CookieBox.astro`, que vuelve a preguntar a quien había aceptado.
+- **Pruebas en GitHub** (`.github/workflows/pruebas.yml`): cada pull request y cada push a `main` pasa `npm test` (Node 22.23.4 y 24), compila y ejecuta `seo:audit`. No despliega ni frena a Vercel; para que un fallo impida fusionar hay que marcarlo como obligatorio en las reglas de la rama `main`.
 
 ### Formulario de contacto (Resend)
 
@@ -119,7 +121,7 @@ Variables de entorno en Vercel (Settings → Environment Variables, entorno Prod
 - `CONTACT_TO` — los buzones que reciben los mensajes, separados por comas.
 - `CONTACT_FROM` — remitente, p. ej. `Veodar <web@veodar.com>`, cuando veodar.com esté verificado en Resend. Sin ella se usa `onboarding@resend.dev`, que solo entrega al correo con el que se creó la cuenta de Resend.
 
-**Turnstile (Cloudflare).** El formulario lleva un widget de Turnstile (acción `contacto`, invisible salvo que haga falta interacción) y la función comprueba cada token con `siteverify` antes de hacer nada más: sin token válido, para esa acción y para el dominio esperado, no se envía ningún correo. Si Cloudflare no responde, el envío se rechaza. Cada token vale una vez: el formulario pide uno nuevo tras cada intento. Variables:
+**Turnstile (Cloudflare).** El formulario lleva un widget de Turnstile (acción `contacto`, invisible salvo que haga falta interacción; se descarga cuando el visitante empieza con el formulario, no al abrir la página) y la función comprueba cada token con `siteverify` antes de hacer nada más: sin token válido, para esa acción y para el dominio esperado, no se envía ningún correo. Si Cloudflare no responde, el envío se rechaza. Cada token vale una vez: el formulario pide uno nuevo tras cada intento. Variables:
 
 - `PUBLIC_TURNSTILE_SITEKEY` — la clave pública del widget; se inyecta al compilar, así que un cambio necesita un despliegue nuevo. En `astro dev`, si no está, se usa la clave de pruebas de Cloudflare, que siempre pasa.
 - `TURNSTILE_SECRET` — la clave secreta; solo la lee la función.
