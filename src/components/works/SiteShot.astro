@@ -1,6 +1,7 @@
 ---
 // A screenshot of a work inside a plain window: three neutral dots and, where a browser
-// has its address, the name of the site (or of the program).
+// has its address, the name of the site (or of the program). Without a `label` there is
+// no window, only the picture (the home page).
 import { Picture } from 'astro:assets';
 import { shotOf } from './shots';
 
@@ -8,7 +9,7 @@ interface Props {
   /** Path inside src/assets/. */
   shot: string;
   alt: string;
-  label: string;
+  label?: string;
   /** CSS `sizes` for the picture. */
   sizes: string;
   /** The first picture of the page: loads at once and ahead of the rest. */
@@ -18,10 +19,14 @@ const { shot, alt, label, sizes, first = false } = Astro.props;
 ---
 
 <div class="ws">
-  <div class="ws-bar" aria-hidden="true">
-    <span class="ws-dots"><i></i><i></i><i></i></span>
-    <span class="ws-label">{label}</span>
-  </div>
+  {
+    label && (
+      <div class="ws-bar" aria-hidden="true">
+        <span class="ws-dots"><i /><i /><i /></span>
+        <span class="ws-label">{label}</span>
+      </div>
+    )
+  }
   <Picture
     src={shotOf(shot)}
     alt={alt}

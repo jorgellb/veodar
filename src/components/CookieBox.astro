@@ -9,8 +9,7 @@ const T = {
   es: {
     region: 'Preferencias de privacidad',
     eyebrow: 'Cookies',
-    title: 'Sin rastreo. Medimos solo si nos dejas.',
-    text: 'Guardamos tu idioma y esta elección para que la web funcione. Con tu permiso medimos visitas, velocidad, envíos del formulario y descargas de forma anónima, sin cookies de seguimiento ni publicidad.',
+    ask: 'Sin rastreo ni publicidad. ¿Nos dejas medir el uso de la web de forma anónima?',
     accept: 'Aceptar',
     reject: 'Rechazar',
     settings: 'Configurar',
@@ -37,8 +36,7 @@ const T = {
   en: {
     region: 'Privacy preferences',
     eyebrow: 'Cookies',
-    title: 'No tracking. We only measure if you let us.',
-    text: 'We store your language and this choice so the site works. With your permission, we measure visits, speed, form submissions and downloads anonymously, with no tracking cookies or advertising.',
+    ask: 'No tracking, no ads. May we measure how the site is used, anonymously?',
     accept: 'Accept',
     reject: 'Reject',
     settings: 'Settings',
@@ -68,16 +66,11 @@ const T = {
 <section class="ck" data-cookies data-view="intro" role="region" aria-label={T.region} hidden>
   <div class="ck-card">
     <div class="ck-view ck-intro" data-ck-view="intro">
-      <p class="ck-eyebrow"><span class="ck-node" aria-hidden="true"></span>{T.eyebrow}</p>
-      <p id="ck-title" class="ck-title">{T.title}</p>
-      <p class="ck-text">{T.text}</p>
+      <p class="ck-ask">{T.ask}</p>
       <div class="ck-actions">
-        <button type="button" class="ck-btn ck-btn--accept" data-ck="accept">{T.accept}</button>
+        <button type="button" class="ck-btn ck-btn--reject" data-ck="accept">{T.accept}</button>
         <button type="button" class="ck-btn ck-btn--reject" data-ck="reject">{T.reject}</button>
-        <button type="button" class="ck-link" data-ck="settings" aria-controls="ck-settings">
-          {T.settings}
-          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-        </button>
+        <button type="button" class="ck-link" data-ck="settings" aria-controls="ck-settings">{T.settings}</button>
       </div>
     </div>
 
@@ -194,6 +187,21 @@ const T = {
   .ck-view {
     padding: 22px 22px 20px;
   }
+  /* The first notice is one question and one row of buttons, so it covers little of the
+     page on a phone. What is kept and for how long is one tap away, in the settings. */
+  .ck-intro {
+    padding: 14px;
+  }
+  .ck-ask {
+    margin: 0 4px;
+    font-size: 14px;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+  .ck-intro .ck-actions {
+    flex-wrap: nowrap;
+    margin-top: 12px;
+  }
   .ck[data-view='intro'] .ck-settings,
   .ck[data-view='settings'] .ck-intro {
     display: none;
@@ -259,12 +267,6 @@ const T = {
   .ck-title--sm {
     font-size: 20px;
   }
-  .ck-text {
-    margin-top: 10px;
-    font-size: 14px;
-    line-height: 1.55;
-    color: rgb(244 240 230 / 0.72);
-  }
   .ck-actions {
     display: flex;
     flex-wrap: wrap;
@@ -289,7 +291,7 @@ const T = {
   .ck-btn:active {
     transform: translateY(1px) scale(0.98);
   }
-  /* Accept and reject carry the same size and weight: refusing is as easy as agreeing. */
+  /* In the first notice yes and no are the same button: refusing is as easy as agreeing. */
   .ck-btn--accept {
     background: var(--color-accent);
     color: #1a0a03;
@@ -307,25 +309,15 @@ const T = {
     box-shadow: inset 0 0 0 1.4px rgb(244 240 230 / 0.6);
   }
   .ck-link {
-    flex-basis: 100%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    min-height: 34px;
-    margin-top: 2px;
-    font-size: 13.5px;
+    flex: none;
+    min-height: 44px;
+    padding: 0 8px;
+    font-size: 14px;
     color: rgb(244 240 230 / 0.72);
     transition: color 0.2s;
   }
-  .ck-link svg {
-    transition: transform 0.35s var(--ease-spring);
-  }
   .ck-link:hover {
     color: var(--color-paper);
-  }
-  .ck-link:hover svg {
-    transform: translateX(3px);
   }
   .ck-head {
     display: flex;

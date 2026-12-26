@@ -131,12 +131,9 @@ const pct = ([x, y]: number[]) => `left:${((x / M.w) * 100).toFixed(2)}%;top:${(
     position: absolute;
     display: none;
     transform: translate(-50%, 12px);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 14px;
     white-space: nowrap;
-    color: rgb(244 240 230 / 0.5);
+    color: rgb(244 240 230 / 0.6);
     pointer-events: none;
   }
   @media (min-width: 760.02px) and (max-width: 1279.98px) {
@@ -163,20 +160,12 @@ const pct = ([x, y]: number[]) => `left:${((x / M.w) * 100).toFixed(2)}%;top:${(
   import M from '../../generated/nexus.json';
 
   // Each story takes one of the client's systems to one of the things we build.
-  const STORIES =
-    document.documentElement.lang === 'en'
-      ? [
-          { src: 'correo', dst: 'agentes', route: 'Email → AI → AI agents', did: 'sorts the email and leaves a draft', review: false },
-          { src: 'erp', dst: 'web', route: 'ERP → AI → Web', did: 'orders and stock, to the client portal', review: false },
-          { src: 'crm', dst: 'movil', route: 'CRM → AI → Mobile app', did: 'an alert on the sales rep’s phone', review: false },
-          { src: 'documentos', dst: 'escritorio', route: 'Documents → AI → Desktop', did: 'extracts the contract and a person confirms it', review: true },
-        ]
-      : [
-          { src: 'correo', dst: 'agentes', route: 'Correo → IA → Agentes IA', did: 'clasifica el correo y deja el borrador', review: false },
-          { src: 'erp', dst: 'web', route: 'ERP → IA → Web', did: 'pedidos y stock, al portal de clientes', review: false },
-          { src: 'crm', dst: 'movil', route: 'CRM → IA → App móvil', did: 'aviso al comercial en su teléfono', review: false },
-          { src: 'documentos', dst: 'escritorio', route: 'Documentos → IA → Escritorio', did: 'extrae el contrato y una persona lo confirma', review: true },
-        ];
+  const STORIES = [
+    { src: 'correo', dst: 'agentes', review: false },
+    { src: 'erp', dst: 'web', review: false },
+    { src: 'crm', dst: 'movil', review: false },
+    { src: 'documentos', dst: 'escritorio', review: true },
+  ];
   // Seconds from the start of a story: down the chip's fibre, across the island,
   // into the core, out to a product, and back up that product's fibre.
   const T = { drop: 1.1, feed: [1.0, 1.4], in: [1.4, 2.2], think: [2.1, 3.4], out: [3.3, 4.1], land: 4.1, back: [4.4, 4.8], end: 5.5 };
@@ -270,8 +259,6 @@ const pct = ([x, y]: number[]) => `left:${((x / M.w) * 100).toFixed(2)}%;top:${(
     let next = 0;
     let nextAt = 0.4;
     let spin = 0;
-    let done = 0;
-    let reviewed = 0;
 
     const emit = (name: string, detail: unknown) => document.dispatchEvent(new CustomEvent(name, { detail }));
 
@@ -334,12 +321,7 @@ const pct = ([x, y]: number[]) => `left:${((x / M.w) * 100).toFixed(2)}%;top:${(
             emit('nexus:pulse', { id: s.dst, dur: 1.0 });
           }
         }
-        if (tau >= T.end && !run.done) {
-          run.done = true;
-          done += 1;
-          if (s.review) reviewed += 1;
-          emit('nexus:done', { route: s.route, did: s.did, review: s.review, done, reviewed });
-        }
+        if (tau >= T.end) run.done = true;
       }
       for (let i = runs.length - 1; i >= 0; i--) if (runs[i].done && t - runs[i].t0 > T.end + 0.4) runs.splice(i, 1);
 

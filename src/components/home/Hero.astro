@@ -2,7 +2,8 @@
 import { h1KeyOf } from '../../data/h1-keys';
 import Icon from '../Icon.astro';
 import Nexus from '../iso/Nexus.astro';
-import { langOf, pathTo, serviceHref } from '../../i18n';
+import Machines from './Machines.astro';
+import { langOf, pathTo } from '../../i18n';
 
 const lang = langOf(Astro.url);
 const T = {
@@ -11,16 +12,8 @@ const T = {
     build: 'Lo que construimos',
     routeFrom: 'Ver el recorrido de',
     routeTo: 'Ver el recorrido hasta',
-    tag: 'Nuevo',
-    pillLong: 'Agentes con MCP conectados a tu ERP y tu CRM',
-    pillShort: 'Agentes con MCP en tu ERP y CRM',
     cta: 'Cuéntanos tu proyecto',
     seeServices: 'Ver servicios',
-    live: 'En vivo',
-    route: 'El taller, en marcha',
-    did: 'Cada tarea sale de un sistema, pasa por la IA y llega a un producto.',
-    done: 'tareas resueltas',
-    reviewed: 'confirmadas por una persona',
     stack: 'Tecnologías con las que trabajamos',
     hubs: { correo: 'Correo', erp: 'ERP', crm: 'CRM', documentos: 'Documentos', agentes: 'Agentes IA', web: 'Web', movil: 'App móvil', escritorio: 'Escritorio' },
   },
@@ -29,16 +22,8 @@ const T = {
     build: 'What we build',
     routeFrom: 'Show the route from',
     routeTo: 'Show the route to',
-    tag: 'New',
-    pillLong: 'MCP agents connected to your ERP and CRM',
-    pillShort: 'MCP agents in your ERP and CRM',
     cta: 'Tell us about your project',
     seeServices: 'See services',
-    live: 'Live',
-    route: 'The workshop, running',
-    did: 'Each task leaves a system, goes through the AI and reaches a product.',
-    done: 'tasks done',
-    reviewed: 'confirmed by a person',
     stack: 'Technologies we work with',
     hubs: { correo: 'Email', erp: 'ERP', crm: 'CRM', documentos: 'Documents', agentes: 'AI agents', web: 'Web', movil: 'Mobile app', escritorio: 'Desktop' },
   },
@@ -117,30 +102,21 @@ const hubsOut = [
   </div>
 
   <div class="wrap pt-8 text-center md:pt-10">
-    <a href={serviceHref('automatizaciones-ia', lang)} class="hero-pill" data-reveal>
-      <span class="hero-pill-tag">{T.tag}</span>
-      <span class="hero-pill-text">
-        <span class="hero-pill-long">{T.pillLong}</span>
-        <span class="hero-pill-short">{T.pillShort}</span>
-      </span>
-      <Icon name="arrow" size={15} class="hero-pill-arrow" />
-    </a>
-
     <h1 id="hero-title" class="display h-hero mt-7 w-full text-paper" data-reveal style="--d:80ms">
       <span class="h1-key mx-auto">
         {h1KeyOf('home', lang)}
         <span class="sr-only">: </span>
       </span>
       <span class="mx-auto block max-w-[13ch]">
-        {lang === 'en' ? <>We put AI to <em>work</em>. And we build its workshop.</> : <>Ponemos la IA a <em>trabajar</em>. Y le construimos el taller.</>}
+        {lang === 'en' ? 'We put AI to work. And we build its workshop.' : 'Ponemos la IA a trabajar. Y le construimos el taller.'}
       </span>
     </h1>
 
-    <p class="lead mx-auto mt-7 max-w-[52ch] !text-paper/75" data-reveal style="--d:160ms">
+    <p class="lead mx-auto mt-7 max-w-[46ch] !text-paper/75" data-reveal style="--d:160ms">
       {
         lang === 'en'
-          ? 'AI automation, web development, and mobile and desktop apps built with the latest technology. Designed and built by the same team, with the code and accounts in your company’s name.'
-          : 'Automatizaciones con IA, desarrollo web y apps móviles y de escritorio con la tecnología más actual. Diseñado y construido por el mismo equipo, con el código y las cuentas a nombre de tu empresa.'
+          ? 'We automate the tasks your company repeats and build your website and your apps. The code stays in your name.'
+          : 'Automatizamos las tareas que se repiten en tu empresa y construimos tu web y tus apps. El código queda a tu nombre.'
       }
     </p>
 
@@ -153,17 +129,7 @@ const hubsOut = [
   <div class="wrap mt-6 md:mt-3" data-reveal style="--d:320ms">
     <Nexus />
 
-    <div class="hero-log" data-log>
-      <p class="hero-log-live"><i class="live-dot"></i>{T.live}</p>
-      <p class="hero-log-line">
-        <strong data-log-route>{T.route}</strong>
-        <span data-log-did>{T.did}</span>
-      </p>
-      <p class="hero-log-count">
-        <span><b data-log-done>0</b> <i data-log-done-label>{T.done}</i></span>
-        <span><b data-log-reviewed>0</b> <i data-log-reviewed-label>{T.reviewed}</i></span>
-      </p>
-    </div>
+    <Machines />
   </div>
 
   <div class="hero-marquee relative z-[1] mt-14 py-5 md:mt-16" aria-label={T.stack}>
@@ -187,92 +153,6 @@ const hubsOut = [
       var(--color-night);
     color: var(--color-paper);
     overflow-x: clip;
-  }
-  .hero :global(.display em) {
-    color: var(--color-accent);
-  }
-
-  .hero-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 5px 14px 5px 5px;
-    border-radius: 999px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--color-paper);
-    background: rgb(244 240 230 / 0.07);
-    box-shadow: inset 0 0 0 1px rgb(244 240 230 / 0.16);
-    backdrop-filter: blur(6px);
-    transition:
-      background-color 0.3s,
-      box-shadow 0.3s;
-  }
-  .hero-pill:hover {
-    background: rgb(244 240 230 / 0.12);
-    box-shadow: inset 0 0 0 1px rgb(244 240 230 / 0.4);
-  }
-  /* One line at every width: phones get a shorter wording, and anything that still
-     does not fit is cut with an ellipsis instead of wrapping the pill into a block. */
-  .hero-pill {
-    max-width: 100%;
-  }
-  .hero-pill-text {
-    min-width: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-  .hero-pill-short {
-    display: none;
-  }
-  .hero-pill :global(.hero-pill-arrow) {
-    flex: none;
-  }
-  @media (max-width: 560px) {
-    .hero-pill {
-      gap: 8px;
-      padding-right: 12px;
-      font-size: 13.5px;
-    }
-    .hero-pill-long {
-      display: none;
-    }
-    .hero-pill-short {
-      display: inline;
-    }
-  }
-  @media (max-width: 380px) {
-    .hero-pill {
-      gap: 7px;
-      font-size: 13px;
-    }
-    .hero-pill-tag {
-      padding: 3px 7px;
-      font-size: 10px;
-    }
-  }
-  @media (max-width: 350px) {
-    .hero-pill {
-      gap: 6px;
-      padding-right: 11px;
-      font-size: 12px;
-    }
-    .hero-pill :global(.hero-pill-arrow) {
-      display: none;
-    }
-  }
-  .hero-pill-tag {
-    flex: none;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: var(--color-accent);
-    color: #1a0a03;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
   }
   :global(.btn-ghost-light) {
     color: var(--color-paper);
@@ -304,11 +184,8 @@ const hubsOut = [
     right: max(20px, calc(50% - 698px));
   }
   .hub-label {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: rgb(244 240 230 / 0.5);
+    font-size: 14px;
+    color: rgb(244 240 230 / 0.6);
   }
   .hub-label--right {
     text-align: right;
@@ -374,95 +251,6 @@ const hubsOut = [
     color: #1a0a03;
   }
 
-  /* Activity strip: the last route the scene completed and what it has done so far. */
-  .hero-log {
-    display: grid;
-    gap: 10px 28px;
-    align-items: center;
-    margin-top: 6px;
-    padding: 14px 20px;
-    border-radius: 18px;
-    background: rgb(23 20 49 / 0.78);
-    box-shadow: inset 0 0 0 1px rgb(244 240 230 / 0.12);
-    backdrop-filter: blur(8px);
-  }
-  @media (min-width: 900px) {
-    .hero-log {
-      grid-template-columns: auto 1fr auto;
-    }
-  }
-  .hero-log-live {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: rgb(244 240 230 / 0.6);
-  }
-  .live-dot {
-    flex: none;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--color-accent);
-    animation: live 1.6s ease-out infinite;
-  }
-  @keyframes live {
-    0% {
-      box-shadow: 0 0 0 0 rgb(255 90 31 / 0.6);
-    }
-    100% {
-      box-shadow: 0 0 0 10px rgb(255 90 31 / 0);
-    }
-  }
-  .hero-log-line {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 14px;
-    align-items: baseline;
-    min-width: 0;
-  }
-  .hero-log-line strong {
-    font-family: var(--font-mono);
-    font-size: 13.5px;
-    font-weight: 600;
-    color: var(--color-paper);
-  }
-  .hero-log-line span {
-    font-size: 14px;
-    color: rgb(244 240 230 / 0.66);
-  }
-  .hero-log-line[data-fresh] strong {
-    animation: fresh 0.7s var(--ease-out-soft);
-  }
-  @keyframes fresh {
-    0% {
-      color: var(--color-accent);
-      transform: translateY(5px);
-      opacity: 0.3;
-    }
-  }
-  .hero-log-count {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 22px;
-    font-size: 13.5px;
-    color: rgb(244 240 230 / 0.6);
-  }
-  .hero-log-count i {
-    font-style: normal;
-  }
-  .hero-log-count b {
-    margin-right: 5px;
-    font-family: var(--font-display);
-    font-size: 20px;
-    font-weight: 400;
-    font-variant-numeric: tabular-nums;
-    color: var(--color-paper);
-  }
-
   .hero-marquee {
     border-top: 1px solid rgb(244 240 230 / 0.12);
   }
@@ -496,7 +284,7 @@ const hubsOut = [
 </style>
 
 <script>
-  // The scene below tells the page what it is doing; the chips and the strip follow it.
+  // The scene below tells the page what it is doing; the chips follow it.
   const chips = new Map([...document.querySelectorAll<HTMLElement>('.hub[data-id]')].map((el) => [el.dataset.id!, el]));
   const timers = new Map<string, number>();
   document.addEventListener('nexus:pulse', (event) => {
@@ -511,23 +299,4 @@ const hubsOut = [
     );
   });
   chips.forEach((chip, id) => chip.addEventListener('click', () => document.dispatchEvent(new CustomEvent('nexus:request', { detail: { id } }))));
-
-  const log = document.querySelector<HTMLElement>('[data-log]');
-  if (log) {
-    const line = log.querySelector<HTMLElement>('.hero-log-line')!;
-    const set = (sel: string, text: string) => (log.querySelector<HTMLElement>(sel)!.textContent = text);
-    document.addEventListener('nexus:done', (event) => {
-      const d = (event as CustomEvent<{ route: string; did: string; done: number; reviewed: number }>).detail;
-      set('[data-log-route]', d.route);
-      set('[data-log-did]', d.did);
-      set('[data-log-done]', String(d.done));
-      const en = document.documentElement.lang === 'en';
-      set('[data-log-done-label]', en ? (d.done === 1 ? 'task done' : 'tasks done') : d.done === 1 ? 'tarea resuelta' : 'tareas resueltas');
-      set('[data-log-reviewed]', String(d.reviewed));
-      set('[data-log-reviewed-label]', en ? 'confirmed by a person' : d.reviewed === 1 ? 'confirmada por una persona' : 'confirmadas por una persona');
-      line.removeAttribute('data-fresh');
-      void line.offsetWidth;
-      line.setAttribute('data-fresh', '');
-    });
-  }
 </script>

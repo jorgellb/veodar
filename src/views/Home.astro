@@ -7,7 +7,7 @@ import Works from '../components/home/Works.astro';
 import Process from '../components/home/Process.astro';
 import Sectors from '../components/home/Sectors.astro';
 import Principles from '../components/home/Principles.astro';
-import ServiceGrid from '../components/ServiceGrid.astro';
+import ServiceMachines from '../components/home/ServiceMachines.astro';
 import TechCallout from '../components/tech/TechCallout.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -135,7 +135,7 @@ const ld = [
 ];
 ---
 
-<BaseLayout title={T.title} description={T.description} jsonLd={ld} darkHero updated={UPDATED.home}>
+<BaseLayout title={T.title} description={T.description} jsonLd={ld} darkHero plainLabels updated={UPDATED.home}>
   <Hero />
   <Pillars />
   <Works />
@@ -146,7 +146,7 @@ const ld = [
         <div data-reveal>
           <p class="eyebrow">{T.eyebrow}</p>
           <h2 id="services-title" class="display h-xl mt-5 max-w-[15ch]">
-            {lang === 'en' ? <>Twelve services. <em>One</em> team behind them.</> : <>Doce servicios. <em>Un</em> equipo que los une.</>}
+            {lang === 'en' ? 'Twelve services. One team behind them.' : 'Doce servicios. Un equipo que los une.'}
           </h2>
         </div>
         <div data-reveal style="--d:100ms">
@@ -157,7 +157,7 @@ const ld = [
         </div>
       </div>
       <div class="mt-16">
-        <ServiceGrid />
+        <ServiceMachines />
       </div>
       <TechCallout />
     </div>

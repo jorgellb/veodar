@@ -1,0 +1,209 @@
+---
+// Home: the twelve services, each card with its machine. At rest the machine has the
+// colour of its card; it lights up and works under the pointer or the keyboard and, on
+// a touch screen, when its card reaches the middle. The list at /servicios/ is ServiceGrid.
+import '../../styles/anatomy-iso.css';
+import Icon from '../Icon.astro';
+import { serviceMachine } from '../../data/home-tasks';
+import { servicesFor, serviceGroupsFor, serviceHref } from '../../data/services';
+import { langOf } from '../../i18n';
+
+const lang = langOf(Astro.url);
+const services = servicesFor(lang);
+const groups = serviceGroupsFor(lang).map((group) => ({ ...group, big: group.id === 'ingenieria', list: services.filter((service) => service.group === group.id) }));
+---
+
+<div data-services>
+  {
+    groups.map((group) => (
+      <div class="mt-14 first:mt-0">
+        <div class="flex items-baseline justify-between gap-4 border-b border-line pb-4">
+          <h3 class="text-[15px] font-semibold">{group.label}</h3>
+          <p class="text-[14px] text-muted">{group.blurb}</p>
+        </div>
+        <ul class:list={['mt-5 grid gap-4', group.big ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-4']}>
+          {group.list.map((service, index) => (
+            <li data-reveal style={`--d:${(index % 4) * 70}ms`}>
+              <a
+                href={serviceHref(service.slug, lang)}
+                class:list={['card', group.big && 'card--big']}
+                style={`--tint:var(--color-${service.tint === 'paper' ? 'paper-2' : service.tint})`}
+                data-service
+                data-node={group.big ? '' : undefined}
+              >
+                <span class="machine iso" data-theme="light" data-machine={serviceMachine(service)} aria-hidden="true" />
+                <span class="body">
+                  <span class="name">{service.name}</span>
+                  <span class="line">{service.menu}</span>
+                </span>
+                <span class="go" aria-hidden="true">
+                  <Icon name="arrow" size={18} />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 10px;
+    border-radius: 24px;
+    background: var(--color-card);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+    transition: box-shadow 0.4s;
+  }
+  .card:is(:hover, :focus-visible, [data-awake]) {
+    box-shadow:
+      inset 0 0 0 1px var(--color-ink),
+      0 24px 40px -24px rgb(22 20 44 / 0.45);
+  }
+  .card:focus-visible {
+    border-radius: 24px;
+  }
+  .machine {
+    display: grid;
+    grid-template: 100% / 100%;
+    place-items: center;
+    height: 178px;
+    padding: 6px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--tint);
+    box-shadow: inset 0 0 0 1px rgb(22 20 44 / 0.06);
+  }
+  .card--big .machine {
+    height: 300px;
+  }
+  @media (max-width: 639.98px) {
+    .card--big .machine {
+      height: 220px;
+    }
+  }
+  /* At rest: every face of the drawing mixed from the colour of the card. */
+  .card:not([data-awake]) .machine {
+    --anatomy-paper: color-mix(in srgb, var(--tint) 90%, #fff);
+    --anatomy-face: color-mix(in srgb, var(--tint) 78%, #fff);
+    --anatomy-top: color-mix(in srgb, var(--tint) 78%, #fff);
+    --anatomy-shade-0: color-mix(in srgb, var(--tint) 78%, #4b4668);
+    --anatomy-shade-1: color-mix(in srgb, var(--tint) 84%, #4b4668);
+    --anatomy-shade-2: color-mix(in srgb, var(--tint) 91%, #4b4668);
+    --anatomy-shade-3: color-mix(in srgb, var(--tint) 97%, #4b4668);
+    --anatomy-lit-top: color-mix(in srgb, var(--tint) 60%, #fff);
+    --anatomy-lit-shade: color-mix(in srgb, var(--tint) 88%, #4b4668);
+    --anatomy-lit: var(--anatomy-hi);
+    --anatomy-halo-opacity: 0.16;
+  }
+  .machine :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    animation: arrive 0.6s both;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+    }
+  }
+  .machine :global(:is(.iso-top, .iso-shade, .iso-fill)) {
+    transition: fill 0.35s;
+  }
+  .machine :global(.veo-lamp[data-on] :is(.iso-fill, .iso-top, .iso-shade)) {
+    fill: var(--color-accent);
+  }
+  .body {
+    display: block;
+    padding: 20px 56px 16px 12px;
+  }
+  .card--big .body {
+    padding: 24px 64px 18px 18px;
+  }
+  .name {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  .card--big .name {
+    font-size: clamp(1.8rem, 2.6vw, 2.4rem);
+    line-height: 1;
+  }
+  .line {
+    display: block;
+    margin-top: 10px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--color-muted);
+  }
+  .go {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--color-line-strong);
+    transition:
+      background-color 0.3s,
+      transform 0.5s var(--ease-spring);
+  }
+  .card[data-awake] .go {
+    background: var(--color-accent);
+    box-shadow: none;
+    transform: rotate(-45deg);
+  }
+  /* Without scripts no machine arrives: the cards are their texts. */
+  @media (scripting: none) {
+    .machine {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import type { Live } from '../../iso/live/runtime';
+  import { bring, frameClock, isStill, whenNear } from '../../scripts/machines';
+
+  const touch = matchMedia('(hover: none)').matches;
+  document.querySelectorAll<HTMLElement>('[data-services] [data-service]').forEach((card) => {
+    const box = card.querySelector<HTMLElement>('[data-machine]')!;
+    const clock = frameClock();
+    let live: Live | undefined;
+    let t = 0;
+    let frame = 0;
+
+    whenNear(card, async () => {
+      live = await bring(box, box.dataset.machine!);
+      live?.apply((t = live.still ?? 0), 0);
+    });
+    const tick = (now: number) => {
+      const dt = clock.step(now);
+      live?.apply((t += dt), dt);
+      frame = requestAnimationFrame(tick);
+    };
+    const wake = (on: boolean) => {
+      card.toggleAttribute('data-awake', on);
+      cancelAnimationFrame(frame);
+      clock.reset();
+      if (on && !isStill()) frame = requestAnimationFrame(tick);
+    };
+    if (touch) {
+      new IntersectionObserver((entries) => wake(entries[entries.length - 1].isIntersecting), { rootMargin: '-49% 0px -50% 0px' }).observe(card);
+    } else {
+      card.addEventListener('pointerenter', () => wake(true));
+      card.addEventListener('pointerleave', () => wake(card.matches(':focus-visible')));
+      card.addEventListener('focus', () => wake(true));
+      card.addEventListener('blur', () => wake(card.matches(':hover')));
+    }
+  });
+</script>

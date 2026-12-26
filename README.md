@@ -75,7 +75,7 @@ Para añadir una página: su ruta en `PAGES` (si es fija) o su slug en `SERVICE_
 
 ## Trabajos
 
-`/trabajos/` (`/en/work/`) enseña nueve proyectos publicados. Cuatro tienen página propia (`/trabajos/<id>/`, `/en/work/<id>/`, con el mismo slug en los dos idiomas porque es el nombre del proyecto): Actualidad Almanzora, Oveja Bohemia, Pets Drawings y Clínica Dental Koral. VeodarDental enlaza a la que ya tenía, y los otros cuatro son una tarjeta que abre su web. La portada enseña tres justo después de «Lo que hacemos» (`src/components/home/Works.astro`).
+`/trabajos/` (`/en/work/`) enseña nueve proyectos publicados. Cuatro tienen página propia (`/trabajos/<id>/`, `/en/work/<id>/`, con el mismo slug en los dos idiomas porque es el nombre del proyecto): Actualidad Almanzora, Oveja Bohemia, Pets Drawings y Clínica Dental Koral. VeodarDental enlaza a la que ya tenía, y los otros cuatro son una tarjeta que abre su web. La portada enseña tres justo después de «Lo que hacemos» (`src/components/home/Works.astro`), en una fila que se abre con el ratón y sin marco de navegador (`SiteShot` sin `label`).
 
 - **Datos**: `src/data/works.ts` (web, capturas, servicios, tecnologías y términos de cada uno) y el texto en `src/data/works/es.ts` / `en.ts`, con la misma estructura en los dos idiomas.
 - **Qué puede decir el texto**: de dónde partía el proyecto y qué se construyó, y solo lo que cualquiera puede comprobar en la propia web. Sin resultados, opiniones ni precios, y sin llamar «cliente» a nadie: algún proyecto puede ser propio. Una prueba lo vigila (`tests/works.test.js`).
@@ -155,8 +155,19 @@ En el hero, cada chip («Tus sistemas» a la izquierda, «Lo que construimos» a
 - `data-hub="in|out"` + `data-id` — un chip. Su fibra acaba en el conector con ese mismo `id`.
 - `data-hub-target` + `data-ports` — la escena y la posición de cada conector (fracciones de su caja). Lo escribe `Nexus.astro` a partir de `nexus.json`.
 - `data-trunk-start="0.5"` — la troncal nace en el borde inferior de este bloque, a esa fracción de su ancho.
-- Eventos en `document`: `nexus:pulse {id, dur}` (un paquete brillante recorre la fibra de ese chip), `nexus:request {id}` (clic en un chip: la escena cuenta su recorrido a continuación) y `nexus:done {route, did, done, reviewed}` (alimenta la franja «En vivo»).
+- Eventos en `document`: `nexus:pulse {id, dur}` (un paquete brillante recorre la fibra de ese chip) y `nexus:request {id}` (clic en un chip: la escena cuenta su recorrido a continuación).
 
 Las fibras no se cruzan porque el orden de los chips, del borde de la ventana hacia dentro, es el orden de los conectores en la regleta de cada isla (`SOCKET_V` en `iso/fig-nexus.mjs`, `hubsIn`/`hubsOut` en `Hero.astro`). Si se mueve un chip o se cambia un objeto de sitio, hay que mantener ese orden. Entre 1280 y 1408 px de ancho la escena se estrecha (`max-width` en `Nexus.astro`) para que cada conector siga quedando por dentro de su chip.
 
 Regla de capas: el canvas va por encima de los fondos de sección y por debajo del contenido. Todo contenido debe ir dentro de `.wrap` (que lleva `position: relative; z-index: 1`); un bloque fuera de `.wrap` quedaría debajo de la red.
+
+### Las máquinas de la portada
+
+Dos bloques de la portada mueven las figuras isométricas a petición de quien la visita, no en bucle:
+
+- **La pared del hero** (`home/Machines.astro`): cuatro máquinas en reposo. Al tocar una se enciende, trabaja hasta un momento de su reloj y espera a «Confirmar» o «Devolver». Los textos, en los dos idiomas, y los segundos (`from`, `hold`, `end`) están en `src/data/home-tasks.ts`. Lo que dice cada texto es lo que enseña el dibujo en ese segundo: si se cambia uno, hay que mirar el otro. Son datos inventados y la página lo dice; el contador solo suma lo que decide el visitante.
+- **Los doce servicios** (`home/ServiceMachines.astro`): cada tarjeta lleva la máquina de su servicio, del color de la tarjeta hasta que se despierta (ratón, teclado o, en pantallas táctiles, al llegar al centro). `/servicios/` sigue con `ServiceGrid`.
+
+Las dos usan `src/scripts/machines.ts`, que trae el dibujo (`/figures/<idioma>/<figura>.svg`) y su movimiento cuando están cerca. Con movimiento reducido se salta al resultado; sin JavaScript, la pared no aparece y las tarjetas se quedan con su texto. `tests/home.test.js` comprueba que todo lo que nombran está dibujado, se mueve y está traducido.
+
+La portada pide a `BaseLayout` etiquetas en letra normal (`plainLabels`) y sus titulares van de un solo estilo, sin palabra en cursiva. El resto de la web conserva las etiquetas en mayúsculas.

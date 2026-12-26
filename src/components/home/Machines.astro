@@ -1,0 +1,425 @@
+---
+// Home: four machines at rest in the night of the hero. The visitor picks one, it lights
+// up in paper while the others make room, does its part of the task and stops to wait for
+// a decision. Texts and timings: src/data/home-tasks.ts.
+import '../../styles/anatomy-iso.css';
+import { homeTasks } from '../../data/home-tasks';
+import { langOf, pathTo } from '../../i18n';
+
+const lang = langOf(Astro.url);
+const tasks = homeTasks(lang);
+const T = {
+  es: {
+    title: 'Toca una máquina y ponla a trabajar.',
+    demo: 'Demostración con datos inventados.',
+    count: ['Has tomado 1 decisión.', 'Has tomado # decisiones.'],
+    start: 'Poner a trabajar la máquina:',
+    confirm: 'Confirmar',
+    reject: 'Devolver',
+    contact: 'Quiero algo así',
+    again: 'Probar otra',
+  },
+  en: {
+    title: 'Pick a machine and put it to work.',
+    demo: 'A demo with made-up data.',
+    count: ['You have made 1 decision.', 'You have made # decisions.'],
+    start: 'Put this machine to work:',
+    confirm: 'Confirm',
+    reject: 'Send back',
+    contact: 'I want one like this',
+    again: 'Try another',
+  },
+}[lang];
+---
+
+<div class="bench" data-bench>
+  <div class="bench-head">
+    <h2 class="display">{T.title}</h2>
+    <p>{T.demo} <span data-count data-one={T.count[0]} data-many={T.count[1]} aria-live="polite"></span></p>
+  </div>
+  <div class="wall" data-wall>
+    {
+      tasks.map((task) => (
+        <div class="cell" data-cell>
+          <div class="machine iso" data-theme="night" data-machine aria-hidden="true" />
+          <button type="button" class="open" data-open aria-expanded="false" aria-label={`${T.start} ${task.name}`}>
+            {task.name}
+          </button>
+          <div class="panel">
+            <p data-says aria-live="polite" />
+            <div class="ask">
+              <button type="button" class="btn btn-accent" data-yes>{T.confirm}</button>
+              <button type="button" class="btn btn-ghost" data-no>{T.reject}</button>
+            </div>
+            <div class="after">
+              <a class="btn btn-accent" href={pathTo('contacto', lang)} data-contact>{T.contact}</a>
+              <button type="button" class="btn btn-ghost" data-close>{T.again}</button>
+            </div>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .bench {
+    --turn: cubic-bezier(0.6, 0, 0.1, 1);
+    --rule: rgb(244 240 230 / 0.14);
+    position: relative;
+    z-index: 1;
+    margin-top: 34px;
+    overflow: hidden;
+    border-radius: 24px;
+    /* Opaque: the page's fibre passes behind it, never across the names. */
+    background: #171431;
+    box-shadow: 0 0 0 1px var(--rule);
+    text-align: left;
+  }
+  .bench-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 30px;
+    padding: 24px 24px 22px;
+  }
+  .bench-head h2 {
+    font-size: clamp(1.7rem, 2.7vw, 2.5rem);
+    line-height: 1.05;
+  }
+  .bench-head p {
+    font-size: 14px;
+    color: rgb(244 240 230 / 0.66);
+  }
+  /* The columns are what moves: the open machine takes most of the row (the script writes
+     them) and each drawing follows the width of its cell. */
+  .wall {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    height: 430px;
+    overflow: hidden;
+    border-top: 1px solid var(--rule);
+    transition:
+      grid-template-columns 0.75s var(--turn),
+      grid-template-rows 0.75s var(--turn);
+  }
+  .cell {
+    position: relative;
+    overflow: hidden;
+    box-shadow: -1px -1px 0 var(--rule);
+    transition: background-color 0.35s;
+  }
+  .machine {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-rows: 100%;
+    place-items: center;
+    width: 100%;
+    height: calc(100% - 44px);
+    pointer-events: none;
+    transition: width 0.75s var(--turn);
+  }
+  .machine :global(svg) {
+    display: block;
+    width: 104%;
+    height: 100%;
+    margin-left: -2%;
+    overflow: visible;
+    animation: arrive 0.6s both;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+    }
+  }
+  .machine :global(:is(.iso-top, .iso-shade, .iso-fill)) {
+    transition: fill 0.35s;
+  }
+  .machine :global(.iso-line) {
+    transition: stroke 0.35s;
+  }
+  .machine[data-theme='light'] :global(.veo-lamp[data-on] :is(.iso-fill, .iso-top, .iso-shade)) {
+    fill: var(--color-accent);
+  }
+  .open {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-start;
+    padding: 20px 24px 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.1vw, 1.95rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-align: left;
+    color: var(--color-paper);
+    cursor: pointer;
+    transition:
+      font-size 0.5s var(--turn),
+      padding 0.5s var(--turn),
+      color 0.3s;
+  }
+  .open:focus-visible {
+    outline-offset: -8px;
+    border-radius: 18px;
+  }
+  @media (hover: hover) {
+    .cell:not([data-step]):hover {
+      background: rgb(255 90 31 / 0.13);
+    }
+  }
+  .cell[data-glow] {
+    background: rgb(255 90 31 / 0.2);
+  }
+  .cell[data-step] {
+    background: var(--color-card);
+  }
+  .cell[data-step] .open {
+    color: var(--color-ink);
+    pointer-events: none;
+  }
+  .cell[data-step] .machine {
+    width: 60%;
+  }
+  .panel {
+    position: absolute;
+    right: 34px;
+    bottom: 34px;
+    display: grid;
+    width: min(340px, 36%);
+    visibility: hidden;
+    opacity: 0;
+    color: var(--color-ink);
+  }
+  .panel p {
+    margin-bottom: 20px;
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 2vw, 1.9rem);
+    line-height: 1.1;
+    letter-spacing: -0.028em;
+    text-wrap: balance;
+  }
+  /* Both rows of buttons share one place, so the text above never moves. */
+  .ask,
+  .after {
+    grid-area: 2 / 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: start;
+    gap: 8px;
+    visibility: hidden;
+  }
+  .cell[data-step] .panel {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.35s 0.45s;
+  }
+  .cell[data-step='asks'] .ask,
+  .cell[data-step='decided'] .after {
+    visibility: visible;
+  }
+  @media (min-width: 801px) {
+    .wall[data-busy] .cell:not([data-step]) .open {
+      padding-left: 16px;
+      font-size: 1.15rem;
+    }
+  }
+  /* Phones: two by two, and the open one takes the whole wall. */
+  @media (max-width: 800px) {
+    .bench {
+      margin-inline: -8px;
+    }
+    .bench-head {
+      padding: 18px 16px 16px;
+    }
+    /* Its line is kept from the start, so counting never pushes the wall down. */
+    .bench-head [data-count] {
+      display: block;
+      min-height: 1.55em;
+    }
+    .wall {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      height: 440px;
+    }
+    .open {
+      padding: 14px 16px 0;
+      font-size: 1.35rem;
+    }
+    .machine {
+      height: calc(100% - 34px);
+    }
+    .cell[data-step] .machine {
+      bottom: 35%;
+      width: 100%;
+      height: 55%;
+    }
+    .panel {
+      right: 16px;
+      bottom: 16px;
+      left: 16px;
+      width: auto;
+    }
+    .panel p {
+      min-height: 2.2em;
+      margin-bottom: 12px;
+      font-size: 1.4rem;
+    }
+  }
+  /* The narrowest phones break the sentence in three lines: the machine moves up. */
+  @media (max-width: 360px) {
+    .cell[data-step] .machine {
+      bottom: 41%;
+      height: 50%;
+    }
+  }
+  /* Without scripts there is nothing to put to work. */
+  @media (scripting: none) {
+    .bench {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { homeTasks } from '../../data/home-tasks';
+  import type { Live } from '../../iso/live/runtime';
+  import { bring, frameClock, isStill, whenNear } from '../../scripts/machines';
+
+  const bench = document.querySelector<HTMLElement>('[data-bench]')!;
+  const wall = bench.querySelector<HTMLElement>('[data-wall]')!;
+  const cells = [...wall.querySelectorAll<HTMLElement>('[data-cell]')];
+  const counter = bench.querySelector<HTMLElement>('[data-count]')!;
+  const tasks = homeTasks(document.documentElement.lang === 'en' ? 'en' : 'es');
+  const narrow = matchMedia('(max-width: 800px)');
+
+  let open = -1;
+  let decisions = 0;
+  let load!: () => void;
+  const near = new Promise<void>((resolve) => (load = resolve));
+
+  const layout = () => {
+    const tracks = (count: number, chosen: number, big: number, small: number) =>
+      Array.from({ length: count }, (_, i) => `minmax(0, ${chosen < 0 ? 1 : i === chosen ? big : small}fr)`).join(' ');
+    const idle = open < 0;
+    wall.toggleAttribute('data-busy', !idle);
+    wall.style.gridTemplateColumns = narrow.matches ? tracks(2, idle ? -1 : open % 2, 1, 0) : tracks(4, open, 4.8, 0.8);
+    wall.style.gridTemplateRows = narrow.matches ? tracks(2, idle ? -1 : open >> 1, 1, 0) : '';
+    // On a phone the other three are folded away: the keyboard must not find them.
+    cells.forEach((cell, i) => (cell.inert = narrow.matches && !idle && i !== open));
+  };
+  narrow.addEventListener('change', layout);
+
+  // Only what the visitor decides is counted.
+  const count = () => {
+    decisions += 1;
+    counter.textContent = decisions === 1 ? counter.dataset.one! : counter.dataset.many!.replace('#', String(decisions));
+  };
+
+  const machines = cells.map((cell, index) => {
+    const task = tasks[index];
+    const q = <E extends HTMLElement>(selector: string) => cell.querySelector<E>(selector)!;
+    // Found now, before the drawing arrives with attributes of its own.
+    const [box, opener, says] = [q('[data-machine]'), q('[data-open]'), q('[data-says]')];
+    const [yes, no, contact, again] = [q('[data-yes]'), q('[data-no]'), q('[data-contact]'), q('[data-close]')];
+    const clock = frameClock();
+    let live: Live | undefined;
+    let t = task.from;
+    let until = task.hold;
+    let frame = 0;
+    // Each time it is opened; a slow drawing must not wake a run that was closed.
+    let run = 0;
+
+    const drawn = near.then(async () => {
+      live = await bring(box, task.figure);
+      live?.apply(task.from, 0);
+    });
+    const step = (name: 'works' | 'asks' | 'decided', text: string) => {
+      cell.dataset.step = name;
+      says.textContent = text;
+    };
+    const ask = () => {
+      // The buttons appear on their own: take the focus there only if it was still here.
+      const waiting = cell.contains(document.activeElement);
+      step('asks', task.proposes);
+      if (waiting) yes.focus({ preventScroll: true });
+    };
+    const tick = (now: number) => {
+      const dt = clock.step(now);
+      t = Math.min(t + dt * task.speed, until);
+      live?.apply(t, dt);
+      if (cell.dataset.step === 'works' && t >= task.hold) ask();
+      frame = requestAnimationFrame(tick);
+    };
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      clock.reset();
+    };
+    const close = () => {
+      run += 1;
+      stop();
+      delete cell.dataset.step;
+      box.dataset.theme = 'night';
+      opener.setAttribute('aria-expanded', 'false');
+      live?.apply((t = task.from), 0);
+    };
+
+    opener.addEventListener('click', async () => {
+      if (open >= 0) machines[open].close();
+      open = index;
+      const mine = ++run;
+      cells.forEach((other) => other.removeAttribute('data-glow'));
+      opener.setAttribute('aria-expanded', 'true');
+      box.dataset.theme = 'light';
+      step('works', task.doing);
+      layout();
+      load();
+      await drawn;
+      if (run !== mine) return;
+      [t, until] = [task.from, task.hold];
+      if (isStill()) {
+        live?.apply((t = task.hold), 0);
+        ask();
+      } else {
+        // Let the wall finish opening before anything moves inside.
+        setTimeout(() => run === mine && (frame = requestAnimationFrame(tick)), 500);
+      }
+    });
+    yes.addEventListener('click', () => {
+      until = task.end;
+      step('decided', task.done);
+      count();
+      if (isStill()) live?.apply((t = task.end), 0);
+      contact.focus({ preventScroll: true });
+    });
+    no.addEventListener('click', () => {
+      step('decided', task.returned);
+      count();
+      again.focus({ preventScroll: true });
+    });
+    again.addEventListener('click', () => {
+      open = -1;
+      close();
+      layout();
+      opener.focus({ preventScroll: true });
+    });
+    return { close };
+  });
+
+  whenNear(wall, load);
+  // The first time the wall is on screen a light crosses it: these can be switched on.
+  if (!isStill())
+    whenNear(
+      wall,
+      () =>
+        cells.forEach((cell, i) => {
+          setTimeout(() => open < 0 && cell.setAttribute('data-glow', ''), 350 + i * 240);
+          setTimeout(() => cell.removeAttribute('data-glow'), 900 + i * 240);
+        }),
+      '-35% 0px',
+    );
+</script>

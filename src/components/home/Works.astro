@@ -1,23 +1,28 @@
 ---
 // Home: three works right after what the studio says it does, so the claim comes with
-// something to open. The rest are on /trabajos/.
+// something to open. With a mouse they share one row that opens: the one being looked at
+// widens and the other two make room. The rest are on /trabajos/.
 import Icon from '../Icon.astro';
-import WorkCard from '../works/WorkCard.astro';
+import SiteShot from '../works/SiteShot.astro';
 import { featuredWorks } from '../../data/works';
 import { langOf, pathTo } from '../../i18n';
 
 const lang = langOf(Astro.url);
-const [first, ...rest] = featuredWorks(lang);
+const works = featuredWorks(lang);
 const T = {
   es: {
     eyebrow: 'Trabajos',
+    title: 'Ya construido, y funcionando.',
     lead: 'Un periódico, una tienda y un programa de escritorio. Los tres están publicados: ábrelos y pruébalos.',
     all: 'Ver todos los trabajos',
+    tab: '(se abre en otra pestaña)',
   },
   en: {
     eyebrow: 'Our work',
+    title: 'Already built, and running.',
     lead: 'A newspaper, a store and a desktop program. All three are live: open them and try them.',
     all: 'See all our work',
+    tab: '(opens in a new tab)',
   },
 }[lang];
 ---
@@ -27,24 +32,143 @@ const T = {
     <div class="grid gap-8 md:grid-cols-[1.2fr_1fr] md:items-end">
       <div data-reveal>
         <p class="eyebrow">{T.eyebrow}</p>
-        <h2 id="works-title" class="display h-xl mt-5 max-w-[14ch]">
-          {lang === 'en' ? <>Already built, and <em>running</em>.</> : <>Ya construido, y <em>funcionando</em>.</>}
-        </h2>
+        <h2 id="works-title" class="display h-xl mt-5 max-w-[14ch]">{T.title}</h2>
       </div>
       <div data-reveal style="--d:100ms">
         <p class="lead max-w-[44ch]">{T.lead}</p>
         <a href={pathTo('trabajos', lang)} class="link-arrow mt-5">{T.all} <Icon name="arrow" size={16} /></a>
       </div>
     </div>
-    <div class="mt-16 grid gap-5 md:grid-cols-2">
-      <div class="md:col-span-2" data-reveal><WorkCard work={first} size="wide" heading="h3" /></div>
+    {/* One plug for the whole row: the cards change width, the row does not. */}
+    <div class="row" data-works data-node data-reveal>
       {
-        rest.map((work, index) => (
-          <div data-reveal style={`--d:${index * 80}ms`}>
-            <WorkCard work={work} heading="h3" />
-          </div>
+        works.map((work, index) => (
+          <article class="tile work" data-open={index === 0 ? '' : undefined}>
+            <SiteShot shot={work.shot} alt={work.shotAlt} sizes="(min-width: 900px) 740px, 90vw" />
+            <div class="text">
+              <p class="kind">{work.kind}</p>
+              <h3 class="display h-md name">
+                <a href={work.href} {...(work.external ? { target: '_blank', rel: 'noopener' } : {})}>
+                  {work.name}
+                  {work.external && <span class="sr-only"> {T.tab}</span>}
+                </a>
+              </h3>
+              <p class="about">{work.card}</p>
+            </div>
+          </article>
         ))
       }
     </div>
   </div>
 </section>
+
+<style>
+  .row {
+    display: grid;
+    gap: 20px;
+    margin-top: 64px;
+  }
+  .work {
+    position: relative;
+    min-width: 0;
+    padding: 12px;
+  }
+  .text {
+    padding: 22px 14px 14px;
+  }
+  .kind {
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--color-muted);
+  }
+  .name {
+    margin-top: 0.5rem;
+  }
+  /* The whole card is the target; the link itself holds only the name. */
+  .name a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: 22px;
+  }
+  .name a:focus-visible {
+    outline: none;
+  }
+  .work:has(a:focus-visible) {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  .about {
+    max-width: 52ch;
+    margin-top: 0.85rem;
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--color-ink-2);
+    text-wrap: pretty;
+  }
+  /* A wide touch screen has no pointer to open the row: three equal cards. */
+  @media (min-width: 900px) {
+    .row {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 900px) and (hover: hover) {
+    .row {
+      display: flex;
+      height: 660px;
+      container-type: inline-size;
+    }
+    .work {
+      flex: 1 1 0;
+      overflow: hidden;
+      transition: flex-grow 0.75s cubic-bezier(0.6, 0, 0.1, 1);
+    }
+    .work[data-open] {
+      flex-grow: 2.7;
+    }
+    /* `.row` is here to outweigh the height SiteShot gives its own image: with equal
+       weight, the build orders the two rules differently from the dev server. */
+    .row .work :global(.ws-img) {
+      height: 410px;
+      object-fit: cover;
+      object-position: 50% 0;
+    }
+    .row .work:last-child :global(.ws-img) {
+      object-position: 0 0;
+    }
+    .name {
+      white-space: nowrap;
+      transition: font-size 0.6s cubic-bezier(0.6, 0, 0.1, 1);
+    }
+    .work:not([data-open]) .name {
+      font-size: clamp(1.35rem, 2vw, 1.75rem);
+      white-space: normal;
+    }
+    /* The measure it will have once open (2.7 of 4.7 parts, less gaps and padding), so the
+       lines do not break again while the card widens. */
+    .about {
+      width: min(52ch, (100cqi - 40px) * 2.7 / 4.7 - 52px);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .work[data-open] .about {
+      opacity: 1;
+      transition: opacity 0.4s 0.35s;
+    }
+  }
+  @media (min-width: 1200px) and (hover: hover) {
+    .row {
+      height: 634px;
+    }
+  }
+</style>
+
+<script>
+  const works = [...document.querySelectorAll<HTMLElement>('[data-works] > article')];
+  const open = (chosen: HTMLElement) => works.forEach((work) => work.toggleAttribute('data-open', work === chosen));
+  works.forEach((work) => {
+    work.addEventListener('pointerenter', (event) => event.pointerType === 'mouse' && open(work));
+    work.addEventListener('focusin', () => open(work));
+  });
+</script>

@@ -14,6 +14,8 @@ interface Props {
   ogImage?: string;
   noindex?: boolean;
   darkHero?: boolean;
+  /** Section labels in the body face, as written, instead of tracked mono capitals. */
+  plainLabels?: boolean;
   /** schema.org type of the page itself: WebPage, CollectionPage, ContactPage, AboutPage… */
   pageType?: string;
   /** ISO date the page's content last changed (see src/data/updated.ts). */
@@ -24,7 +26,7 @@ interface Props {
   ogType?: 'website' | 'article';
 }
 
-const { title, description, jsonLd = [], ogImage = '/og.png', noindex = false, darkHero = false, pageType = 'WebPage', updated = UPDATED.pages, mainEntity, ogType = 'website' } = Astro.props;
+const { title, description, jsonLd = [], ogImage = '/og.png', noindex = false, darkHero = false, plainLabels = false, pageType = 'WebPage', updated = UPDATED.pages, mainEntity, ogType = 'website' } = Astro.props;
 const lang = langOf(Astro.url);
 const origin = Astro.site ?? new URL(site.url);
 const canonical = new URL(Astro.url.pathname, origin);
@@ -102,7 +104,7 @@ const skip = { es: 'Saltar al contenido', en: 'Skip to content' }[lang];
       >{skip}</a
     >
     <Nav tone={darkHero ? 'dark' : 'light'} />
-    <main id="contenido">
+    <main id="contenido" data-labels={plainLabels ? 'plain' : undefined}>
       <slot />
     </main>
     <Footer />
